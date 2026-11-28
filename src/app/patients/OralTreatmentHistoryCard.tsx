@@ -34,8 +34,8 @@ export function TreatmentHistoryCard({
   selectedTreatmentIds: Set<number>
   onChanged: () => void
   onEditFee: (v: { id: number; val: string } | null) => void
-  onSaveFee: (t: Treatment) => void
-  onCancel: (t: Treatment) => void
+  onSaveFee: (t: Treatment, ids: number[]) => void
+  onCancel: (ts: Treatment[], skipConfirm?: boolean) => void
   onToggleTreatment: (id: number) => void
   onSelectAllTreatments: (ids: number[]) => void
   onClearSelection: () => void
@@ -44,6 +44,8 @@ export function TreatmentHistoryCard({
 }) {
   const confirm = useConfirm()
   const [showClosed, setShowClosed] = useState(false)
+  // Gruplu kayıtta (ör. Porselen 11,12,14) hangi dişlerin silineceği seçilir
+  const [pick, setPick] = useState<{ items: Treatment[]; sel: Set<number> } | null>(null)
   const [showAdjustment, setShowAdjustment] = useState(false)
   const [adjustmentType, setAdjustmentType] = useState<'percent' | 'fixed'>('percent')
   const [adjustmentDirection, setAdjustmentDirection] = useState<'discount' | 'increase'>('discount')
@@ -54,6 +56,18 @@ export function TreatmentHistoryCard({
   const closedTreatments = treatments.filter((treatment) => treatment.is_closed)
   const visibleTreatments = showClosed ? treatments : openTreatments
   const openTotal = openTreatments.reduce((sum, treatment) => sum + (treatment.fee ?? 0), 0)
+  // Aynı gün, aynı hekim, aynı işlem ve aynı ücretle eklenen kayıtlar tek satırda gruplanır (ör. "Porselen 11,12,14")
+  const groupedRows = (() => {
+    const map = new Map<string, Treatment[]>()
+    const order: Treatment[][] = []
+    for (const t of visibleTreatments) {
+      const key = t.tooth == null ? `solo-${t.id}` : `${t.treatment_name}|${t.treatment_date}|${t.doctor?.name ?? ''}|${t.fee}|${t.original_fee ?? ''}|${t.is_closed ? 1 : 0}`
+      const list = map.get(key)
+      if (list) list.push(t)
+      else { const arr = [t]; map.set(key, arr); order.push(arr) }
+    }
+    return order.map((items) => ({ items }))
+  })()
   const visibleIds = visibleTreatments.map((treatment) => treatment.id)
   const allSelected = visibleIds.length > 0 && visibleIds.every((id) => selectedTreatmentIds.has(id))
   const someSelected = visibleIds.some((id) => selectedTreatmentIds.has(id)) && !allSelected
@@ -172,6 +186,33 @@ export function TreatmentHistoryCard({
           </span>
         </div>
       </div>
+      {pick && (
+        <div className="flex flex-wrap items-center gap-3 border-b border-red-100 bg-red-50/60 px-5 py-3">
+          <span className="text-xs font-black text-red-700">{pick.items[0].treatment_name} — silinecek dişleri seçin:</span>
+          {[...pick.items].sort((a, b) => (a.tooth ?? 0) - (b.tooth ?? 0)).map((x) => (
+            <label key={x.id} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-black text-[#142536]">
+              <input
+                type="checkbox"
+                checked={pick.sel.has(x.id)}
+                onChange={() => setPick((p) => { if (!p) return p; const sel = new Set(p.sel); if (sel.has(x.id)) sel.delete(x.id); else sel.add(x.id); return { ...p, sel } })}
+                className="h-3.5 w-3.5 accent-red-500"
+              />
+              {x.tooth}
+            </label>
+          ))}
+          <button type="button" onClick={() => setPick((p) => p && ({ ...p, sel: p.sel.size === p.items.length ? new Set() : new Set(p.items.map((x) => x.id)) }))} className="text-[11px] font-bold text-slate-500 hover:underline">Tümü</button>
+          <span className="flex-1" />
+          <button type="button" onClick={() => setPick(null)} className="rounded-xl border border-[#E7ECF2] bg-white px-3 py-1.5 text-xs font-black text-slate-500 hover:bg-slate-50">Vazgeç</button>
+          <button
+            type="button"
+            disabled={pick.sel.size === 0 || disabled}
+            onClick={() => { const chosen = pick.items.filter((x) => pick.sel.has(x.id)); setPick(null); onCancel(chosen, true) }}
+            className="rounded-xl bg-red-600 px-3 py-1.5 text-xs font-black text-white hover:bg-red-700 disabled:opacity-40"
+          >
+            Seçilenleri Sil ({pick.sel.size})
+          </button>
+        </div>
+      )}
       {loading ? (
         <p className="py-8 text-center text-sm font-medium text-gray-400">Yükleniyor…</p>
       ) : treatments.length === 0 ? (
@@ -205,16 +246,22 @@ export function TreatmentHistoryCard({
               </tr>
             </thead>
             <tbody>
-              {visibleTreatments.map((t) => {
-                const originalFee = t.original_fee ?? t.fee
-                const adjusted = originalFee !== t.fee
+              {groupedRows.map((group) => {
+                const t = group.items[0]
+                const ids = group.items.map((x) => x.id)
+                const count = ids.length
+                const teethLabel = group.items.map((x) => x.tooth).filter((x): x is number => x != null).sort((a, b) => a - b).join(',')
+                const totalFee = group.items.reduce((s, x) => s + (x.fee ?? 0), 0)
+                const totalOriginal = group.items.reduce((s, x) => s + (x.original_fee ?? x.fee ?? 0), 0)
+                const adjusted = totalOriginal !== totalFee
+                const rowSelected = ids.every((id) => selectedTreatmentIds.has(id))
                 return (
-                <tr key={t.id} className={`h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04] ${selectedTreatmentIds.has(t.id) ? 'bg-[#F0FEFA]' : ''} ${t.is_closed ? 'opacity-50' : ''}`}>
+                <tr key={t.id} className={`h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04] ${rowSelected ? 'bg-[#F0FEFA]' : ''} ${t.is_closed ? 'opacity-50' : ''}`}>
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"
-                      checked={selectedTreatmentIds.has(t.id)}
-                      onChange={() => onToggleTreatment(t.id)}
+                      checked={rowSelected}
+                      onChange={() => ids.forEach((id) => { if (rowSelected || !selectedTreatmentIds.has(id)) onToggleTreatment(id) })}
                       className="h-4 w-4 rounded border-slate-300 accent-[#2DD4BF]"
                     />
                   </td>
@@ -222,11 +269,11 @@ export function TreatmentHistoryCard({
                     {t.treatment_date ? new Date(t.treatment_date).toLocaleDateString('tr-TR') : '—'}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-xs font-black text-[#142536]">{t.tooth ?? '—'}</span>
+                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-xs font-black text-[#142536]">{count > 1 ? `${count} diş` : t.tooth ?? '—'}</span>
                   </td>
                   <td className="px-4 py-3 font-bold text-[#0F2B3D]">
                     <div className="flex items-center gap-2">
-                      <span>{t.treatment_name}</span>
+                      <span>{count > 1 ? `${t.treatment_name} ${teethLabel}` : t.treatment_name}</span>
                       {t.is_closed && <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[9px] font-black text-slate-600">KPL</span>}
                     </div>
                   </td>
@@ -239,18 +286,24 @@ export function TreatmentHistoryCard({
                           autoFocus
                           data-money value={editingFee.val}
                           onChange={(e) => onEditFee({ id: t.id, val: e.target.value })}
-                          onKeyDown={(e) => { if (e.key === 'Enter') onSaveFee(t); if (e.key === 'Escape') onEditFee(null) }}
-                          onBlur={() => onSaveFee(t)}
+                          onKeyDown={(e) => { if (e.key === 'Enter') onSaveFee(t, ids); if (e.key === 'Escape') onEditFee(null) }}
+                          onBlur={() => onSaveFee(t, ids)}
                           className="w-24 rounded-lg border border-[#2DD4BF] px-2 py-1 text-xs outline-none"
                         />
+                        {count > 1 && <span className="text-[10px] font-bold text-slate-400">diş başı</span>}
                       </div>
-                    ) : adjusted ? (
-                      <span className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-semibold text-slate-400 line-through">₺{formatAmount(originalFee)}</span>
-                        <span>₺{formatAmount(t.fee)}</span>
-                      </span>
                     ) : (
-                      <span>₺{formatAmount(t.fee)}</span>
+                      <div>
+                        {adjusted ? (
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[11px] font-semibold text-slate-400 line-through">₺{formatAmount(totalOriginal)}</span>
+                            <span>₺{formatAmount(totalFee)}</span>
+                          </span>
+                        ) : (
+                          <span>₺{formatAmount(totalFee)}</span>
+                        )}
+                        {count > 1 && <p className="text-[10px] font-semibold text-slate-400">{count} × ₺{formatAmount(t.fee)}</p>}
+                      </div>
                     )}
                   </td>
                   <td className="px-4 py-3">
@@ -259,7 +312,7 @@ export function TreatmentHistoryCard({
                         onClick={() => onEditFee({ id: t.id, val: kurusToInput(t.fee) })}
                         disabled={disabled}
                         className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-40"
-                        title="Ücreti düzenle"
+                        title={count > 1 ? 'Diş başı ücreti düzenle' : 'Ücreti düzenle'}
                       >
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                           <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -267,7 +320,7 @@ export function TreatmentHistoryCard({
                         </svg>
                       </button>
                       <button
-                        onClick={() => onCancel(t)}
+                        onClick={() => (count > 1 ? setPick({ items: group.items, sel: new Set() }) : onCancel(group.items))}
                         disabled={disabled}
                         className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-red-100 hover:text-red-600 disabled:opacity-40"
                         title="Sil"

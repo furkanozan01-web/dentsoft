@@ -30,6 +30,7 @@ import type {
   ClinicInfo,
   DoctorOption,
   Patient,
+  TariffCategoryOption,
   TariffOption,
   TariffProfile,
   Transaction,
@@ -37,7 +38,7 @@ import type {
   TreatmentPlan,
   TreatmentPlanItem,
 } from './types'
-import { ActivePlanTab, BRANCH_ORDER, tariffBranch, isUpperTooth, parseTab, DIAGNOSIS_ITEMS, PLANLAMA_COLORS, FAZ_COLORS } from './oralShared'
+import { ActivePlanTab, isUpperTooth, parseTab, DIAGNOSIS_ITEMS, PLANLAMA_COLORS, FAZ_COLORS } from './oralShared'
 import { PlanItemsCard, PlanTabBtn } from './OralPlanParts'
 import { TreatmentHistoryCard } from './OralTreatmentHistoryCard'
 import { IconAlertTriangle, IconSearch } from '@/components/icons'
@@ -52,6 +53,7 @@ function OralTab({
   doctors,
   tariffs,
   tariffProfiles,
+  tariffCategories,
   onChanged,
 }: {
   patient: Patient
@@ -62,6 +64,7 @@ function OralTab({
   doctors: DoctorOption[]
   tariffs: TariffOption[]
   tariffProfiles: TariffProfile[]
+  tariffCategories: TariffCategoryOption[]
   onChanged: () => void
 }) {
   const confirm = useConfirm()
@@ -90,6 +93,8 @@ function OralTab({
   const categoryBarRef = useRef<HTMLDivElement>(null)
   const [showMilk, setShowMilk] = useState(false)
   const [editingFee, setEditingFee] = useState<{ id: number; val: string } | null>(null)
+  // Toplu diş seçimi (porselen/zirkonyum gibi diş başına kron işlemleri): seçili işleme bağlıdır
+  const [bulkSel, setBulkSel] = useState<{ tariffId: number; teeth: number[] }>({ tariffId: 0, teeth: [] })
 
   // ── Plan state'i ──
   const [activePlanTab, setActivePlanTab] = useState<ActivePlanTab>('tedavi')
@@ -236,7 +241,7 @@ function OralTab({
   }, [currentPlan, parsedTab])
 
   // ── Şemada gösterilecek nihai semboller (diyagnoz sembolleri her sekmede görünür) ──
-  const displayStates = useMemo(() => {
+  const baseDisplayStates = useMemo(() => {
     let base: Map<number, ToothFlags>
     if (parsedTab.kind === 'diyagnoz') {
       base = diagToothStates
@@ -262,31 +267,111 @@ function OralTab({
     return base
   }, [parsedTab, diagToothStates, planToothStates, toothStates])
 
+  // Çekilmiş dişe yapılan porselen/zirkonyum = köprü gövdesi (pontik): komşu kronlu dişlerle bağlanır
+  const displayStates = useMemo(() => {
+    const isPontic = (tooth: number) => {
+      const f = baseDisplayStates.get(tooth)
+      return !!f && !!f.crown && !f.implant && extractedTeeth.has(tooth)
+    }
+    const pontics = [...baseDisplayStates.keys()].filter(isPontic)
+    if (pontics.length === 0) return baseDisplayStates
+    const jaws = [FDI.upperPermanent, FDI.lowerPermanent, FDI.upperPrimary, FDI.lowerPrimary]
+    const out = new Map(baseDisplayStates)
+    const mark = (tooth: number) => out.set(tooth, { ...(out.get(tooth) ?? {}), bridge: true })
+    for (const p of pontics) {
+      mark(p)
+      const jaw = jaws.find((j) => j.includes(p))
+      if (!jaw) continue
+      const idx = jaw.indexOf(p)
+      for (const dir of [-1, 1]) {
+        let i = idx + dir
+        while (i >= 0 && i < jaw.length && isPontic(jaw[i])) i += dir
+        const abut = jaw[i]
+        if (abut !== undefined && baseDisplayStates.get(abut)?.crown) mark(abut)
+      }
+    }
+    return out
+  }, [baseDisplayStates, extractedTeeth])
+
   // ── Tarife filtresi ──
+  // Kapalı kategorilerdeki işlemler listede görünmez; kategori sırası Ayarlar > Tarife > Kategoriler'den gelir
+  const profileCategoryRows = useMemo(
+    () => tariffCategories.filter((c) => selectedProfileId === null || c.profile_id === selectedProfileId),
+    [tariffCategories, selectedProfileId]
+  )
   const profileTariffs = useMemo(
-    () =>
-      tariffs.filter(
+    () => {
+      const closed = new Set(profileCategoryRows.filter((c) => !c.is_active).map((c) => c.name))
+      return tariffs.filter(
         (t) =>
           (selectedProfileId === null || t.profile_id === selectedProfileId || t.profile_id === null) &&
-          t.is_active !== false
-      ),
-    [tariffs, selectedProfileId]
+          t.is_active !== false &&
+          !(t.category && closed.has(t.category))
+      )
+    },
+    [tariffs, selectedProfileId, profileCategoryRows]
   )
-  const categories = useMemo(
-    () =>
-      Array.from(new Set(profileTariffs.map((t) => tariffBranch(t.category)))).sort(
-        (a, b) => BRANCH_ORDER.indexOf(a) - BRANCH_ORDER.indexOf(b)
-      ),
-    [profileTariffs]
-  )
+  const categories = useMemo(() => {
+    const used = new Set(profileTariffs.map((t) => t.category ?? 'Diğer'))
+    const ordered = profileCategoryRows.filter((c) => c.is_active && used.has(c.name)).map((c) => c.name)
+    const rest = [...used].filter((n) => !ordered.includes(n)).sort((a, b) => a.localeCompare(b, 'tr'))
+    return [...ordered, ...rest]
+  }, [profileTariffs, profileCategoryRows])
   const filteredTariffs = profileTariffs.filter((t) => {
-    const matchCat = activeCat === 'all' || tariffBranch(t.category) === activeCat
+    const matchCat = activeCat === 'all' || (t.category ?? 'Diğer') === activeCat
     const matchSearch = !search || t.treatment_name.toLowerCase().includes(search.toLowerCase())
     return matchCat && matchSearch
   })
 
+  // ── Toplu seçim (Tedavi sekmesi, diş başına kron/porselen/zirkonyum işlemleri) ──
+  const isBulkItem = useMemo(() => {
+    if (parsedTab.kind !== 'tedavi' || !selectedTariffItem) return false
+    const f = treatmentFlags(selectedTariffItem.visual_schema, selectedTariffItem.treatment_name)
+    return !!f.crown && !f.fullArch && !f.totalProsthesis && !f.removableProsthesis
+  }, [parsedTab, selectedTariffItem])
+  const bulkTeeth = useMemo(
+    () => (isBulkItem && selectedTariffItem && bulkSel.tariffId === selectedTariffItem.id ? bulkSel.teeth : []),
+    [isBulkItem, selectedTariffItem, bulkSel]
+  )
+  const bulkMarked = useMemo(() => new Set(bulkTeeth), [bulkTeeth])
+
+  const handleBulkSave = async () => {
+    if (!selectedTariffItem || bulkTeeth.length === 0 || clickLock.current) return
+    const teeth = [...bulkTeeth].sort((a, b) => a - b)
+    const dups = teeth.filter((n) =>
+      treatments.some((t) => t.tooth === n && t.status !== 'cancelled' && t.treatment_name === selectedTariffItem.treatment_name)
+    )
+    if (dups.length > 0) {
+      const ok = await confirm({
+        title: 'Aynı işlem zaten var',
+        message: `${dups.join(', ')} numaralı dişlere "${selectedTariffItem.treatment_name}" daha önce eklenmiş. Yine de eklensin mi?`,
+        confirmText: 'Evet, ekle',
+      })
+      if (!ok) return
+    }
+    const item = selectedTariffItem
+    startTransition(async () => {
+      const failed: number[] = []
+      let firstError = ''
+      for (const tooth of teeth) {
+        const res = await addTreatment({ patientId: patient.id, tariffId: item.id, tooth, doctorId, treatmentDate })
+        if (res.error) { failed.push(tooth); if (!firstError) firstError = res.error }
+      }
+      if (failed.length > 0) {
+        toast.error(`${teeth.length - failed.length} diş eklendi; eklenemeyenler: ${failed.join(', ')} — ${firstError}`)
+        setBulkSel({ tariffId: item.id, teeth: failed })
+      } else {
+        toast.success(`${item.treatment_name} ${teeth.join(',')} eklendi`)
+        setBulkSel({ tariffId: 0, teeth: [] })
+      }
+      onChanged()
+    })
+  }
+
   // ── Diş tıklama ──
   const handleToothClick = async (toothNum: number) => {
+    // Toplu seçimde art arda tıklama serbest (kayıt "Kaydet" ile yapılır)
+    if (isBulkItem) { await runToothClick(toothNum); return }
     // Çift tıklama / hızlı art arda tıklama aynı işlemi iki kez kaydetmesin
     if (clickLock.current) return
     clickLock.current = true
@@ -325,6 +410,14 @@ function OralTab({
       const compat = checkTreatmentCompatibility(toothStates.get(toothNum) ?? {}, incoming)
       if (!compat.ok) {
         toast.error(compat.error)
+        return
+      }
+      // Toplu seçim: dişi listeye ekle/çıkar, kayıt "Kaydet" ile yapılır
+      if (isBulkItem) {
+        setBulkSel((prev) => {
+          const cur = prev.tariffId === selectedTariffItem.id ? prev.teeth : []
+          return { tariffId: selectedTariffItem.id, teeth: cur.includes(toothNum) ? cur.filter((x) => x !== toothNum) : [...cur, toothNum] }
+        })
         return
       }
       const duplicate = treatments.some(
@@ -408,27 +501,34 @@ function OralTab({
   }
 
   // ── Tedavi sil (Tedavi sekmesi) ──
-  const handleCancelTreatment = async (t: Treatment) => {
-    const ok = await confirm({
+  const handleCancelTreatment = async (ts: Treatment[], skipConfirm = false) => {
+    const first = ts[0]
+    const label = ts.length > 1
+      ? `${first.treatment_name} ${ts.map((x) => x.tooth).filter((x) => x != null).sort((a, b) => (a as number) - (b as number)).join(',')}`
+      : first.treatment_name
+    const ok = skipConfirm ? true : await confirm({
       title: 'Tedaviyi Sil',
-      message: `"${t.treatment_name}" tedavisi planından çıkarılacak. Emin misiniz?`,
+      message: `"${label}" tedavisi planından çıkarılacak. Emin misiniz?`,
       confirmText: 'Evet, Sil',
     })
     if (!ok) return
     startTransition(async () => {
-      const res = await cancelTreatment(t.id)
-      if (res.error) toast.error(res.error)
-      else { toast.success('Tedavi silindi'); onChanged() }
+      const results = await Promise.all(ts.map((x) => cancelTreatment(x.id)))
+      const err = results.find((r) => r.error)
+      if (err) toast.error(err.error ?? 'Silinemedi')
+      else toast.success('Tedavi silindi')
+      onChanged()
     })
   }
 
-  const handleSaveFee = (t: Treatment) => {
+  const handleSaveFee = (t: Treatment, ids: number[]) => {
     if (!editingFee) return
     const feeKurus = parseToKurus(editingFee.val)
     if (feeKurus < 0) return
     startTransition(async () => {
-      const res = await updateTreatmentFee(t.id, feeKurus)
-      if (res.error) toast.error(res.error)
+      const results = await Promise.all(ids.map((id) => updateTreatmentFee(id, feeKurus)))
+      const err = results.find((r) => r.error)
+      if (err) toast.error(err.error ?? 'Güncellenemedi')
       else { toast.success('Ücret güncellendi'); setEditingFee(null); onChanged() }
     })
   }
@@ -634,8 +734,29 @@ function OralTab({
                 <span className="flex-1">
                   Seçili işlem: <strong>{selectedTariffItem.treatment_name}</strong>{' '}
                   — ₺{(selectedTariffItem.price / 100).toLocaleString('tr-TR')}
-                  {' '}— dişe tıklayarak ekleyin
+                  {' '}{isBulkItem ? "— birden fazla diş seçip Kaydet'e basın" : '— dişe tıklayarak ekleyin'}
                 </span>
+                {isBulkItem && bulkTeeth.length > 0 && (
+                  <>
+                    <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-black text-[#065F46]">
+                      {[...bulkTeeth].sort((x, y) => x - y).join(',')} · {bulkTeeth.length} × ₺{(selectedTariffItem.price / 100).toLocaleString('tr-TR')} = ₺{((selectedTariffItem.price * bulkTeeth.length) / 100).toLocaleString('tr-TR')}
+                    </span>
+                    <button
+                      onClick={() => setBulkSel({ tariffId: 0, teeth: [] })}
+                      disabled={pending}
+                      className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#065F46] transition-colors hover:bg-[#D1FAE5] disabled:opacity-40"
+                    >
+                      Temizle
+                    </button>
+                    <button
+                      onClick={handleBulkSave}
+                      disabled={pending}
+                      className="shrink-0 rounded-full bg-[#0F766E] px-4 py-1.5 text-[11px] font-black text-white transition-colors hover:bg-[#0B5F59] disabled:opacity-40"
+                    >
+                      Kaydet
+                    </button>
+                  </>
+                )}
                 <button
                   onClick={() => setSelectedTariffItem(null)}
                   className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#065F46] transition-colors hover:bg-[#D1FAE5]"
@@ -657,6 +778,8 @@ function OralTab({
                 selected={null}
                 states={displayStates}
                 hiddenTeeth={extractedTeeth}
+                markedTeeth={bulkMarked}
+                markerColor={bulkMarked.size > 0 ? '#0F766E' : undefined}
                 onSelect={handleToothClick}
               />
             ) : (
@@ -666,6 +789,8 @@ function OralTab({
                 selected={null}
                 states={displayStates}
                 hiddenTeeth={extractedTeeth}
+                markedTeeth={bulkMarked}
+                markerColor={bulkMarked.size > 0 ? '#0F766E' : undefined}
                 onSelect={handleToothClick}
               />
             )}

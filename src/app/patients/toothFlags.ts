@@ -179,14 +179,7 @@ export function checkTreatmentCompatibility(
     }
   }
 
-  if (incoming.crown && !incoming.bridge) {
-    if (existing.extracted && !existing.implant) {
-      return block('Bu diş çekilmiş; kron için önce implant eklenmeli.')
-    }
-    if (existing.implant) {
-      // İmplant üzerine kron: her zaman izinli.
-    }
-  }
+  // Kron/porselen/zirkonyum: çekilmiş dişe de eklenebilir (köprü gövdesi / pontik), implant üzerine de izinli.
 
   if (incoming.bridge) {
     if (existing.implant) return { ok: true }
