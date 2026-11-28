@@ -122,7 +122,7 @@ export function PaymentPlanCard({
         />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-xs">
+          <table className="w-full text-xs md:min-w-[620px]">
             <thead className="bg-[#FAFBFC]">
               <tr className="h-12 border-b border-[#EEF2F6]">
                 {['Taksit', 'Vade Tarihi', 'Tutar', 'Durum', 'Aksiyon'].map((h) => (

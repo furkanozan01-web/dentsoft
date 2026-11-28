@@ -269,7 +269,7 @@ export function PlanTabBtn({
   return (
     <button
       onClick={onClick}
-      className="relative whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-colors"
+      className="relative md:shrink-0 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-colors"
       style={
         active
           ? { color, backgroundColor: color + '18' }

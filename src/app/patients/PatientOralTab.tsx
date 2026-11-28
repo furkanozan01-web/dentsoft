@@ -640,7 +640,7 @@ function OralTab({
   return (
     <div className="space-y-4">
       {/* ─── Plan sekme çubuğu ─── */}
-      <div className="flex gap-0.5 overflow-x-auto rounded-[18px] border border-slate-200/90 bg-white px-4 py-2 shadow-[0_4px_12px_rgba(15,23,42,0.04)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex flex-wrap gap-0.5 rounded-[18px] border border-slate-200/90 bg-white px-2 py-2 md:flex-nowrap md:overflow-x-auto md:px-4 shadow-[0_4px_12px_rgba(15,23,42,0.04)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <PlanTabBtn active={activePlanTab === 'diyagnoz'} onClick={() => handleTabChange('diyagnoz')} color="#374151">
           Diyagnoz
         </PlanTabBtn>
@@ -953,13 +953,13 @@ function OralTab({
                   <button
                     type="button"
                     onClick={() => categoryBarRef.current?.scrollBy({ left: -220, behavior: 'smooth' })}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
                     title="Önceki branşlar"
                     aria-label="Önceki branşlar"
                   >
                     ‹
                   </button>
-                  <div ref={categoryBarRef} className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-2 [scrollbar-color:#94A3B8_#E2E8F0] [scrollbar-width:thin]">
+                  <div ref={categoryBarRef} className="flex min-w-0 flex-1 flex-wrap gap-1.5 pb-2 md:flex-nowrap md:overflow-x-auto [scrollbar-color:#94A3B8_#E2E8F0] [scrollbar-width:thin]">
                     <button
                       onClick={() => setActiveCat('all')}
                       className={`shrink-0 rounded-md px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCat === 'all' ? 'bg-[#0F766E] text-white' : 'bg-[#F1F5F9] text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
@@ -979,7 +979,7 @@ function OralTab({
                   <button
                     type="button"
                     onClick={() => categoryBarRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
                     title="Sonraki branşlar"
                     aria-label="Sonraki branşlar"
                   >

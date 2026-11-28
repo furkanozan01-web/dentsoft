@@ -249,7 +249,7 @@ function HesapTab({
                 Toplam Ödeme: ₺{formatAmount(totalPaid)}
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-xs">
+                <table className="w-full text-xs md:min-w-[560px]">
                   <thead className="bg-[#FAFBFC]">
                     <tr className="h-12 border-b border-[#EEF2F6]">
                       {['Tarih', 'Tutar', 'Yöntem', 'Açıklama', ''].map((h) => (

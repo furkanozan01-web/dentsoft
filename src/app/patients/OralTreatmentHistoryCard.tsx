@@ -228,7 +228,7 @@ export function TreatmentHistoryCard({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-xs">
+          <table className="w-full text-xs md:min-w-[760px]">
             <thead className="bg-[#FAFBFC]">
               <tr className="border-b border-[#EEF2F6]">
                 <th className="h-12 w-10 px-4 py-3">

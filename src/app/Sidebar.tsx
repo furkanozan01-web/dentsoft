@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -58,6 +58,19 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
   const pathname = usePathname()
   const router = useRouter()
   const [moreOpen, setMoreOpen] = useState(false)
+  // Masaüstü yan menü: daraltılabilir (tercih tarayıcıda hatırlanır)
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('sidebar-collapsed') === '1') queueMicrotask(() => setCollapsed(true))
+    } catch {}
+  }, [])
+  const toggleCollapsed = () => {
+    setCollapsed((v) => {
+      try { localStorage.setItem('sidebar-collapsed', v ? '0' : '1') } catch {}
+      return !v
+    })
+  }
   const gates: Record<'finans' | 'ayarlar', boolean> = { finans: canSeeFinans, ayarlar: canSeeAyarlar }
   const visibleNav = NAV.filter((item) => !item.gate || gates[item.gate])
 
@@ -146,18 +159,29 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
       </div>
     )}
 
-    <aside className="hidden md:flex w-56 bg-[#0F2B3D] flex-col h-screen sticky top-0 flex-shrink-0">
+    <aside className={`hidden md:flex ${collapsed ? 'w-[68px]' : 'w-56'} bg-[#0F2B3D] flex-col h-screen sticky top-0 flex-shrink-0 transition-[width] duration-200`}>
       {/* Logo */}
-      <div className="px-4 py-5 border-b border-white/10">
-        <div className="flex items-center gap-2.5">
+      <div className={`border-b border-white/10 py-5 ${collapsed ? 'px-3' : 'px-4'}`}>
+        <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
           <div className="w-8 h-8 bg-[#2DD4BF] rounded-lg flex items-center justify-center flex-shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#0F2B3D" aria-hidden="true">
               <path d="M12 2C8 2 5 5 5 8c0 2 .5 3.5 1 5 1 3 1.5 7 3 7s1.5-3 3-3 1.5 3 3 3 2-4 3-7c.5-1.5 1-3 1-5 0-3-3-6-7-6z" />
             </svg>
           </div>
-          <span className="text-white font-bold text-sm">DentSoft</span>
+          {!collapsed && <span className="text-white font-bold text-sm">DentSoft</span>}
+          {!collapsed && (
+            <button type="button" onClick={toggleCollapsed} title="Menüyü daralt" aria-label="Menüyü daralt" className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+          )}
         </div>
       </div>
+
+      {collapsed && (
+        <button type="button" onClick={toggleCollapsed} title="Menüyü aç" aria-label="Menüyü aç" className="mx-auto mt-3 flex h-8 w-8 items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+        </button>
+      )}
 
       {/* Nav */}
       <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto" aria-label="Ana menü">
@@ -167,14 +191,15 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${
+              title={collapsed ? label : undefined}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${collapsed ? 'justify-center' : ''} ${
                 active
                   ? 'bg-[#2DD4BF]/15 text-[#2DD4BF] font-medium'
                   : 'text-white/50 hover:text-white hover:bg-white/5'
               }`}
             >
               {icon}
-              {label}
+              {!collapsed && label}
             </Link>
           )
         })}
@@ -184,15 +209,18 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
       <div className="p-3 border-t border-white/10">
         <button
           onClick={handleSignOut}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/5 transition-colors text-left"
+          title={collapsed ? `${fullName} — çıkış` : undefined}
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/5 transition-colors text-left ${collapsed ? 'justify-center' : ''}`}
         >
           <div className="w-8 h-8 rounded-full bg-[#2DD4BF] flex items-center justify-center flex-shrink-0">
             <span className="text-[#0F2B3D] text-xs font-bold">{initials || 'DT'}</span>
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-white truncate">{fullName}</p>
-            <p className="text-[11px] text-white/40 capitalize">{role}</p>
-          </div>
+          {!collapsed && (
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-white truncate">{fullName}</p>
+              <p className="text-[11px] text-white/40 capitalize">{role}</p>
+            </div>
+          )}
         </button>
       </div>
     </aside>

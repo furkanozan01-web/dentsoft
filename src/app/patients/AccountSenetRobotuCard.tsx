@@ -144,7 +144,7 @@ export function SenetRobotuCard({
         <div className="mt-4">
           <p className="mb-2 text-[10px] font-black uppercase tracking-wide text-[#7C3AED]">Önizleme (her taksit tam bin TL, küsürat son taksite eklenir)</p>
           <div className="overflow-x-auto rounded-[12px] border border-[#E9D5FF]">
-            <table className="w-full min-w-[360px] text-xs">
+            <table className="w-full text-xs md:min-w-[360px]">
               <thead className="bg-[#F3E8FF]">
                 <tr className="h-9">
                   <th className="px-3 text-left font-black text-[#6D28D9]">#</th>

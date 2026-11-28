@@ -402,7 +402,7 @@ export default function PatientsClient({
     <div className="flex min-h-full flex-col bg-[#F0F4F9]">
       {/* Header */}
       <div className="px-4 pt-4 pb-0 md:px-6 md:pt-7 lg:px-8">
-        <div className="mb-3 flex items-center gap-3 md:mb-5">
+        <div className={`mb-3 items-center gap-3 md:mb-5 md:flex ${activeTab==='liste'?'flex':'hidden'}`}>
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0] shadow-[0_10px_22px_rgba(45,212,191,0.14)]">
             <svg
               width="19"
@@ -429,7 +429,7 @@ export default function PatientsClient({
 
         {/* Breadcrumb — hasta seçili olsun ya da olmasın görünür */}
         {activeTab !== 'liste' && (
-          <div className="flex items-center gap-1.5 text-xs mb-3">
+          <div className="mb-2 flex items-center gap-1.5 text-xs md:mb-3">
             <button
               onClick={() => { setSelected(null); setActiveTab('liste') }}
               className="text-gray-400 hover:text-[#2DD4BF] transition-colors font-medium"
@@ -446,7 +446,7 @@ export default function PatientsClient({
         )}
 
         {/* Tab bar */}
-        <div className="flex items-center gap-5 overflow-x-auto border-b border-[#E7ECF2] [scrollbar-width:none] md:gap-7">
+        <div className="flex flex-wrap items-center gap-x-4 border-b border-[#E7ECF2] md:flex-nowrap md:gap-x-7 md:overflow-x-auto md:[scrollbar-width:none]">
           {TABS.map((tab) => {
             const disabled = tab.id !== 'liste' && patients.length === 0 && !(tab.id === 'hasta-karti' && showCreateCard)
             return (
@@ -454,7 +454,7 @@ export default function PatientsClient({
                 key={tab.id}
                 onClick={() => handleTabChange(tab.id)}
                 disabled={disabled}
-                className={`relative -mb-px whitespace-nowrap px-0 py-3 text-sm font-bold transition-colors ${
+                className={`relative -mb-px shrink-0 whitespace-nowrap px-0 py-3 text-[13px] font-bold md:text-sm transition-colors ${
                   activeTab === tab.id
                     ? 'text-[#142536] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#2DD4BF]'
                     : 'text-slate-400 hover:text-slate-600'
@@ -470,7 +470,7 @@ export default function PatientsClient({
       {/* Content */}
       <div className="flex-1 px-3 py-3 md:px-8 md:py-5">
         {activeTab !== 'liste' && (
-          <div className="mb-5">
+          <div className="mb-5 hidden md:block">
             <PatientSwitcher
               patients={patients}
               currentPatientId={selected?.id ?? null}

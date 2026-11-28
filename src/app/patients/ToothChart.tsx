@@ -1,6 +1,6 @@
 ﻿'use client'
 
-import React, { useId } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { classifyDiagnosis, classifyTreatment, type ToothFlags } from './toothFlags'
 
 export { classifyDiagnosis, classifyTreatment }
@@ -864,15 +864,34 @@ export default function ToothChart({
   markerColor?: string
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  // Dar ekranda (telefon) şemayı ekrana sığacak şekilde küçült
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  const naturalW = Math.max(
+    upperTeeth.reduce((t, n) => t + cellWidth(n), 0),
+    lowerTeeth.reduce((t, n) => t + cellWidth(n), 0),
+  )
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el || !naturalW) return
+    const update = () => {
+      const avail = el.clientWidth - 16
+      setScale(avail > 0 ? Math.min(1, avail / naturalW) : 1)
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [naturalW])
   const graftMarkers = [...states.entries()].filter(([, flags]) => flags.graft).map(([tooth]) => {
     const row = upperTeeth.includes(tooth) ? upperTeeth : lowerTeeth
     const index = row.indexOf(tooth)
     return index < 0 ? null : ((index + 0.5) / row.length) * 100
   }).filter((value): value is number => value !== null)
   return (
-    <div className="overflow-x-auto rounded-[22px] border border-[#F1E6D0] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFF9EF_100%)] px-2 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] sm:px-4">
+    <div ref={boxRef} className="overflow-hidden rounded-[22px] border border-[#F1E6D0] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFF9EF_100%)] px-2 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] sm:px-4">
       <ToothDefs />
-      <div className="mx-auto w-full min-w-[600px] max-w-[760px] py-2">
+      <div className="mx-auto w-full max-w-[760px] py-2" style={scale < 1 ? { width: naturalW, maxWidth: "none", zoom: scale } : undefined}>
         <NumberRow teeth={upperTeeth} selected={selected} states={states} onSelect={onSelect} hiddenTeeth={hiddenTeeth} markedTeeth={markedTeeth} markerColor={markerColor} />
         <TeethRow teeth={upperTeeth} jaw="upper" selected={selected} states={states} onSelect={onSelect} hiddenTeeth={hiddenTeeth} markedTeeth={markedTeeth} markerColor={markerColor} uid={`${uid}u`} />
         <div className="relative my-3 h-3">

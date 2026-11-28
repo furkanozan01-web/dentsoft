@@ -31,6 +31,12 @@ html {
   body {
     overflow-x: hidden;
   }
+  /* Tablolar telefonda ekrana sığsın: dar hücre boşluğu, sarılan yazı */
+  .overflow-x-auto > table :is(th, td) {
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+    font-size: 11px;
+  }
   .flex.min-h-screen > main {
     padding-top: 3rem;
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));

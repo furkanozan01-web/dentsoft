@@ -98,9 +98,9 @@ function HastaKartiTab({
       <div className="grid gap-5 xl:grid-cols-[2fr_1fr]">
         {/* Kişisel bilgiler */}
         <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-          <div className="mb-6 flex flex-col gap-4 border-b border-[#EEF2F6] pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-4 flex flex-col gap-3 border-b border-[#EEF2F6] pb-4 sm:flex-row sm:items-center sm:justify-between md:mb-6 md:gap-4 md:pb-5">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-xl font-black text-[#0F766E]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-base md:h-16 md:w-16 md:text-xl font-black text-[#0F766E]">
                 {patientInitials}
               </div>
               <div>
@@ -138,7 +138,7 @@ function HastaKartiTab({
             <h3 className="text-sm font-black text-[#0F2B3D]">Kişisel & İletişim Bilgileri</h3>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 md:gap-3 2xl:grid-cols-3">
             <InfoRow label="Ad" value={toTitleCase(patient.name)} />
             <InfoRow label="Soyad" value={toTitleCase(patient.surname)} />
             <InfoRow label="Cinsiyet" value={genderLabel} />
@@ -152,7 +152,7 @@ function HastaKartiTab({
             <InfoRow label="Telefon 2" value={patient.phone2 ?? '—'} />
             <InfoRow label="E-posta" value={patient.email ?? '—'} />
             <InfoRow label="Protokol No" value={patient.protocol_no ?? '—'} />
-            <div className="md:col-span-2 2xl:col-span-3">
+            <div className="col-span-2 2xl:col-span-3">
               <InfoRow label="Adres" value={patient.address ?? '—'} />
             </div>
           </div>
@@ -260,9 +260,9 @@ function HastaKartiTab({
 function InfoRow({ label, value }: { label: string; value: string }) {
   const missing = value === '—'
   return (
-    <div className="rounded-[14px] border border-[#EEF2F6] bg-[#FAFBFC] px-3.5 py-3">
+    <div className="rounded-[14px] border border-[#EEF2F6] bg-[#FAFBFC] px-3 py-2.5 md:px-3.5 md:py-3">
       <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-slate-400">{label}</p>
-      <p className={`text-sm font-bold ${missing ? 'text-slate-400' : 'text-[#0F2B3D]'}`}>{value}</p>
+      <p className={`break-words text-[13px] font-bold md:text-sm ${missing ? 'text-slate-400' : 'text-[#0F2B3D]'}`}>{value}</p>
     </div>
   )
 }
