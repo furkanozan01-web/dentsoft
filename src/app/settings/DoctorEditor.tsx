@@ -280,7 +280,7 @@ export function DoctorEditor({
             // Savunmacı: bozuk/eksik work_hours_json gün anahtarı çökme yapmasın.
             const day = hours[d.key] ?? { start: '09:00', end: '18:00', clinic: '', off: false }
             return (
-              <div key={d.key} className="grid grid-cols-[110px_1fr_1fr_1.2fr_auto] items-center gap-2">
+              <div key={d.key} className="grid grid-cols-[88px_1fr_1fr] items-center gap-2 md:grid-cols-[110px_1fr_1fr_1.2fr_auto]">
                 <span className="text-sm text-gray-600">{d.label}</span>
                 <input
                   type="time"

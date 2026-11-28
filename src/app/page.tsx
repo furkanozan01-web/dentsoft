@@ -391,22 +391,22 @@ export default async function DashboardPage() {
       <Sidebar fullName={profile?.full_name ?? user.email ?? ''} role={profile?.role ?? ''} canSeeFinans={canSeeFinans} canSeeAyarlar={canSeeAyarlar} />
 
       <main className="flex-1 overflow-y-auto">
-        <div className="flex items-center justify-between px-8 pt-7 pb-2">
+        <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-1 md:px-8 md:pt-7 md:pb-2">
           <div>
-            <h1 className="text-2xl font-bold text-[#0F2B3D]">Hoş geldiniz, Dt. {firstName}</h1>
-            <p className="mt-0.5 text-sm text-gray-400">Klinik performans özetiniz aşağıda</p>
+            <h1 className="text-lg font-bold text-[#0F2B3D] md:text-2xl">Hoş geldiniz, Dt. {firstName}</h1>
+            <p className="mt-0.5 text-xs capitalize text-gray-400 md:text-sm md:normal-case"><span className="md:hidden">{dateLabel}</span><span className="hidden md:inline">Klinik performans özetiniz aşağıda</span></p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <DashboardBell pendingCount={pendingCount ?? 0} todayAppts={bellAppts} overduePayments={bellPayments} />
-            <div className="flex items-center gap-2 rounded-xl border border-gray-100 bg-white px-3 py-2 text-sm text-gray-600">
+            <div className="hidden items-center gap-2 rounded-xl border border-gray-100 bg-white px-3 py-2 text-sm text-gray-600 md:flex">
               <IconCalendar />
               <span className="text-xs font-medium capitalize">{dateLabel}</span>
             </div>
           </div>
         </div>
 
-        <div className="space-y-6 px-8 py-5">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="space-y-4 px-3 py-3 md:space-y-6 md:px-8 md:py-5">
+          <div className="grid grid-cols-2 gap-3 md:gap-5 xl:grid-cols-4">
             <KpiCard
               href="/appointments?view=day"
               label="Bugünkü Hastalar"
@@ -442,8 +442,8 @@ export default async function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
-            <section className="relative overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] xl:col-span-3">
-              <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <section className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:rounded-[24px] md:p-6 xl:col-span-3">
+              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
                 <div>
                   <h2 className="text-base font-bold text-[#0F2B3D]">Bugünkü Randevular</h2>
                   <p className="text-xs text-gray-400">Günlük takvimin mini görünümü</p>
@@ -455,7 +455,7 @@ export default async function DashboardPage() {
               </div>
 
               {appointments.length === 0 ? (
-                <div className="flex min-h-[300px] flex-col items-center justify-center px-4 py-8 text-center">
+                <div className="flex min-h-[180px] flex-col items-center justify-center px-2 py-4 text-center md:min-h-[300px] md:px-4 md:py-8">
                   <CalendarEmptyIllustration />
                   <h3 className="mt-5 max-w-md text-lg font-bold text-[#0F2B3D]">Bugün için planlanmış randevu bulunmuyor.</h3>
                   <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">Yeni bir randevu oluşturabilir veya takviminizi görüntüleyebilirsiniz.</p>
@@ -465,14 +465,14 @@ export default async function DashboardPage() {
                   </Link>
                 </div>
               ) : (
-                <div className="relative space-y-3 border-l-2 border-[#2DD4BF]/25 pl-5">
+                <div className="relative space-y-3 border-l-2 border-[#2DD4BF]/25 pl-4 md:pl-5">
                   {appointments.map((appt) => <ApptRow key={appt.id} appt={appt} />)}
                 </div>
               )}
             </section>
 
-            <section className="relative overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] xl:col-span-2">
-              <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <section className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:rounded-[24px] md:p-6 xl:col-span-2">
+              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
                 <div>
                   <h2 className="text-base font-bold text-[#0F2B3D]">Son Hastalar</h2>
                   <p className="text-xs text-gray-400">Yeni kayıtlar</p>
@@ -508,7 +508,7 @@ export default async function DashboardPage() {
             </section>
           </div>
 
-          <section className="relative overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)]">
+          <section className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:rounded-[24px] md:p-6">
             <div className="mb-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
@@ -552,19 +552,19 @@ function KpiCard({ href, label, value, detail, icon, tone }: {
   }[tone]
 
   return (
-    <Link href={href} className="group relative min-h-[190px] overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(15,23,42,0.10)]">
+    <Link href={href} className="group relative min-h-[132px] overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-3.5 shadow md:min-h-[190px] md:rounded-[24px] md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(15,23,42,0.10)]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rounded-full bg-gradient-to-br from-slate-100 to-transparent opacity-80 transition duration-300 group-hover:scale-110"
       />
       <div className="relative z-10 flex items-start justify-between gap-4">
-        <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${iconClass}`}>{icon}</div>
+        <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg md:h-14 md:w-14 md:rounded-2xl ${iconClass}`}>{icon}</div>
         <IconChevronRight />
       </div>
-      <div className="relative z-10 mt-7 max-w-[88%]">
-        <p className="text-sm font-semibold text-slate-600">{label}</p>
-        <p className="mt-3 text-4xl font-black tracking-normal text-[#0F2B3D]">{value}</p>
-        <p className="mt-5 text-sm font-medium leading-6 text-slate-500 group-hover:text-[#0F2B3D]">{detail}</p>
+      <div className="relative z-10 mt-3 md:mt-7 md:max-w-[88%]">
+        <p className="text-xs font-semibold leading-4 text-slate-600 md:text-sm">{label}</p>
+        <p className="mt-1 text-2xl font-black tracking-normal text-[#0F2B3D] md:mt-3 md:text-4xl">{value}</p>
+        <p className="mt-1.5 hidden text-sm font-medium leading-6 text-slate-500 group-hover:text-[#0F2B3D] md:mt-5 md:block">{detail}</p>
       </div>
     </Link>
   )
@@ -585,7 +585,7 @@ function ApptRow({ appt }: { appt: AppointmentRow }) {
 
   return (
     <div className="relative rounded-xl border border-gray-100 px-4 py-3">
-      <span className="absolute -left-[30px] top-5 h-3 w-3 rounded-full border-2 border-white bg-[#2DD4BF]" />
+      <span className="absolute -left-[26px] top-5 h-3 w-3 md:-left-[30px] rounded-full border-2 border-white bg-[#2DD4BF]" />
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-bold text-[#0F2B3D]">{time} · {name}</p>

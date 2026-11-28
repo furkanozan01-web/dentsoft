@@ -673,7 +673,7 @@ function OralTab({
         {/* ─── Sol panel ─── */}
         <div className="space-y-5">
           {/* Diş şeması kartı */}
-          <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-base font-black text-[#0F2B3D]">FDI Diş Şeması</h2>
@@ -856,7 +856,7 @@ function OralTab({
         {/* ─── Sağ panel (paylaşılan) ─── */}
         <div className="space-y-4">
           {/* Hekim & Tarife & Tarih kartı — diyagnozda gizli */}
-          {parsedTab.kind !== 'diyagnoz' && <div className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          {parsedTab.kind !== 'diyagnoz' && <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-3 flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
                 <IconUserRound />
@@ -908,7 +908,7 @@ function OralTab({
           </div>}
 
           {/* İşlemler / Tanı kartı */}
-          <div className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-black text-[#0F2B3D]">
@@ -1023,7 +1023,7 @@ function OralTab({
       {/* ─── Kopyalama modalı ─── */}
       {copyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-[24px] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-sm rounded-[24px] bg-white p-4 md:p-6 shadow-2xl">
             <h3 className="mb-1 text-base font-black text-[#0F2B3D]">Kalemleri Kopyala</h3>
             <p className="mb-4 text-xs font-medium text-slate-500">
               {selectedItemIds.size} kalem → {copyModal.targetPlanType === 'planlama' ? 'Planlama' : 'Faz'} {copyModal.targetPlanNumber}
@@ -1067,7 +1067,7 @@ function OralTab({
 
       {transferModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-[24px] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-sm rounded-[24px] bg-white p-4 md:p-6 shadow-2xl">
             <h3 className="mb-1 text-base font-black text-[#0F2B3D]">Tedaviye Aktar</h3>
             <p className="mb-4 text-xs font-medium text-slate-500">
               {selectedItemIds.size} kalem, Tedavi sekmesine yapılmış işlem olarak eklenecek. Kalemin hekimi varsa o, yoksa sağ paneldeki hekim yazılır; ücret indirimli tutardır.

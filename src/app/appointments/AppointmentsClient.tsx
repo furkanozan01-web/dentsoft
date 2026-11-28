@@ -51,6 +51,14 @@ export default function AppointmentsClient({
 
   const [supabase] = useState(() => createClient())
   const [view, setView] = useState<'week' | 'day'>(initialView)
+  const [showFilters, setShowFilters] = useState(false)
+  // Telefonda açılış görünümü günlük (haftalık tablo dar ekrana sığmaz); adresle açıkça haftalık istenmediyse
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && !searchParams.get('view')) {
+      queueMicrotask(() => setView('day'))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const [shiftMode, setShiftMode] = useState<ShiftMode>(() =>
     searchParams.get('shift') === 'duty' ? 'duty' : 'work'
   )
@@ -274,15 +282,15 @@ export default function AppointmentsClient({
   return (
     <div className="flex min-h-full flex-col bg-[#F0F4F9]">
       {/* Header */}
-      <div className="px-6 pt-7 pb-4 lg:px-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="px-3 pt-4 pb-3 md:px-6 md:pt-7 md:pb-4 lg:px-8">
+        <div className="mb-3 flex items-center justify-between gap-3 md:mb-4 md:flex-wrap md:gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E] shadow-[0_10px_22px_rgba(45,212,191,0.14)]">
               <IconCalendarDays />
             </div>
             <div>
-              <h1 className="text-2xl font-black tracking-normal text-[#0F2B3D]">Randevu Yönetimi</h1>
-              <p className="mt-0.5 text-sm font-medium text-slate-400">Haftalık / günlük randevu takvimi</p>
+              <h1 className="text-xl font-black tracking-normal text-[#0F2B3D] md:text-2xl">Randevular</h1>
+              <p className="mt-0.5 hidden text-sm font-medium text-slate-400 md:block">Haftalık / günlük randevu takvimi</p>
             </div>
           </div>
           <button
@@ -290,7 +298,7 @@ export default function AppointmentsClient({
               setPrefill(null)
               setShowNew(true)
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] px-4 py-3 text-sm font-bold text-white md:py-2.5 shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
           >
             <IconPlus />
             Yeni Randevu
@@ -298,7 +306,7 @@ export default function AppointmentsClient({
         </div>
 
         {/* Controls */}
-        <div className="flex flex-wrap items-center gap-3 rounded-[22px] border border-slate-200/90 bg-white p-3 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <div className="flex flex-wrap items-center gap-2 rounded-[18px] border border-slate-200/90 bg-white p-2 shadow-[0_12px_32px_rgba(15,23,42,0.05)] md:gap-3 md:rounded-[22px] md:p-3">
           <div className="flex rounded-xl border border-[#E7ECF2] bg-slate-50 p-1">
             <button
               onClick={() => setView('week')}
@@ -339,9 +347,15 @@ export default function AppointmentsClient({
             </button>
           </div>
 
-          <span className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-black text-[#0F2B3D]">{rangeLabel}</span>
+          <span className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-[#0F2B3D] md:text-sm">{rangeLabel}</span>
 
-          <div className="min-w-0 flex-1" />
+          <button type="button" onClick={() => setShowFilters((v) => !v)} className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 md:hidden">
+            Filtre
+          </button>
+
+          <div className="hidden min-w-0 flex-1 md:block" />
+
+          <div className={`${showFilters ? 'grid' : 'hidden'} w-full gap-2 md:contents`}>
 
           <select
             value={branchFilter}
@@ -378,18 +392,19 @@ export default function AppointmentsClient({
               </option>
             ))}
           </select>
+          </div>
         </div>
       </div>
 
       {/* Calendar */}
-      <div className="px-6 pb-5 lg:px-8">
+      <div className="px-3 pb-4 md:px-6 md:pb-5 lg:px-8">
         {doctors.length === 0 ? (
           <div className="rounded-[24px] border border-slate-200/90 bg-white py-16 text-center text-sm text-gray-400 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             Önce Ayarlar → Diş Hekimi&apos;nden hekim ekleyin.
           </div>
         ) : (
           <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-            <div className="border-b border-[#EEF2F6] px-5 py-4">
+            <div className="border-b border-[#EEF2F6] px-4 py-3 md:px-5 md:py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-black text-[#0F2B3D]">Takvim görünümü</p>
@@ -431,7 +446,7 @@ export default function AppointmentsClient({
               <div
                 ref={calendarGridRef}
                 className="grid relative"
-                style={{ gridTemplateColumns: `64px repeat(${days.length}, 1fr)`, touchAction: 'none' }}
+                style={{ gridTemplateColumns: `64px repeat(${days.length}, 1fr)`, touchAction: 'pan-y' }}
               >
                 {/* Time gutter */}
                 <div className="relative bg-white" style={{ height: gridHeight }}>
@@ -515,6 +530,7 @@ export default function AppointmentsClient({
                             tabIndex={0}
                             className={`absolute left-1.5 right-1.5 select-none overflow-hidden rounded-xl border px-2.5 py-1.5 text-left text-[11px] shadow-[0_6px_14px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(15,23,42,0.10)] cursor-grab active:cursor-grabbing ${tone.card}`}
                             style={{
+                              touchAction: 'none',
                               top,
                               height,
                               opacity: a.status === 'pending' ? 0.86 : 1,
@@ -562,7 +578,7 @@ export default function AppointmentsClient({
       </div>
 
       {/* Online / pending requests */}
-      <div ref={pendingSectionRef} id="online-requests" className="scroll-mt-6 px-6 pb-8 lg:px-8">
+      <div ref={pendingSectionRef} id="online-requests" className="scroll-mt-6 px-3 pb-6 md:px-6 md:pb-8 lg:px-8">
         <div className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)] sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">

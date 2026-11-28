@@ -111,7 +111,7 @@ export default function KullaniciTab({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
         <div className="space-y-6">
           <section className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-        <div className="flex flex-col gap-4 border-b border-[#EEF2F6] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#EEF2F6] px-4 py-4 md:px-6 md:py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <SettingsIconBox><IconUsers /></SettingsIconBox>
             <div>
@@ -315,7 +315,7 @@ export default function KullaniciTab({
             <p className="text-xs font-semibold leading-5">RLS zorlaması sonraki adımda güçlendirilebilir.</p>
           </section>
 
-          <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-5 flex items-start gap-3">
               <SettingsIconBox><IconShield /></SettingsIconBox>
               <div>

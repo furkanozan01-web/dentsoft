@@ -27,7 +27,7 @@ export default function DefaultCostCard({ defaultCostBps, canManage, onChanged }
   })
 
   return (
-    <div className="flex flex-col gap-3 rounded-[20px] border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-[20px] border border-slate-200 bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between">
       <div className="max-w-xl">
         <h3 className="font-black text-[#142536]">Maliyet — Varsayılan masraf oranı</h3>
         <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-400">

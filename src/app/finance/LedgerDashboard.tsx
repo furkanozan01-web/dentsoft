@@ -284,7 +284,7 @@ function PeriodTableCard({
   const toneClass = tone === 'green' ? 'text-emerald-600 bg-emerald-50' : 'text-red-600 bg-red-50'
   return (
     <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5">
         <h3 className="font-black text-[#142536]">{title}</h3>
         {headerAction}
       </div>
@@ -351,7 +351,7 @@ function TransactionTable({ rows, tone, patientMap, doctorMap, partnerMap, pendi
 }
 
 function SectionHeader({ title, subtitle, action }: { title: string; subtitle: string; action?: ReactNode }) {
-  return <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5"><div><h3 className="font-black text-[#142536]">{title}</h3><p className="mt-1 text-xs font-semibold text-slate-400">{subtitle}</p></div>{action}</div>
+  return <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5"><div><h3 className="font-black text-[#142536]">{title}</h3><p className="mt-1 text-xs font-semibold text-slate-400">{subtitle}</p></div>{action}</div>
 }
 
 function ChartCard({ title, subtitle, action, children }: { title: string; subtitle: string; action?: ReactNode; children: ReactNode }) {
@@ -369,7 +369,7 @@ function ManagementRow({ title, meta, amount, badge, action }: { title: string; 
 function Empty({ text }: { text: string }) { return <p className="py-8 text-center text-sm font-semibold text-slate-400">{text}</p> }
 
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-[24px] bg-white shadow-2xl"><div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5"><h3 className="font-black text-[#142536]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100 text-slate-500">×</button></div>{children}</div></div>
+  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-[24px] bg-white shadow-2xl"><div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-4 py-4 md:px-6 md:py-5"><h3 className="font-black text-[#142536]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100 text-slate-500">×</button></div>{children}</div></div>
 }
 
 const field = 'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#2DD4BF]'

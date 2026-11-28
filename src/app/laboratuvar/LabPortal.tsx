@@ -122,7 +122,7 @@ export default function LabPortal({
   return (
     <div className="min-h-screen bg-[#F0F4F9]">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-6">
           <div>
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Laboratuvar Portalı</p>
             <h1 className="text-xl font-black text-[#142536]">{labName}</h1>
@@ -132,14 +132,14 @@ export default function LabPortal({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-6 py-6">
+      <main className="mx-auto max-w-5xl space-y-4 px-3 py-4 md:space-y-6 md:px-6 md:py-6">
         <section className="grid gap-4 sm:grid-cols-3">
           <Card label="Toplam bildirilen" value={money(totalDebt)} />
           <Card label="Kliniğin ödediği" value={money(totalPaid)} tone="green" />
           <Card label="Kalan alacağınız" value={money(remaining)} tone="amber" />
         </section>
 
-        <section className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <h2 className="font-black text-[#142536]">Yapılan İşi Bildir</h2>
           <p className="mt-1 text-xs font-semibold text-slate-400">Birim fiyat × adet otomatik hesaplanır ve kliniğin borcuna eklenir. Ödemeyi klinik yapar.</p>
 
@@ -193,7 +193,7 @@ export default function LabPortal({
           </div>
         </section>
 
-        <section className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <h2 className="font-black text-[#142536]">Hızlı Giriş Kalemlerim</h2>
           <p className="mt-1 text-xs font-semibold text-slate-400">Sık yaptığınız işleri birim fiyatıyla kaydedin; yukarıda tek tıkla seçersiniz.</p>
           <div className="mt-4 flex flex-wrap items-end gap-3">

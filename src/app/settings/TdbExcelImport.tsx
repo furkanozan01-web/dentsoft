@@ -65,7 +65,7 @@ export default function TdbExcelImport({ onClose, onDone }: { onClose: () => voi
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-      <div className="relative mx-4 flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-white p-6 shadow-2xl">
+      <div className="relative mx-4 flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-white p-4 md:p-6 shadow-2xl">
         <h2 className="text-base font-semibold text-[#0F2B3D]">TDB Tarifesini Dosyadan Yükle</h2>
         <p className="mt-1 text-xs text-gray-400">
           Resmî listeyi{' '}

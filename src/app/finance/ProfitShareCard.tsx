@@ -77,7 +77,7 @@ export default function ProfitShareCard({
   if (branches.length === 0) return null
 
   return (
-    <section className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+    <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-black text-[#142536]">Kâr Payı Dağıtımı</h3>

@@ -195,7 +195,7 @@ function NotGoruntuTab({
     <div className="grid gap-6 xl:grid-cols-2">
 
       {/* Klinik Notlar */}
-      <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="mb-[18px] flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
             <IconFileText />
@@ -348,7 +348,7 @@ function NotGoruntuTab({
       </section>
 
       {/* Röntgen & Görüntüler */}
-      <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="mb-[18px] flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EAF7FF] text-[#0284C7]">

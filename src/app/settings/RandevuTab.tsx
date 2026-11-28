@@ -18,7 +18,7 @@ function ScheduleStatCard({ title, value, tone, icon }: { title: string; value: 
     slate: 'bg-slate-100 text-slate-500',
   }[tone]
   return (
-    <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+    <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
       <span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span>
       <p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p>
       <p className="mt-1 text-2xl font-black text-[#142536]">{value}</p>
@@ -51,7 +51,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-6 flex items-start gap-3">
             <SettingsIconBox><IconCalendar /></SettingsIconBox>
             <div>
@@ -104,7 +104,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
         </section>
 
         <aside className="space-y-6">
-          <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-5 flex items-start gap-3">
               <SettingsIconBox><IconCalendar /></SettingsIconBox>
               <div>
@@ -118,7 +118,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
             <SummaryLine label="Tahmini günlük slot" value={String(slotCount)} />
           </section>
 
-          <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <h3 className="text-base font-black text-[#142536]">Online Randevu</h3>
             <div className="mt-4 flex flex-wrap gap-2">
               <span className={onlineBooking ? 'rounded-full bg-green-50 px-3 py-1.5 text-xs font-black text-green-700' : 'rounded-full bg-slate-100 px-3 py-1.5 text-xs font-black text-slate-500'}>{onlineBooking ? 'Açık' : 'Kapalı'}</span>
@@ -127,7 +127,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
             <div className="mt-4 flex items-start gap-2 rounded-[14px] border border-[#E7ECF2] bg-[#F8FAFC] px-4 py-3 text-xs font-semibold leading-5 text-slate-500"><IconInfo /><span>Online talepler onay bekleyen randevular alanında görüntülenir.</span></div>
           </section>
 
-          <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <h3 className="text-base font-black text-[#142536]">Çalışma Günleri</h3>
             <p className="mt-1 text-xs font-semibold text-slate-400">Varsayılan çalışma günleri</p>
             <div className="mt-4 grid grid-cols-7 gap-2">

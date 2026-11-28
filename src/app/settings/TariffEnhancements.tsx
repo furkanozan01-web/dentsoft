@@ -92,7 +92,7 @@ export function TariffCards({ items, branches, onHistory, onEdit }: { items: Tar
 }
 
 function ModalShell({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button aria-label="Kapat" className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" onClick={onClose}/><section className={`relative max-h-[92vh] w-full overflow-y-auto rounded-[26px] bg-white shadow-2xl ${wide ? 'max-w-5xl' : 'max-w-2xl'}`}><header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5"><h2 className="text-lg font-black text-[#142536]">{title}</h2><button onClick={onClose} className="h-9 w-9 rounded-xl bg-slate-100 font-black">×</button></header>{children}</section></div>
+  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button aria-label="Kapat" className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" onClick={onClose}/><section className={`relative max-h-[92vh] w-full overflow-y-auto rounded-[26px] bg-white shadow-2xl ${wide ? 'max-w-5xl' : 'max-w-2xl'}`}><header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-4 py-4 md:px-6 md:py-5"><h2 className="text-lg font-black text-[#142536]">{title}</h2><button onClick={onClose} className="h-9 w-9 rounded-xl bg-slate-100 font-black">×</button></header>{children}</section></div>
 }
 
 export function BulkPriceModal({ profileId, items, branches, onClose, onChanged }: { profileId: number; items: Tariff[]; branches: Branch[]; onClose: () => void; onChanged: () => void }) {

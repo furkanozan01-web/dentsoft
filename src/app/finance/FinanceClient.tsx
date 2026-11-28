@@ -292,8 +292,8 @@ export default function FinanceClient({
   return (
     <div className="flex flex-col min-h-full">
       {/* Header */}
-      <div className="px-8 pt-7 pb-0">
-        <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
+      <div className="px-4 pt-4 pb-0 md:px-8 md:pt-7">
+        <div className="flex items-center justify-between mb-3 md:mb-5 flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-[#5FD3C1]/15 text-[#1EAEA0]">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -302,7 +302,7 @@ export default function FinanceClient({
             </div>
             <div>
               <h1 className="text-xl font-black text-[#0F2B3D]">Finans Yönetimi</h1>
-              <p className="text-xs font-medium text-slate-400">Gelir, gider, alacak ve hakediş takibi</p>
+              <p className="hidden text-xs font-medium text-slate-400 md:block">Gelir, gider, alacak ve hakediş takibi</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -320,12 +320,12 @@ export default function FinanceClient({
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center border-b border-[#E7ECF2]">
+        <div className="flex items-center overflow-x-auto border-b border-[#E7ECF2] [scrollbar-width:none]">
           {TABS.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`-mb-px border-b-2 px-5 py-2.5 text-sm font-bold transition-colors ${
+              className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold transition-colors md:px-5 md:py-2.5 ${
                 tab === t.id ? 'border-[#2DD4BF] text-[#142536]' : 'border-transparent text-slate-400 hover:text-[#142536]'
               }`}
             >
@@ -335,7 +335,7 @@ export default function FinanceClient({
         </div>
       </div>
 
-      <div className="flex-1 px-8 py-6">
+      <div className="flex-1 px-3 py-4 md:px-8 md:py-6">
         {tab === 'bilgi' && (
           <BilgiTab
             monthIncome={monthIncome}

@@ -76,7 +76,7 @@ export function RolePermissionMatrix({ rolePermissions, isAdmin }: { rolePermiss
 
   return (
     <section className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-      <div className="border-b border-[#EEF2F6] px-6 py-5">
+      <div className="border-b border-[#EEF2F6] px-4 py-4 md:px-6 md:py-5">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
             <SettingsIconBox><IconShield /></SettingsIconBox>

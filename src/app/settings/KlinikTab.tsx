@@ -31,7 +31,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
       <div className="space-y-6">
         <BranchManager branches={branches} activeBranchId={activeBranchId} canManage={canManage} onChanged={onSaved} />
         <BranchSharesEditor branches={branches} doctors={doctors} canManage={canManage} onSaved={onSaved} />
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconImage /></SettingsIconBox>
             <div>
@@ -85,7 +85,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           </div>
         </section>
 
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-6 flex items-start gap-3">
             <SettingsIconBox><IconBuilding /></SettingsIconBox>
             <div>
@@ -185,7 +185,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
       </div>
 
       <aside className="space-y-6">
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconClipboard /></SettingsIconBox>
             <div>
@@ -206,7 +206,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           </div>
         </section>
 
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconReceipt /></SettingsIconBox>
             <div>

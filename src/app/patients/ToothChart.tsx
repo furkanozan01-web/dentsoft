@@ -870,9 +870,9 @@ export default function ToothChart({
     return index < 0 ? null : ((index + 0.5) / row.length) * 100
   }).filter((value): value is number => value !== null)
   return (
-    <div className="overflow-hidden rounded-[22px] border border-[#F1E6D0] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFF9EF_100%)] px-2 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] sm:px-4">
+    <div className="overflow-x-auto rounded-[22px] border border-[#F1E6D0] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFF9EF_100%)] px-2 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] sm:px-4">
       <ToothDefs />
-      <div className="mx-auto w-full max-w-[760px] py-2">
+      <div className="mx-auto w-full min-w-[600px] max-w-[760px] py-2">
         <NumberRow teeth={upperTeeth} selected={selected} states={states} onSelect={onSelect} hiddenTeeth={hiddenTeeth} markedTeeth={markedTeeth} markerColor={markerColor} />
         <TeethRow teeth={upperTeeth} jaw="upper" selected={selected} states={states} onSelect={onSelect} hiddenTeeth={hiddenTeeth} markedTeeth={markedTeeth} markerColor={markerColor} uid={`${uid}u`} />
         <div className="relative my-3 h-3">

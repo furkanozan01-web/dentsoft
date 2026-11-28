@@ -31,7 +31,7 @@ export function BranchSharesEditor({
 }) {
   const active = branches.filter((b) => b.is_active)
   return (
-    <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+    <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="mb-5 flex items-start gap-3">
         <SettingsIconBox><IconPie /></SettingsIconBox>
         <div>

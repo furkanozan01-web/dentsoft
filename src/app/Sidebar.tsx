@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -56,6 +57,7 @@ interface SidebarProps {
 export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAyarlar = true }: SidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
+  const [moreOpen, setMoreOpen] = useState(false)
   const gates: Record<'finans' | 'ayarlar', boolean> = { finans: canSeeFinans, ayarlar: canSeeAyarlar }
   const visibleNav = NAV.filter((item) => !item.gate || gates[item.gate])
 
@@ -74,8 +76,77 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
     .join('')
     .toLocaleUpperCase("tr-TR")
 
+  // Mobil alt çubuk: ilk 4 sayfa + "Menü" (kalanlar ve çıkış)
+  const primary = visibleNav.slice(0, 4)
+  const more = visibleNav.slice(4)
+  const moreActive = more.some((item) => pathname === item.href)
+  const tabBase = 'flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-bold transition-colors [&>span>svg]:h-[22px] [&>span>svg]:w-[22px]'
+
   return (
-    <aside className="w-56 bg-[#0F2B3D] flex flex-col h-screen sticky top-0 flex-shrink-0">
+    <>
+    {/* ── Mobil üst çubuk ── */}
+    <header className="fixed inset-x-0 top-0 z-40 flex h-12 items-center justify-between bg-[#0F2B3D] px-4 md:hidden">
+      <div className="flex items-center gap-2">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2DD4BF]">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#0F2B3D" aria-hidden="true"><path d="M12 2C8 2 5 5 5 8c0 2 .5 3.5 1 5 1 3 1.5 7 3 7s1.5-3 3-3 1.5 3 3 3 2-4 3-7c.5-1.5 1-3 1-5 0-3-3-6-7-6z" /></svg>
+        </div>
+        <span className="text-sm font-black text-white">DentSoft</span>
+      </div>
+      <button type="button" onClick={() => setMoreOpen(true)} className="flex items-center gap-2" aria-label="Hesap ve menü">
+        <span className="max-w-[120px] truncate text-xs font-semibold text-white/70">{fullName}</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2DD4BF] text-xs font-black text-[#0F2B3D]">{initials || 'DT'}</span>
+      </button>
+    </header>
+
+    {/* ── Mobil alt gezinme ── */}
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_rgba(15,23,42,0.06)] md:hidden" aria-label="Alt menü">
+      {primary.map(({ href, label, icon }) => {
+        const active = pathname === href
+        return (
+          <Link key={href} href={href} className={`${tabBase} ${active ? 'text-[#0F766E]' : 'text-slate-400'}`}>
+            <span className={`flex h-8 w-14 items-center justify-center rounded-full ${active ? 'bg-[#DDF8F4]' : ''}`}>{icon}</span>
+            {label}
+          </Link>
+        )
+      })}
+      <button type="button" onClick={() => setMoreOpen(true)} className={`${tabBase} ${moreActive ? 'text-[#0F766E]' : 'text-slate-400'}`}>
+        <span className={`flex h-8 w-14 items-center justify-center rounded-full ${moreActive ? 'bg-[#DDF8F4]' : ''}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </span>
+        Menü
+      </button>
+    </nav>
+
+    {/* ── Mobil menü sayfası ── */}
+    {moreOpen && (
+      <div className="fixed inset-0 z-50 md:hidden">
+        <button type="button" aria-label="Kapat" onClick={() => setMoreOpen(false)} className="absolute inset-0 bg-slate-950/50" />
+        <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl">
+          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200" />
+          <div className="mb-3 flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2DD4BF] text-sm font-black text-[#0F2B3D]">{initials || 'DT'}</span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-black text-[#0F2B3D]">{fullName}</p>
+              <p className="text-xs font-semibold capitalize text-slate-400">{role}</p>
+            </div>
+          </div>
+          <div className="space-y-1">
+            {more.map(({ href, label, icon }) => (
+              <Link key={href} href={href} onClick={() => setMoreOpen(false)} className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-bold ${pathname === href ? 'bg-[#DDF8F4] text-[#0F766E]' : 'text-[#0F2B3D] active:bg-slate-100'}`}>
+                <span className="text-slate-400 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>
+                {label}
+              </Link>
+            ))}
+            <button type="button" onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-sm font-bold text-red-600 active:bg-red-50">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+              Çıkış Yap
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <aside className="hidden md:flex w-56 bg-[#0F2B3D] flex-col h-screen sticky top-0 flex-shrink-0">
       {/* Logo */}
       <div className="px-4 py-5 border-b border-white/10">
         <div className="flex items-center gap-2.5">
@@ -125,5 +196,6 @@ export default function Sidebar({ fullName, role, canSeeFinans = true, canSeeAya
         </button>
       </div>
     </aside>
+    </>
   )
 }

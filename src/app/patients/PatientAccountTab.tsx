@@ -124,7 +124,7 @@ function HesapTab({
     <div className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-2">
         {/* Borç Özeti */}
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <SectionHeader
             icon={<IconChart />}
             title="Borç Özeti"
@@ -132,7 +132,7 @@ function HesapTab({
             iconClassName="bg-[#FFF7E6] text-[#B45309]"
           />
 
-          <div className="mt-5 rounded-[20px] border border-[#E7ECF2] bg-[#FAFBFC] px-6 py-5 text-center">
+          <div className="mt-5 rounded-[20px] border border-[#E7ECF2] bg-[#FAFBFC] px-4 py-4 md:px-6 md:py-5 text-center">
             <p className="text-xs font-black uppercase tracking-wide text-slate-400">{balance < 0 ? 'Alacak (Fazla Ödeme)' : 'Kalan Borç'}</p>
             <p className={`mt-1 text-3xl font-black ${balance < 0 ? 'text-blue-600' : clampedBalance > 0 ? 'text-red-600' : 'text-green-600'}`}>
               ₺{formatAmount(balance < 0 ? -balance : clampedBalance)}
@@ -200,7 +200,7 @@ function HesapTab({
         </section>
 
         {/* Ödeme Geçmişi */}
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <SectionHeader
               icon={<IconCreditCard />}

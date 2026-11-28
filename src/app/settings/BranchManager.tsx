@@ -28,7 +28,7 @@ export default function BranchManager({ branches, activeBranchId, canManage, onC
     else { toast.success(value === 'all' ? 'Tüm şubeler görünümü açıldı' : 'Aktif şube değiştirildi'); onChanged() }
   })
 
-  return <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+  return <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div><h2 className="text-base font-black text-[#142536]">Şube Yönetimi</h2><p className="mt-1 text-sm font-medium text-slate-400">Aktif şubeyi seçin veya klinik çatısına yeni şube ekleyin.</p></div>
       <div className="flex flex-wrap gap-2">
@@ -68,7 +68,7 @@ function EditBranchModal({ branch, onClose, onSuccess }: { branch: Branch; onClo
 }
 
 function BranchModal({ title, error, onClose, children }: { title: string; pending: boolean; error?: string; onClose: () => void; children: ReactNode }) {
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white shadow-2xl"><div className="flex items-center justify-between border-b border-slate-100 px-6 py-5"><h3 className="font-black text-[#142536]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100">×</button></div>{error && <p className="mx-6 mt-5 rounded-xl bg-red-50 p-3 text-sm font-bold text-red-600">{error}</p>}{children}</div></div>
+  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white shadow-2xl"><div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 md:px-6 md:py-5"><h3 className="font-black text-[#142536]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100">×</button></div>{error && <p className="mx-6 mt-5 rounded-xl bg-red-50 p-3 text-sm font-bold text-red-600">{error}</p>}{children}</div></div>
 }
 
 function BranchFields({ branch }: { branch?: Branch }) {

@@ -97,7 +97,7 @@ function HastaKartiTab({
       {/* ── Ana grid ── */}
       <div className="grid gap-5 xl:grid-cols-[2fr_1fr]">
         {/* Kişisel bilgiler */}
-        <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-6 flex flex-col gap-4 border-b border-[#EEF2F6] pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-xl font-black text-[#0F766E]">
@@ -161,7 +161,7 @@ function HastaKartiTab({
         {/* Yan panel */}
         <div className="space-y-4">
           {/* Hasta Bakiyesi */}
-          <div className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-black text-[#0F2B3D]">Hasta Bakiyesi</h3>
@@ -208,7 +208,7 @@ function HastaKartiTab({
           </div>
 
           {/* Durum */}
-          <div className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <h3 className="mb-4 text-sm font-black text-[#0F2B3D]">Durum</h3>
             <div className="flex items-center gap-2">
               <span className={`h-2.5 w-2.5 rounded-full ${patient.status === 'active' ? 'bg-green-500' : 'bg-slate-400'}`} />
@@ -657,14 +657,14 @@ function AnamnezBox({
 
   if (loading) {
     return (
-      <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <p className="text-sm font-medium text-gray-400">Anamnez yükleniyor…</p>
       </div>
     )
   }
 
   return (
-    <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+    <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="mb-6 flex flex-col gap-4 border-b border-[#EEF2F6] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">

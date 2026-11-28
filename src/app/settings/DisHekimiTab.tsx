@@ -38,7 +38,7 @@ export default function DisHekimiTab({ doctors, branches, isAdmin, onChanged }: 
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
         <section className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-          <div className="flex flex-col gap-4 border-b border-[#EEF2F6] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[#EEF2F6] px-4 py-4 md:px-6 md:py-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <SettingsIconBox><IconUsers /></SettingsIconBox>
               <div>
@@ -113,7 +113,7 @@ export default function DisHekimiTab({ doctors, branches, isAdmin, onChanged }: 
             <div className="mb-3 flex items-start gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/70"><IconAlert /></span><div><h3 className="text-sm font-black">Hakediş Durumu</h3><p className="mt-1 text-xs font-semibold leading-5">{undefinedModelCount > 0 ? undefinedModelCount + ' hekimde ödeme modeli tanımsız.' : 'Tüm hekimlerde ödeme modeli tanımlı.'}</p></div></div>
             <p className="text-xs font-semibold leading-5">Hakediş hesaplaması için her hekime ödeme modeli tanımlanmalıdır.</p>
           </section>
-          <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+          <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-5 flex items-start gap-3"><SettingsIconBox><IconWallet /></SettingsIconBox><div><h3 className="text-base font-black text-[#142536]">Ödeme Modeli Türleri</h3><p className="mt-1 text-xs font-semibold text-slate-400">Finans hakediş ekranında bu modele göre hesaplanır.</p></div></div>
             <div className="space-y-3"><PaymentInfoRow title="Sabit Maaş" description="Aylık sabit tutar üzerinden takip edilir." icon={<IconWallet />} /><PaymentInfoRow title="Komisyon" description="Ciro veya net kâr oranına göre hesaplanır." icon={<IconPercent />} /><PaymentInfoRow title="Karma Model" description="Maaş ve komisyon birlikte kullanılır." icon={<IconClipboard />} /></div>
           </section>
@@ -127,7 +127,7 @@ export default function DisHekimiTab({ doctors, branches, isAdmin, onChanged }: 
 }
 function DoctorStatCard({ title, value, tone, icon }: { title: string; value: number; tone: 'blue' | 'green' | 'amber'; icon: ReactNode }) {
   const toneClass = { blue: 'bg-[#EAF7FF] text-[#0284C7]', green: 'bg-green-50 text-green-600', amber: 'bg-amber-50 text-amber-600' }[tone]
-  return <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"><span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span><p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p><p className="mt-1 text-3xl font-black text-[#142536]">{value}</p></div>
+  return <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"><span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span><p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p><p className="mt-1 text-3xl font-black text-[#142536]">{value}</p></div>
 }
 function PaymentInfoRow({ title, description, icon }: { title: string; description: string; icon: ReactNode }) {
   return <div className="flex items-start gap-3 rounded-2xl border border-[#EEF2F6] bg-[#FAFBFC] px-4 py-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F766E] shadow-[0_8px_18px_rgba(15,23,42,0.04)]">{icon}</span><span><strong className="block text-sm font-black text-[#142536]">{title}</strong><span className="mt-0.5 block text-xs font-semibold leading-5 text-slate-400">{description}</span></span></div>

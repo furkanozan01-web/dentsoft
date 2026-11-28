@@ -213,7 +213,7 @@ function FaturaTab({
       </div>
       {mode === 'kagit' && <PaperInvoicePanel patient={patient} transactions={transactions} treatments={treatments} onChanged={onChanged} />}
       {mode === 'efatura' && <>
-      <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <SectionHeader
             icon={<IconReceipt />}
@@ -302,7 +302,7 @@ function FaturaTab({
       </section>
 
       <section className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-        <div className="flex flex-col gap-3 border-b border-[#EEF2F6] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#EEF2F6] px-4 py-4 md:px-6 md:py-5 sm:flex-row sm:items-center sm:justify-between">
           <SectionHeader
             icon={<IconFileText />}
             title="Fatura Önizleme"
@@ -315,7 +315,7 @@ function FaturaTab({
         </div>
 
         <div className="p-4 sm:p-6">
-          <div className="mx-auto max-w-5xl rounded-[22px] border border-[#EEF2F6] bg-white p-5 shadow-[0_10px_28px_rgba(15,23,42,0.04)] sm:p-8">
+          <div className="mx-auto max-w-5xl rounded-[22px] border border-[#EEF2F6] bg-white p-4 md:p-5 shadow-[0_10px_28px_rgba(15,23,42,0.04)] sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex items-start gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6FFFA] text-[#0F766E]">

@@ -131,7 +131,7 @@ export default function BilgiTab({
       </div>
 
       {/* 6 Aylık Gelir-Gider Grafiği */}
-      <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <SectionTitle
             icon={<IconBarChart />}
@@ -158,7 +158,7 @@ export default function BilgiTab({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Tedavi dağılımı — pie/doughnut */}
-        <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <SectionTitle
             icon={<IconPie />}
             title="En Çok Uygulanan Tedaviler"
@@ -207,7 +207,7 @@ export default function BilgiTab({
         </div>
 
         {/* Son işlemler */}
-        <div className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <SectionTitle
             icon={<IconList />}
             title="Son İşlemler"

@@ -1,6 +1,6 @@
 ﻿'use client'
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { calcAge } from './formatters'
 import { toTitleCase } from '@/lib/format'
 import type { Patient } from './types'
@@ -57,7 +57,7 @@ function ListeTab({
   return (
     <div className="space-y-5">
       {/* Action bar */}
-      <div className="flex flex-wrap items-center gap-3 rounded-[22px] border border-slate-200/90 bg-white p-3 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <div className="hidden md:flex flex-wrap items-center gap-3 rounded-[22px] border border-slate-200/90 bg-white p-3 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={onNewPatient}
@@ -142,6 +142,24 @@ function ListeTab({
         </div>
       </div>
 
+      <MobilePatientList
+        patients={patients}
+        search={search}
+        onSearch={onSearch}
+        statusFilter={statusFilter}
+        onStatusFilter={onStatusFilter}
+        treatmentStatusFilter={treatmentStatusFilter}
+        onTreatmentStatusFilter={onTreatmentStatusFilter}
+        treatmentTypeFilter={treatmentTypeFilter}
+        onTreatmentTypeFilter={onTreatmentTypeFilter}
+        treatmentTypeOptions={treatmentTypeOptions}
+        onOpen={onOpen}
+        onEdit={onEdit}
+        onNewPatient={onNewPatient}
+        activeCount={activeCount}
+        riskyCount={riskyCount}
+      />
+
       {filterLabel && (
         <div className="flex items-center justify-between rounded-2xl border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-4 py-3 text-sm">
           <span className="font-bold text-[#0F2B3D]">{filterLabel}</span>
@@ -149,14 +167,14 @@ function ListeTab({
         </div>
       )}
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="hidden gap-3 md:grid md:grid-cols-3">
         {summaryCards.map((card) => (
           <SummaryCard key={card.label} {...card} />
         ))}
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <div className="hidden md:block overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         {patients.length === 0 ? (
           <div className="py-16 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0]">
@@ -271,6 +289,137 @@ function ListeTab({
           <span>Sayfa 1 / 1</span>
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Telefon: kart liste. Dokununca hasta kartı açılır; ara/mesaj tek dokunuş. */
+function MobilePatientList({
+  patients, search, onSearch, statusFilter, onStatusFilter, treatmentStatusFilter, onTreatmentStatusFilter,
+  treatmentTypeFilter, onTreatmentTypeFilter, treatmentTypeOptions, onOpen, onEdit, onNewPatient, activeCount, riskyCount,
+}: {
+  patients: Patient[]
+  search: string
+  onSearch: (v: string) => void
+  statusFilter: 'all' | 'active' | 'passive'
+  onStatusFilter: (v: 'all' | 'active' | 'passive') => void
+  treatmentStatusFilter: 'all' | 'active' | 'done'
+  onTreatmentStatusFilter: (v: 'all' | 'active' | 'done') => void
+  treatmentTypeFilter: string
+  onTreatmentTypeFilter: (v: string) => void
+  treatmentTypeOptions: string[]
+  onOpen: (p: Patient) => void
+  onEdit: (p: Patient) => void
+  onNewPatient: () => void
+  activeCount: number
+  riskyCount: number
+}) {
+  const [showFilters, setShowFilters] = useState(false)
+  const extraFilters = (treatmentStatusFilter !== 'all' ? 1 : 0) + (treatmentTypeFilter !== 'all' ? 1 : 0)
+  const phoneHref = (raw: string | null) => (raw ? 'tel:' + raw.replace(/[^+\d]/g, '') : null)
+  const chip = (on: boolean) =>
+    `shrink-0 rounded-full px-4 py-2 text-xs font-black transition ${on ? 'bg-[#142536] text-white' : 'bg-white text-slate-500 border border-[#E7ECF2]'}`
+
+  return (
+    <div className="space-y-3 md:hidden">
+      <div className="sticky top-12 z-20 -mx-3 space-y-2 bg-[#F0F4F9] px-3 pb-2 pt-1">
+        <div className="relative">
+          <IconSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            inputMode="search"
+            placeholder="Hasta ara (ad, soyad, telefon)"
+            value={search}
+            onChange={(e) => onSearch(e.target.value)}
+            className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white pl-11 pr-4 text-base font-medium text-[#0F2B3D] outline-none placeholder:text-slate-400 focus:border-[#2DD4BF]"
+          />
+        </div>
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+          {(['all', 'active', 'passive'] as const).map((f) => (
+            <button key={f} type="button" onClick={() => onStatusFilter(f)} className={chip(statusFilter === f)}>
+              {f === 'all' ? 'Tümü' : f === 'active' ? 'Aktif' : 'Pasif'}
+            </button>
+          ))}
+          <button type="button" onClick={() => setShowFilters((v) => !v)} className={chip(showFilters || extraFilters > 0)}>
+            Filtre{extraFilters > 0 ? ` (${extraFilters})` : ''}
+          </button>
+        </div>
+        {showFilters && (
+          <div className="grid gap-2 rounded-2xl border border-[#E7ECF2] bg-white p-3">
+            <select value={treatmentStatusFilter} onChange={(e) => onTreatmentStatusFilter(e.target.value as 'all' | 'active' | 'done')} className="h-11 rounded-xl border border-[#E7ECF2] bg-white px-3 text-sm font-bold text-slate-600" aria-label="Tedavi durumu">
+              <option value="all">Tüm tedaviler</option>
+              <option value="active">Devam eden</option>
+              <option value="done">Biten</option>
+            </select>
+            <select value={treatmentTypeFilter} onChange={(e) => onTreatmentTypeFilter(e.target.value)} className="h-11 rounded-xl border border-[#E7ECF2] bg-white px-3 text-sm font-bold text-slate-600" aria-label="İşlem türü">
+              <option value="all">Tüm işlem türleri</option>
+              {treatmentTypeOptions.map((type) => <option key={type} value={type}>{type}</option>)}
+            </select>
+          </div>
+        )}
+      </div>
+
+      <button
+        type="button"
+        onClick={onNewPatient}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] text-sm font-black text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] active:scale-[0.99]"
+      >
+        <IconPlus />
+        Yeni Hasta
+      </button>
+
+      <p className="px-1 text-xs font-bold text-slate-400">
+        {patients.length} hasta · {activeCount} aktif{riskyCount > 0 ? ` · ${riskyCount} riskli` : ''}
+      </p>
+
+      {patients.length === 0 ? (
+        <div className="rounded-2xl border border-slate-200/90 bg-white py-12 text-center text-sm font-bold text-[#0F2B3D]">
+          {search ? 'Arama sonucu bulunamadı.' : 'Henüz hasta kaydı yok.'}
+        </div>
+      ) : (
+        <ul className="space-y-2">
+          {patients.map((p) => {
+            const tel = phoneHref(p.phone1)
+            const age = calcAge(p.birth_date)
+            return (
+              <li key={p.id} className="flex items-stretch overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_16px_rgba(15,23,42,0.04)]">
+                <button type="button" onClick={() => onOpen(p)} className="flex min-w-0 flex-1 items-center gap-3 p-3 text-left active:bg-slate-50">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-sm font-black text-[#0F766E]">
+                    {p.name[0]}{p.surname[0]}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-black text-[#0F2B3D]">{toTitleCase(p.name)} {toTitleCase(p.surname)}</span>
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-400">
+                      {age != null && <span>{age} yaş</span>}
+                      {p.phone1 && <span>{p.phone1}</span>}
+                    </span>
+                    <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${p.status === 'active' ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>
+                        {p.status === 'active' ? 'Aktif' : 'Pasif'}
+                      </span>
+                      {p.untrusted && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-black text-red-600"><IconAlertMini />Güvenilmez</span>
+                      )}
+                    </span>
+                  </span>
+                </button>
+                <div className="flex flex-col border-l border-[#EEF2F6]">
+                  {tel ? (
+                    <a href={tel} aria-label="Ara" className="flex flex-1 items-center justify-center px-4 text-[#0F766E] active:bg-[#E9FBF8]">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+                    </a>
+                  ) : (
+                    <span className="flex flex-1 items-center justify-center px-4 text-slate-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg></span>
+                  )}
+                  <button type="button" onClick={() => onEdit(p)} aria-label="Düzenle" className="flex flex-1 items-center justify-center border-t border-[#EEF2F6] px-4 text-slate-400 active:bg-slate-50">
+                    <IconPencil />
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
 }

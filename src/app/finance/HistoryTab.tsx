@@ -45,7 +45,7 @@ export default function HistoryTab({ txs, patients, partners, doctors, onPatient
 
   return (
     <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5">
         <div>
           <h3 className="font-black text-[#142536]">İşlem Geçmişi</h3>
           <p className="mt-1 text-xs font-semibold text-slate-400">Tüm gelir ve gider hareketleri, en yeniden eskiye.</p>

@@ -20,7 +20,7 @@ export default function PatientQuickActions({ phone, onPay, onAppointment, onPre
     action()
   }
 
-  return <section className="rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+  return <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
     <div className="mb-4"><h3 className="text-sm font-black text-[#0F2B3D]">Hızlı İşlemler</h3><p className="mt-1 text-xs font-semibold text-slate-400">Hasta işlemlerine güvenli ve hızlı erişim</p></div>
     <ActionGroup title="Hasta İşlemleri">
       <Action label="Ödeme Al" onClick={onPay} icon={<IconCard/>}/>

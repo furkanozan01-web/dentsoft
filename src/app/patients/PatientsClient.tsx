@@ -401,8 +401,8 @@ export default function PatientsClient({
   return (
     <div className="flex min-h-full flex-col bg-[#F0F4F9]">
       {/* Header */}
-      <div className="px-6 pt-7 pb-0 lg:px-8">
-        <div className="mb-5 flex items-center gap-3">
+      <div className="px-4 pt-4 pb-0 md:px-6 md:pt-7 lg:px-8">
+        <div className="mb-3 flex items-center gap-3 md:mb-5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0] shadow-[0_10px_22px_rgba(45,212,191,0.14)]">
             <svg
               width="19"
@@ -422,8 +422,8 @@ export default function PatientsClient({
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-black tracking-normal text-[#0F2B3D]">Hasta Yönetimi</h1>
-            <p className="mt-0.5 text-sm font-medium text-slate-400">Hasta kayıtları ve detaylı yönetim</p>
+            <h1 className="text-xl font-black tracking-normal text-[#0F2B3D] md:text-2xl">Hasta Yönetimi</h1>
+            <p className="mt-0.5 hidden text-sm font-medium text-slate-400 md:block">Hasta kayıtları ve detaylı yönetim</p>
           </div>
         </div>
 
@@ -446,7 +446,7 @@ export default function PatientsClient({
         )}
 
         {/* Tab bar */}
-        <div className="flex items-center gap-7 overflow-x-auto border-b border-[#E7ECF2]">
+        <div className="flex items-center gap-5 overflow-x-auto border-b border-[#E7ECF2] [scrollbar-width:none] md:gap-7">
           {TABS.map((tab) => {
             const disabled = tab.id !== 'liste' && patients.length === 0 && !(tab.id === 'hasta-karti' && showCreateCard)
             return (
@@ -468,7 +468,7 @@ export default function PatientsClient({
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-8 py-5">
+      <div className="flex-1 px-3 py-3 md:px-8 md:py-5">
         {activeTab !== 'liste' && (
           <div className="mb-5">
             <PatientSwitcher

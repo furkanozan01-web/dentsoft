@@ -302,7 +302,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
   return (
     <div className="space-y-6">
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
-        <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+        <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <SectionHeader
             icon={<IconClipboard />}
             title="Yeni Reçete"
@@ -489,7 +489,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
         </section>
       </div>
 
-      <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <SectionHeader
           icon={<IconFileText />}
           title="Reçete Geçmişi"

@@ -145,7 +145,7 @@ function PeriAssistantInner() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-20 right-4 md:bottom-5 md:right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="flex w-[340px] flex-col rounded-2xl border border-[#2DD4BF]/30 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:w-[380px]">
           {/* Header */}

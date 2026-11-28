@@ -68,8 +68,8 @@ export default function SettingsClient({
   return (
     <div className="flex min-h-full flex-col bg-[#F6F8FB]">
       {/* Header */}
-      <div className="px-8 pt-7 pb-0">
-        <div className="mb-6 flex items-center gap-3">
+      <div className="px-4 pt-4 pb-0 md:px-8 md:pt-7">
+        <div className="mb-3 flex items-center gap-3 md:mb-6">
           <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[14px] bg-[#5FD3C1]/15 text-[#1EAEA0]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
@@ -78,17 +78,17 @@ export default function SettingsClient({
           </div>
           <div>
             <h1 className="text-xl font-bold text-[#0F2B3D]">Ayarlar</h1>
-            <p className="text-xs text-gray-400">Klinik, hekim, kullanıcı ve sistem yapılandırması</p>
+            <p className="hidden text-xs text-gray-400 md:block">Klinik, hekim, kullanıcı ve sistem yapılandırması</p>
           </div>
         </div>
 
         {/* Tab bar */}
-        <div className="flex items-center gap-8 overflow-x-auto border-b border-[#E7ECF2]">
+        <div className="flex items-center gap-5 overflow-x-auto border-b border-[#E7ECF2] [scrollbar-width:none] md:gap-8">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`-mb-px border-b-2 px-1 pb-3 pt-1 text-sm font-bold transition-colors whitespace-nowrap ${
+              className={`-mb-px shrink-0 border-b-2 px-1 pb-3 pt-2 text-sm font-bold transition-colors whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'border-[#2DD4BF] text-[#0F2B3D]'
                   : 'border-transparent text-slate-400 hover:text-[#142536]'
@@ -101,7 +101,7 @@ export default function SettingsClient({
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-8 py-6">
+      <div className="flex-1 px-3 py-4 md:px-8 md:py-6">
         {activeTab === 'klinik' && <KlinikTab clinic={clinic} branches={branches} doctors={initialDoctors} activeBranchId={activeBranchId} canManage={isAdmin} onSaved={refresh} />}
         {activeTab === 'dis-hekimi' && (
           <DisHekimiTab doctors={initialDoctors} branches={branches} isAdmin={isAdmin} onChanged={refresh} />

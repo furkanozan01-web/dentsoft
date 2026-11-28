@@ -23,6 +23,20 @@ html {
   font-size: 80%;
 }
 
+/* Mobil: okunaklı yazı boyutu + sabit üst/alt çubuklara yer + yatay taşma emniyeti */
+@media (max-width: 767px) {
+  html {
+    font-size: 90%;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  .flex.min-h-screen > main {
+    padding-top: 3rem;
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
