@@ -20,11 +20,11 @@
 .ev-sheet .dt span { font-family: "Segoe UI", Arial, sans-serif; font-weight: 500; font-size: .72em; color: var(--ink-2); margin-left: 6px; text-transform: uppercase; letter-spacing: .08em; }
 .ev-sheet .blk { margin-bottom: 3mm; }
 .ev-sheet .kv { display: grid; grid-template-columns: repeat(3, 1fr); border-top: .6pt solid var(--rule); border-left: .6pt solid var(--rule); }
-.ev-sheet .kv > div { border-right: .6pt solid var(--rule); border-bottom: .6pt solid var(--rule); padding: 1mm 1.6mm; min-height: 8.8mm; }
+.ev-sheet .kv > div { border-right: .6pt solid var(--rule); border-bottom: .6pt solid var(--rule); padding: .8mm 1.6mm; min-height: 7.6mm; }
 .ev-sheet .kv b { display: block; font-size: .72em; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); font-weight: 600; }
 .ev-sheet .kv .w2 { grid-column: span 2; }
 .ev-sheet .kv .w3 { grid-column: span 3; }
-.ev-sheet .anam { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+.ev-sheet .anam { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 4mm; }
 .ev-sheet .ai { display: flex; justify-content: space-between; gap: 3mm; padding: .8mm 0; border-bottom: .5pt dotted var(--rule); }
 .ev-sheet .ai .yn { white-space: nowrap; font-size: .92em; }
 .ev-sheet .box { display: inline-block; width: 2.9mm; height: 2.9mm; border: .7pt solid var(--ink); vertical-align: -.3mm; margin: 0 .6mm 0 1.6mm; position: relative; }
@@ -36,39 +36,37 @@
 .ev-sheet .blank { display: inline-block; border-bottom: .6pt solid var(--ink-2); min-width: 28mm; height: 1em; vertical-align: -.15em; }
 .ev-sheet p.t { margin: 0 0 1.5mm; text-align: justify; hyphens: auto; }
 
-.ev-sheet .txt h4 { margin: 2.4mm 0 .7mm; font-size: 1em; font-weight: 700; }
+.ev-sheet .txt h4 { margin: 1.8mm 0 .4mm; font-size: .94em; font-weight: 700; }
 .ev-sheet .txt h4:first-child { margin-top: 0; }
-.ev-sheet .txt p { margin: 0 0 1.1mm; text-align: justify; hyphens: auto; }
+.ev-sheet .txt p { margin: 0 0 .8mm; text-align: justify; hyphens: auto; }
 .ev-sheet .txt ul { margin: 0 0 1.1mm; padding-left: 5mm; list-style: disc; }
-.ev-sheet .txt li { margin: 0 0 .7mm; text-align: justify; }
+.ev-sheet .txt li { margin: 0 0 .5mm; text-align: justify; }
 .ev-sheet .ok { margin-top: 3mm; font-weight: 700; text-align: right; }
 
-.ev-sheet .sigs { margin-top: auto; padding-top: 4mm; display: flex; flex-direction: column; gap: 3.2mm; }
+.ev-sheet .sigs { margin-top: auto; padding-top: 2.4mm; display: flex; flex-direction: column; gap: 1.8mm; }
 .ev-sheet .nusha { font-weight: 600; font-size: .95em; }
 .ev-sheet .signer { display: grid; grid-template-columns: 44mm 1fr 42mm; gap: 4mm; align-items: end; }
 .ev-sheet .signer .who b { display: block; text-transform: uppercase; letter-spacing: .06em; font-size: .8em; color: var(--ink-2); }
 .ev-sheet .signer .who span { display: block; min-height: 1.3em; }
 .ev-sheet .fill { display: flex; flex-direction: column; gap: .6mm; font-size: .78em; color: var(--ink-2); }
 .ev-sheet .fill i { font-style: normal; }
-.ev-sheet .fill .u { border-bottom: .7pt solid var(--ink); height: 7mm; }
+.ev-sheet .fill .u { border-bottom: .7pt solid var(--ink); height: 5.6mm; }
 .ev-sheet .date { text-align: right; font-size: .92em; }
 
-.ev-sheet .senet { border: 1.1pt solid var(--ink); padding: 3.2mm 5mm 3.4mm; font-size: .98em; }
-.ev-sheet .sn-top { display: grid; grid-template-columns: 1.3fr 1.5fr .7fr .8fr; border: .8pt solid var(--ink); margin-bottom: 2.2mm; }
-.ev-sheet .sn-top > div { padding: .6mm 1.4mm; border-right: .8pt solid var(--ink); text-align: center; }
-.ev-sheet .sn-top > div:last-child { border-right: 0; }
-.ev-sheet .sn-top b { display: block; font-size: .68em; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
-.ev-sheet .sn-top span { font-weight: 500; font-size: 1.05em; }
-.ev-sheet .sn-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.2mm; }
-.ev-sheet .sn-h .dt { margin: 0; font-size: 1.25em; letter-spacing: .06em; }
-.ev-sheet .sn-h .nama { font-size: .74em; font-weight: 700; letter-spacing: .1em; border: .9pt solid var(--ink); padding: .3mm 2mm; }
-.ev-sheet .senet p.t { line-height: 1.5; margin-bottom: 1.6mm; }
-.ev-sheet .sn-ln { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1mm 4mm; }
-.ev-sheet .sn-ln .ln .v { min-height: 4.2mm; }
-.ev-sheet .sn-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2.2mm; }
-.ev-sheet .sn-parties > div { border: .6pt solid var(--rule); padding: 1.2mm 2.2mm; font-size: .92em; line-height: 1.5; min-height: 24mm; }
-.ev-sheet .sn-parties .hd { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .8em; margin-bottom: .2mm; }
-.ev-sheet .sn-parties .hd .kn { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+.ev-sheet .band { margin: 2.6mm 0 1mm; padding: .5mm 2mm; font-size: .9em; font-weight: 700; letter-spacing: .04em; border-left: 1.6mm solid var(--ink); border-bottom: .5pt solid var(--rule); }
+.ev-sheet .txt .band:first-child { margin-top: 0; }
+.ev-sheet .kabul { margin-top: 3mm; padding-top: 2.2mm; border-top: .8pt solid var(--ink); }
+.ev-sheet .bono { margin-top: 2.6mm; }
+.ev-sheet .bono p.t { line-height: 1.5; margin-bottom: 1.4mm; }
+.ev-sheet .bn-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm; }
+.ev-sheet .bn-h .dt { margin: 0; font-size: 1.3em; letter-spacing: .12em; }
+.ev-sheet .bn-h .nama { font-size: .78em; font-weight: 700; letter-spacing: .1em; }
+.ev-sheet .kabul p.t { line-height: 1.42; margin-bottom: 1.2mm; }
+.ev-sheet .kabul p.kb-id { font-size: .94em; line-height: 1.55; }
+.ev-sheet .hs-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm; align-items: start; }
+.ev-sheet .hs-more { color: var(--ink-2); font-style: italic; font-size: .84em; margin-top: .6mm; }
+.ev-sheet .hs-total { text-align: right; margin-top: 1.2mm; font-size: .96em; }
+.ev-sheet .hs-total span { color: var(--ink-2); font-size: .85em; }
 
 .ev-sheet .hesap { margin-top: 4mm; }
 .ev-sheet .hs-sum { display: grid; grid-template-columns: repeat(4, 1fr); border-top: .6pt solid var(--rule); border-left: .6pt solid var(--rule); margin-top: 2.4mm; }
