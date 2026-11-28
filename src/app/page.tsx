@@ -393,7 +393,7 @@ export default async function DashboardPage() {
       <main className="flex-1 overflow-y-auto">
         <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-1 md:px-8 md:pt-7 md:pb-2">
           <div>
-            <h1 className="text-lg font-bold text-[#0F2B3D] md:text-2xl">Hoş geldiniz, Dt. {firstName}</h1>
+            <h1 className="text-lg font-bold text-[#111113] md:text-2xl">Hoş geldiniz, Dt. {firstName}</h1>
             <p className="mt-0.5 text-xs capitalize text-gray-400 md:text-sm md:normal-case"><span className="md:hidden">{dateLabel}</span><span className="hidden md:inline">Klinik performans özetiniz aşağıda</span></p>
           </div>
           <div className="flex items-center gap-2 md:gap-4">
@@ -445,10 +445,10 @@ export default async function DashboardPage() {
             <section className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:rounded-[24px] md:p-6 xl:col-span-3">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
                 <div>
-                  <h2 className="text-base font-bold text-[#0F2B3D]">Bugünkü Randevular</h2>
+                  <h2 className="text-base font-bold text-[#111113]">Bugünkü Randevular</h2>
                   <p className="text-xs text-gray-400">Günlük takvimin mini görünümü</p>
                 </div>
-                <Link href="/appointments?view=day" className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-semibold text-[#0F2B3D] shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:border-[#2DD4BF]/50 hover:bg-[#E9FBF8]">
+                <Link href="/appointments?view=day" className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-semibold text-[#111113] shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:border-[#C9A24D]/50 hover:bg-[#FAF3DF]">
                   <IconCalendar />
                   Günlüğe Git
                 </Link>
@@ -457,15 +457,15 @@ export default async function DashboardPage() {
               {appointments.length === 0 ? (
                 <div className="flex min-h-[180px] flex-col items-center justify-center px-2 py-4 text-center md:min-h-[300px] md:px-4 md:py-8">
                   <CalendarEmptyIllustration />
-                  <h3 className="mt-5 max-w-md text-lg font-bold text-[#0F2B3D]">Bugün için planlanmış randevu bulunmuyor.</h3>
+                  <h3 className="mt-5 max-w-md text-lg font-bold text-[#111113]">Bugün için planlanmış randevu bulunmuyor.</h3>
                   <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">Yeni bir randevu oluşturabilir veya takviminizi görüntüleyebilirsiniz.</p>
-                  <Link href="/appointments?action=new" className="mt-6 inline-flex items-center gap-2 rounded-[14px] bg-gradient-to-br from-[#7DE2D1] to-[#2DD4BF] px-4 py-3 text-sm font-bold text-[#0F2B3D] shadow-[0_12px_24px_rgba(45,212,191,0.24)] transition hover:-translate-y-0.5 hover:from-[#69d9c7] hover:to-[#22c7b2]">
+                  <Link href="/appointments?action=new" className="mt-6 inline-flex items-center gap-2 rounded-[14px] bg-gradient-to-br from-[#7DE2D1] to-[#C9A24D] px-4 py-3 text-sm font-bold text-[#111113] shadow-[0_12px_24px_rgba(201,162,77,0.24)] transition hover:-translate-y-0.5 hover:from-[#69d9c7] hover:to-[#22c7b2]">
                     <IconPlus />
                     Randevu Oluştur
                   </Link>
                 </div>
               ) : (
-                <div className="relative space-y-3 border-l-2 border-[#2DD4BF]/25 pl-4 md:pl-5">
+                <div className="relative space-y-3 border-l-2 border-[#C9A24D]/25 pl-4 md:pl-5">
                   {appointments.map((appt) => <ApptRow key={appt.id} appt={appt} />)}
                 </div>
               )}
@@ -474,7 +474,7 @@ export default async function DashboardPage() {
             <section className="relative overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(15,23,42,0.06)] md:rounded-[24px] md:p-6 xl:col-span-2">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
                 <div>
-                  <h2 className="text-base font-bold text-[#0F2B3D]">Son Hastalar</h2>
+                  <h2 className="text-base font-bold text-[#111113]">Son Hastalar</h2>
                   <p className="text-xs text-gray-400">Yeni kayıtlar</p>
                 </div>
                 <DashboardNewPatientButton />
@@ -490,7 +490,7 @@ export default async function DashboardPage() {
                         {initials(p.name, p.surname)}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-bold text-[#0F2B3D]">{p.name} {p.surname}</p>
+                        <p className="truncate text-sm font-bold text-[#111113]">{p.name} {p.surname}</p>
                         <p className="truncate text-xs text-gray-400">{p.phone1 ?? 'Telefon bilgisi eksik'}</p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2 text-xs font-semibold text-slate-400">
@@ -499,7 +499,7 @@ export default async function DashboardPage() {
                       </div>
                     </Link>
                   ))}
-                  <Link href="/patients" className="inline-flex items-center gap-1 pt-2 text-xs font-bold text-[#1E9E90] transition hover:text-[#0F766E] hover:underline">
+                  <Link href="/patients" className="inline-flex items-center gap-1 pt-2 text-xs font-bold text-[#1E9E90] transition hover:text-[#8A6A1F] hover:underline">
                     Tüm hastaları görüntüle
                     <IconMiniChevronRight />
                   </Link>
@@ -515,7 +515,7 @@ export default async function DashboardPage() {
                   <IconBell />
                 </span>
                 <div>
-                  <h2 className="text-base font-bold text-[#0F2B3D]">Dikkat Gerekenler</h2>
+                  <h2 className="text-base font-bold text-[#111113]">Dikkat Gerekenler</h2>
                   <p className="text-xs text-gray-400">Takip edilmesi gereken işlemler</p>
                 </div>
               </div>
@@ -545,7 +545,7 @@ function KpiCard({ href, label, value, detail, icon, tone }: {
   tone: 'teal' | 'amber' | 'purple' | 'blue'
 }) {
   const iconClass = {
-    teal: 'from-[#7DE2D1] to-[#2DD4BF] shadow-[#2DD4BF]/25',
+    teal: 'from-[#7DE2D1] to-[#C9A24D] shadow-[#C9A24D]/25',
     amber: 'from-[#FCD34D] to-[#F59E0B] shadow-[#F59E0B]/25',
     purple: 'from-[#8B5CF6] to-[#5B3DF5] shadow-[#6D5DF6]/25',
     blue: 'from-[#60A5FA] to-[#3B82F6] shadow-[#3B82F6]/25',
@@ -563,8 +563,8 @@ function KpiCard({ href, label, value, detail, icon, tone }: {
       </div>
       <div className="relative z-10 mt-3 md:mt-7 md:max-w-[88%]">
         <p className="text-xs font-semibold leading-4 text-slate-600 md:text-sm">{label}</p>
-        <p className="mt-1 text-2xl font-black tracking-normal text-[#0F2B3D] md:mt-3 md:text-4xl">{value}</p>
-        <p className="mt-1.5 hidden text-sm font-medium leading-6 text-slate-500 group-hover:text-[#0F2B3D] md:mt-5 md:block">{detail}</p>
+        <p className="mt-1 text-2xl font-black tracking-normal text-[#111113] md:mt-3 md:text-4xl">{value}</p>
+        <p className="mt-1.5 hidden text-sm font-medium leading-6 text-slate-500 group-hover:text-[#111113] md:mt-5 md:block">{detail}</p>
       </div>
     </Link>
   )
@@ -576,7 +576,7 @@ function ApptRow({ appt }: { appt: AppointmentRow }) {
   const name = appt.patient ? `${appt.patient.name} ${appt.patient.surname}` : '—'
   const statusMap: Record<string, { label: string; cls: string }> = {
     pending: { label: 'Onay bekliyor', cls: 'bg-yellow-100 text-yellow-700' },
-    scheduled: { label: 'Planlandı', cls: 'bg-[#2DD4BF]/15 text-[#0F2B3D]' },
+    scheduled: { label: 'Planlandı', cls: 'bg-[#C9A24D]/15 text-[#111113]' },
     done: { label: 'Tamamlandı', cls: 'bg-green-100 text-green-700' },
     cancelled: { label: 'İptal', cls: 'bg-red-100 text-red-600' },
     no_show: { label: 'Gelmedi', cls: 'bg-gray-100 text-gray-500' },
@@ -585,10 +585,10 @@ function ApptRow({ appt }: { appt: AppointmentRow }) {
 
   return (
     <div className="relative rounded-xl border border-gray-100 px-4 py-3">
-      <span className="absolute -left-[26px] top-5 h-3 w-3 md:-left-[30px] rounded-full border-2 border-white bg-[#2DD4BF]" />
+      <span className="absolute -left-[26px] top-5 h-3 w-3 md:-left-[30px] rounded-full border-2 border-white bg-[#C9A24D]" />
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-bold text-[#0F2B3D]">{time} · {name}</p>
+          <p className="text-sm font-bold text-[#111113]">{time} · {name}</p>
           <p className="truncate text-xs text-gray-400">{appt.doctor?.name ? `Dt. ${appt.doctor.name}` : 'Hekim yok'} · {appt.treatment_note ?? `${appt.duration_min} dk`}</p>
         </div>
         <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${status.cls}`}>{status.label}</span>
@@ -630,7 +630,7 @@ function AlertItem({
     <div className="grid grid-cols-[auto_1fr] items-center gap-3 rounded-2xl border border-[#EEF2F6] bg-white px-4 py-3 text-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,23,42,0.05)] sm:grid-cols-[auto_1fr_auto_auto]">
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${iconWrapCls}`}>{icon}</span>
       <div className="min-w-0">
-        <p className="font-bold text-[#0F2B3D]">{title}</p>
+        <p className="font-bold text-[#111113]">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-gray-500">{text}</p>
       </div>
       <span className={`col-start-2 w-fit shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold sm:col-start-auto ${tagCls}`}>
@@ -662,7 +662,7 @@ function IconCalendar() {
   return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
 }
 function IconChevronRight() {
-  return <svg className="mt-1 text-[#0F2B3D] transition-transform duration-200 group-hover:translate-x-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+  return <svg className="mt-1 text-[#111113] transition-transform duration-200 group-hover:translate-x-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
 }
 function IconMiniChevronRight() {
   return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -723,16 +723,16 @@ function CalendarEmptyIllustration() {
     <svg className="h-[132px] w-[168px] opacity-90" viewBox="0 0 168 132" fill="none" aria-hidden="true">
       <ellipse cx="84" cy="116" rx="58" ry="10" fill="#DDE7F1" opacity="0.7" />
       <rect x="30" y="23" width="108" height="84" rx="20" fill="#FFFFFF" stroke="#DDE7F1" strokeWidth="2" />
-      <path d="M30 45C30 32.85 39.85 23 52 23H116C128.15 23 138 32.85 138 45V51H30V45Z" fill="#2DD4BF" />
-      <rect x="53" y="14" width="10" height="22" rx="5" fill="#0F766E" />
-      <rect x="105" y="14" width="10" height="22" rx="5" fill="#0F766E" />
+      <path d="M30 45C30 32.85 39.85 23 52 23H116C128.15 23 138 32.85 138 45V51H30V45Z" fill="#C9A24D" />
+      <rect x="53" y="14" width="10" height="22" rx="5" fill="#8A6A1F" />
+      <rect x="105" y="14" width="10" height="22" rx="5" fill="#8A6A1F" />
       <rect x="50" y="65" width="16" height="14" rx="4" fill="#E1F8F4" />
       <rect x="76" y="65" width="16" height="14" rx="4" fill="#E1F8F4" />
       <rect x="102" y="65" width="16" height="14" rx="4" fill="#E1F8F4" />
       <rect x="50" y="87" width="16" height="14" rx="4" fill="#E1F8F4" />
       <rect x="76" y="87" width="16" height="14" rx="4" fill="#D8F3EE" />
-      <circle cx="121" cy="91" r="22" fill="#F0FDFA" stroke="#99F6E4" strokeWidth="2" />
-      <path d="M111 91.5L118 98L132 82" stroke="#0F766E" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="121" cy="91" r="22" fill="#F0FDFA" stroke="#E8D49A" strokeWidth="2" />
+      <path d="M111 91.5L118 98L132 82" stroke="#8A6A1F" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="42" cy="70" r="8" fill="#FDE68A" opacity="0.8" />
       <circle cx="136" cy="35" r="6" fill="#BFDBFE" opacity="0.9" />
     </svg>

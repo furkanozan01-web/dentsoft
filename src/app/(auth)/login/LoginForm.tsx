@@ -31,7 +31,7 @@ export default function LoginForm() {
             placeholder="Klinik e-postası"
             autoComplete="email"
             required
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF] transition-colors"
+            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#C9A24D] focus:ring-1 focus:ring-[#C9A24D] transition-colors"
           />
           <input
             name="username"
@@ -39,7 +39,7 @@ export default function LoginForm() {
             placeholder="Kullanıcı adı"
             autoComplete="username"
             required
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF] transition-colors"
+            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#C9A24D] focus:ring-1 focus:ring-[#C9A24D] transition-colors"
           />
           <input
             name="password"
@@ -47,7 +47,7 @@ export default function LoginForm() {
             placeholder="Şifre"
             autoComplete="current-password"
             required
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#2DD4BF] focus:ring-1 focus:ring-[#2DD4BF] transition-colors"
+            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-[#C9A24D] focus:ring-1 focus:ring-[#C9A24D] transition-colors"
           />
           {state?.error && (
             <p className="text-red-500 text-sm">{state.error}</p>
@@ -55,7 +55,7 @@ export default function LoginForm() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full py-3 px-4 bg-[#0F2B3D] hover:bg-[#14364A] disabled:opacity-60 text-white rounded-xl font-medium transition-colors text-sm"
+            className="w-full py-3 px-4 bg-[#111113] hover:bg-[#14364A] disabled:opacity-60 text-white rounded-xl font-medium transition-colors text-sm"
           >
             {pending ? 'Giriş yapılıyor…' : 'Giriş Yap'}
           </button>

@@ -61,7 +61,7 @@ function ListeTab({
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={onNewPatient}
-            className="inline-flex items-center gap-2 rounded-[14px] bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
+            className="inline-flex items-center gap-2 rounded-[14px] bg-gradient-to-br from-[#D9B968] to-[#A8832F] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
           >
             <IconPlus />
             Yeni Hasta
@@ -69,7 +69,7 @@ function ListeTab({
           <button
             disabled={!selected}
             onClick={() => selected && onEdit(selected)}
-            className="inline-flex items-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-bold text-slate-500 transition hover:bg-slate-50 hover:text-[#0F2B3D] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex items-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-bold text-slate-500 transition hover:bg-slate-50 hover:text-[#111113] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <IconEdit />
             Düzenle
@@ -94,8 +94,8 @@ function ListeTab({
               onClick={() => onStatusFilter(f)}
               className={`rounded-lg px-3 py-2 text-xs font-bold transition ${
                 statusFilter === f
-                  ? 'bg-[#142536] text-white shadow-sm'
-                  : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'
+                  ? 'bg-[#1A1A1D] text-white shadow-sm'
+                  : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'
               }`}
             >
               {f === 'all' ? 'Tümü' : f === 'active' ? 'Aktif' : 'Pasif'}
@@ -106,7 +106,7 @@ function ListeTab({
         <select
           value={treatmentStatusFilter}
           onChange={(e) => onTreatmentStatusFilter(e.target.value as 'all' | 'active' | 'done')}
-          className="h-12 rounded-2xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+          className="h-12 rounded-2xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
           aria-label="Tedavi durumu filtresi"
         >
           <option value="all">Tüm tedaviler</option>
@@ -117,7 +117,7 @@ function ListeTab({
         <select
           value={treatmentTypeFilter}
           onChange={(e) => onTreatmentTypeFilter(e.target.value)}
-          className="h-12 rounded-2xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+          className="h-12 rounded-2xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
           aria-label="İşlem türü filtresi"
         >
           <option value="all">Tüm işlem türleri</option>
@@ -137,7 +137,7 @@ function ListeTab({
             placeholder="Hasta ara..."
             value={search}
             onChange={(e) => onSearch(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white pl-11 pr-4 text-sm font-medium text-[#0F2B3D] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+            className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white pl-11 pr-4 text-sm font-medium text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
           />
         </div>
       </div>
@@ -161,8 +161,8 @@ function ListeTab({
       />
 
       {filterLabel && (
-        <div className="flex items-center justify-between rounded-2xl border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-4 py-3 text-sm">
-          <span className="font-bold text-[#0F2B3D]">{filterLabel}</span>
+        <div className="flex items-center justify-between rounded-2xl border border-[#C9A24D]/25 bg-[#C9A24D]/10 px-4 py-3 text-sm">
+          <span className="font-bold text-[#111113]">{filterLabel}</span>
           <span className="text-xs font-semibold text-slate-500">{patients.length} hasta</span>
         </div>
       )}
@@ -177,10 +177,10 @@ function ListeTab({
       <div className="hidden md:block overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         {patients.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#A8832F]">
               <IconUsers />
             </div>
-            <p className="mt-4 text-sm font-bold text-[#0F2B3D]">
+            <p className="mt-4 text-sm font-bold text-[#111113]">
               {search ? 'Arama sonucu bulunamadı.' : 'Henüz hasta kaydı yok. Yeni hasta ekleyin.'}
             </p>
           </div>
@@ -208,18 +208,18 @@ function ListeTab({
                     key={p.id}
                     onClick={() => onSelect(p)}
                     className={`h-20 cursor-pointer border-b border-[#EEF2F6] transition duration-200 last:border-0 ${
-                      isSelected ? 'bg-[#2DD4BF]/10 hover:bg-[#2DD4BF]/12' : 'hover:bg-[#FAFEFD]'
+                      isSelected ? 'bg-[#C9A24D]/10 hover:bg-[#C9A24D]/12' : 'hover:bg-[#FAFEFD]'
                     }`}
                   >
                     <td className="px-5 text-xs font-bold text-slate-400">{i + 1}</td>
                     <td className="px-5">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-sm font-black text-[#0F766E]">
+                        <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#FBF4E2] text-sm font-black text-[#8A6A1F]">
                           {p.name[0]}
                           {p.surname[0]}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-black text-[#0F2B3D]">
+                          <p className="truncate font-black text-[#111113]">
                             {toTitleCase(p.name)} {toTitleCase(p.surname)}
                           </p>
                           {p.untrusted && (
@@ -262,7 +262,7 @@ function ListeTab({
                         </button>
                         <button
                           onClick={(e) => { e.stopPropagation(); onEdit(p) }}
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#E9FBF8] hover:text-[#0F766E]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F]"
                           title="Düzenle"
                         >
                           <IconPencil />
@@ -318,7 +318,7 @@ function MobilePatientList({
   const extraFilters = (treatmentStatusFilter !== 'all' ? 1 : 0) + (treatmentTypeFilter !== 'all' ? 1 : 0)
   const phoneHref = (raw: string | null) => (raw ? 'tel:' + raw.replace(/[^+\d]/g, '') : null)
   const chip = (on: boolean) =>
-    `shrink-0 rounded-full px-4 py-2 text-xs font-black transition ${on ? 'bg-[#142536] text-white' : 'bg-white text-slate-500 border border-[#E7ECF2]'}`
+    `shrink-0 rounded-full px-4 py-2 text-xs font-black transition ${on ? 'bg-[#1A1A1D] text-white' : 'bg-white text-slate-500 border border-[#E7ECF2]'}`
 
   return (
     <div className="space-y-3 md:hidden">
@@ -331,7 +331,7 @@ function MobilePatientList({
             placeholder="Hasta ara (ad, soyad, telefon)"
             value={search}
             onChange={(e) => onSearch(e.target.value)}
-            className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white pl-11 pr-4 text-base font-medium text-[#0F2B3D] outline-none placeholder:text-slate-400 focus:border-[#2DD4BF]"
+            className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white pl-11 pr-4 text-base font-medium text-[#111113] outline-none placeholder:text-slate-400 focus:border-[#C9A24D]"
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -362,7 +362,7 @@ function MobilePatientList({
       <button
         type="button"
         onClick={onNewPatient}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] text-sm font-black text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] active:scale-[0.99]"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-[#D9B968] to-[#A8832F] text-sm font-black text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] active:scale-[0.99]"
       >
         <IconPlus />
         Yeni Hasta
@@ -373,7 +373,7 @@ function MobilePatientList({
       </p>
 
       {patients.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200/90 bg-white py-12 text-center text-sm font-bold text-[#0F2B3D]">
+        <div className="rounded-2xl border border-slate-200/90 bg-white py-12 text-center text-sm font-bold text-[#111113]">
           {search ? 'Arama sonucu bulunamadı.' : 'Henüz hasta kaydı yok.'}
         </div>
       ) : (
@@ -384,11 +384,11 @@ function MobilePatientList({
             return (
               <li key={p.id} className="flex items-stretch overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_16px_rgba(15,23,42,0.04)]">
                 <button type="button" onClick={() => onOpen(p)} className="flex min-w-0 flex-1 items-center gap-3 p-3 text-left active:bg-slate-50">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-sm font-black text-[#0F766E]">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FBF4E2] text-sm font-black text-[#8A6A1F]">
                     {p.name[0]}{p.surname[0]}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] font-black text-[#0F2B3D]">{toTitleCase(p.name)} {toTitleCase(p.surname)}</span>
+                    <span className="block truncate text-[15px] font-black text-[#111113]">{toTitleCase(p.name)} {toTitleCase(p.surname)}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-400">
                       {age != null && <span>{age} yaş</span>}
                       {p.phone1 && <span>{p.phone1}</span>}
@@ -405,7 +405,7 @@ function MobilePatientList({
                 </button>
                 <div className="flex flex-col border-l border-[#EEF2F6]">
                   {tel ? (
-                    <a href={tel} aria-label="Ara" className="flex flex-1 items-center justify-center px-4 text-[#0F766E] active:bg-[#E9FBF8]">
+                    <a href={tel} aria-label="Ara" className="flex flex-1 items-center justify-center px-4 text-[#8A6A1F] active:bg-[#FAF3DF]">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
                     </a>
                   ) : (
@@ -436,7 +436,7 @@ function SummaryCard({
   icon: ReactNode
 }) {
   const toneClass = {
-    teal: 'bg-[#DDF8F4] text-[#0F766E]',
+    teal: 'bg-[#F6EBCB] text-[#8A6A1F]',
     green: 'bg-[#DCFCE7] text-[#15803D]',
     red: 'bg-[#FFE2E2] text-[#DC2626]',
   }[tone]
@@ -448,7 +448,7 @@ function SummaryCard({
           {icon}
         </span>
         <div>
-          <p className="text-2xl font-black leading-none text-[#0F2B3D]">{value}</p>
+          <p className="text-2xl font-black leading-none text-[#111113]">{value}</p>
           <p className="mt-1 text-xs font-bold text-slate-400">{label}</p>
         </div>
       </div>

@@ -403,7 +403,7 @@ export default function PatientsClient({
       {/* Header */}
       <div className="px-4 pt-4 pb-0 md:px-6 md:pt-7 lg:px-8">
         <div className={`mb-3 items-center gap-3 md:mb-5 md:flex ${activeTab==='liste'?'flex':'hidden'}`}>
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0] shadow-[0_10px_22px_rgba(45,212,191,0.14)]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#A8832F] shadow-[0_10px_22px_rgba(201,162,77,0.14)]">
             <svg
               width="19"
               height="19"
@@ -422,7 +422,7 @@ export default function PatientsClient({
             </svg>
           </div>
           <div>
-            <h1 className="text-xl font-black tracking-normal text-[#0F2B3D] md:text-2xl">Hasta Yönetimi</h1>
+            <h1 className="text-xl font-black tracking-normal text-[#111113] md:text-2xl">Hasta Yönetimi</h1>
             <p className="mt-0.5 hidden text-sm font-medium text-slate-400 md:block">Hasta kayıtları ve detaylı yönetim</p>
           </div>
         </div>
@@ -432,14 +432,14 @@ export default function PatientsClient({
           <div className="mb-2 flex items-center gap-1.5 text-xs md:mb-3">
             <button
               onClick={() => { setSelected(null); setActiveTab('liste') }}
-              className="text-gray-400 hover:text-[#2DD4BF] transition-colors font-medium"
+              className="text-gray-400 hover:text-[#C9A24D] transition-colors font-medium"
             >
               Hastalar
             </button>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-gray-300" aria-hidden="true">
               <polyline points="9 18 15 12 9 6" />
             </svg>
-            <span className="text-[#0F2B3D] font-semibold">
+            <span className="text-[#111113] font-semibold">
               {selected ? `${selected.name} ${selected.surname}` : 'Hasta seçilmedi'}
             </span>
           </div>
@@ -456,7 +456,7 @@ export default function PatientsClient({
                 disabled={disabled}
                 className={`relative -mb-px shrink-0 whitespace-nowrap px-0 py-3 text-[13px] font-bold md:text-sm transition-colors ${
                   activeTab === tab.id
-                    ? 'text-[#142536] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#2DD4BF]'
+                    ? 'text-[#1A1A1D] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#C9A24D]'
                     : 'text-slate-400 hover:text-slate-600'
                 } disabled:opacity-30 disabled:cursor-not-allowed`}
               >
@@ -698,8 +698,8 @@ function ImportantNotesReminder({
   onDismiss: () => void
 }) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0F2B3D]/45 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="important-notes-title">
-      <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-red-200 bg-white shadow-[0_28px_70px_rgba(15,43,61,0.25)]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#111113]/45 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="important-notes-title">
+      <div className="w-full max-w-xl overflow-hidden rounded-[24px] border border-red-200 bg-white shadow-[0_28px_70px_rgba(17,17,19,0.25)]">
         <div className="flex items-start gap-4 border-b border-red-100 bg-red-50 px-6 py-5">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-xl font-black text-white shadow-[0_10px_22px_rgba(220,38,38,0.22)]">!</span>
           <div className="min-w-0 flex-1">
@@ -719,7 +719,7 @@ function ImportantNotesReminder({
                 ÖNEMLİ
                 <span className="font-semibold text-slate-400">{new Date(note.created_at).toLocaleDateString('tr-TR')}</span>
               </div>
-              <p className="whitespace-pre-wrap text-sm font-semibold leading-6 text-[#142536]">{note.content}</p>
+              <p className="whitespace-pre-wrap text-sm font-semibold leading-6 text-[#1A1A1D]">{note.content}</p>
             </article>
           ))}
         </div>
@@ -728,7 +728,7 @@ function ImportantNotesReminder({
           <button type="button" onClick={onDismiss} disabled={pending} className="h-10 rounded-xl border border-red-200 bg-white px-4 text-xs font-black text-red-700 transition hover:bg-red-50 disabled:opacity-40">
             {pending ? 'Kaydediliyor...' : 'Bir Daha Gösterme'}
           </button>
-          <button type="button" onClick={onOpenNotes} disabled={pending} className="h-10 rounded-xl bg-[#142536] px-4 text-xs font-black text-white transition hover:bg-[#0F2B3D] disabled:opacity-40">
+          <button type="button" onClick={onOpenNotes} disabled={pending} className="h-10 rounded-xl bg-[#1A1A1D] px-4 text-xs font-black text-white transition hover:bg-[#111113] disabled:opacity-40">
             Not & Görüntüye Git
           </button>
         </div>
@@ -764,12 +764,12 @@ function PatientCreateCard({
     <section className="mx-auto max-w-5xl rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="mb-6 flex flex-col gap-3 border-b border-[#EEF2F6] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-black text-[#0F2B3D]">Yeni Hasta Kartı</h2>
+          <h2 className="text-lg font-black text-[#111113]">Yeni Hasta Kartı</h2>
           <p className="mt-1 text-sm font-semibold text-slate-400">
             Hasta bilgilerini girip kartı oluşturun. Protokol numarası P00001 formatında otomatik verilir.
           </p>
         </div>
-        <span className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-xs font-black text-[#0F766E]">
+        <span className="rounded-full bg-[#FBF4E2] px-3 py-1.5 text-xs font-black text-[#8A6A1F]">
           P00001 formatı
         </span>
       </div>
@@ -786,7 +786,7 @@ function PatientCreateCard({
           <CardField label="Soyad *" name="surname" required placeholder="Hasta soyadı" />
           <label className="block">
             <span className="mb-2 block text-xs font-black text-slate-500">Cinsiyet</span>
-            <select name="gender" className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]">
+            <select name="gender" className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]">
               <option value="">Seçiniz</option>
               <option value="male">Erkek</option>
               <option value="female">Kadın</option>
@@ -804,7 +804,7 @@ function PatientCreateCard({
               name="address"
               rows={3}
               placeholder="Adres..."
-              className="w-full resize-none rounded-[14px] border border-[#E7ECF2] bg-white px-3 py-3 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="w-full resize-none rounded-[14px] border border-[#E7ECF2] bg-white px-3 py-3 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
           </label>
         </div>
@@ -820,7 +820,7 @@ function PatientCreateCard({
           <button
             type="submit"
             disabled={pending}
-            className="h-12 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-5 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105 disabled:opacity-50"
+            className="h-12 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-5 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105 disabled:opacity-50"
           >
             {pending ? 'Kaydediliyor...' : 'Hasta Kartını Kaydet'}
           </button>
@@ -854,7 +854,7 @@ function CardField({
         required={required}
         placeholder={placeholder}
         maxLength={maxLength}
-        className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+        className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
       />
     </label>
   )

@@ -93,13 +93,13 @@ export default function PaperInvoicePanel({
     })
   }
 
-  const field = 'h-11 w-full rounded-xl border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#2DD4BF]'
+  const field = 'h-11 w-full rounded-xl border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#C9A24D]'
   const partial = amount > 0 && amount < selectedTotal
 
   return (
     <div className="space-y-6">
       <section className="rounded-[24px] border border-slate-200/90 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-        <h2 className="text-base font-black text-[#0F2B3D]">Kağıt Fatura Kesildi</h2>
+        <h2 className="text-base font-black text-[#111113]">Kağıt Fatura Kesildi</h2>
         <p className="mt-0.5 text-xs font-medium text-slate-400">Elle yazdığınız faturayı buradan düşün. Faturanın tamamı alınan tutar kadar olmak zorunda değil; yalnızca kestiğiniz tutarı yazın.</p>
 
         <div className="mt-5">
@@ -110,10 +110,10 @@ export default function PaperInvoicePanel({
             <div className="space-y-1.5">
               {open.map((t) => (
                 <label key={t.id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#EEF2F6] bg-[#FAFBFC] px-3 py-2.5 text-sm hover:bg-white">
-                  <input type="checkbox" checked={selected.has(t.id)} onChange={() => toggle(t.id)} className="h-4 w-4 accent-[#2DD4BF]" />
+                  <input type="checkbox" checked={selected.has(t.id)} onChange={() => toggle(t.id)} className="h-4 w-4 accent-[#C9A24D]" />
                   <span className="font-semibold text-slate-500">{new Date(t.transaction_date).toLocaleDateString('tr-TR')}</span>
                   <span className="text-xs font-bold text-slate-400">{METHOD[t.method ?? ''] ?? t.method ?? ''}</span>
-                  <span className="ml-auto font-black text-[#142536]">₺{formatAmount(t.amount)}</span>
+                  <span className="ml-auto font-black text-[#1A1A1D]">₺{formatAmount(t.amount)}</span>
                 </label>
               ))}
             </div>
@@ -133,7 +133,7 @@ export default function PaperInvoicePanel({
           <div className="flex items-end">
             <div className="w-full rounded-xl bg-slate-50 px-3 py-2.5">
               <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">Seçilen ödeme toplamı</p>
-              <p className="text-lg font-black text-[#0F766E]">₺{formatAmount(selectedTotal)}</p>
+              <p className="text-lg font-black text-[#8A6A1F]">₺{formatAmount(selectedTotal)}</p>
             </div>
           </div>
           <label className="text-xs font-black text-slate-500 sm:col-span-2 lg:col-span-4">Yapılan işlem (isteğe bağlı)
@@ -152,7 +152,7 @@ export default function PaperInvoicePanel({
             type="button"
             onClick={save}
             disabled={pending || !invoiceNo.trim() || selected.size === 0 || amount <= 0 || amount > selectedTotal}
-            className="h-11 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {pending ? 'Kaydediliyor…' : 'Faturayı Düş'}
           </button>
@@ -161,7 +161,7 @@ export default function PaperInvoicePanel({
 
       <section className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="border-b border-[#EEF2F6] px-6 py-5">
-          <h3 className="text-base font-black text-[#0F2B3D]">Kesilen Faturalar</h3>
+          <h3 className="text-base font-black text-[#111113]">Kesilen Faturalar</h3>
           <p className="mt-0.5 text-xs font-medium text-slate-400">Bu hastaya kesilmiş kağıt ve e-fatura kayıtları</p>
         </div>
         {invoices.length === 0 ? (
@@ -174,7 +174,7 @@ export default function PaperInvoicePanel({
             <tbody>
               {invoices.map((inv) => (
                 <tr key={inv.invoiceNo} className="border-t border-slate-100">
-                  <td className="px-5 py-3 font-black text-[#142536]">{inv.invoiceNo}</td>
+                  <td className="px-5 py-3 font-black text-[#1A1A1D]">{inv.invoiceNo}</td>
                   <td className="px-5 py-3 font-semibold text-slate-500">{inv.date}</td>
                   <td className="px-5 py-3 font-semibold text-slate-500">{inv.kind ?? 'E-fatura'}</td>
                   <td className="px-5 py-3 font-black text-emerald-600">₺{formatAmount(inv.amount)}</td>

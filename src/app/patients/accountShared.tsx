@@ -18,7 +18,7 @@ export function SectionHeader({
         {icon}
       </span>
       <div>
-        <h2 className="text-base font-black text-[#0F2B3D]">{title}</h2>
+        <h2 className="text-base font-black text-[#111113]">{title}</h2>
         <p className="mt-0.5 text-xs font-medium text-slate-400">{description}</p>
       </div>
     </div>
@@ -27,7 +27,7 @@ export function SectionHeader({
 export function FinanceLine({
   label,
   value,
-  valueClassName = 'text-[#0F2B3D]',
+  valueClassName = 'text-[#111113]',
   strong = false,
   sub,
 }: {
@@ -40,7 +40,7 @@ export function FinanceLine({
 }) {
   return (
     <div className={`flex items-center justify-between gap-4 border-b border-[#EEF2F6] px-4 py-3 last:border-0 ${strong ? 'bg-[#FAFBFC]' : 'bg-white'}`}>
-      <span className={`text-sm ${strong ? 'font-black text-[#142536]' : 'font-semibold text-slate-500'}`}>{label}{sub && <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">{sub}</span>}</span>
+      <span className={`text-sm ${strong ? 'font-black text-[#1A1A1D]' : 'font-semibold text-slate-500'}`}>{label}{sub && <span className="mt-0.5 block text-[11px] font-semibold text-slate-400">{sub}</span>}</span>
       <span className={`text-sm font-black ${valueClassName}`}>{value}</span>
     </div>
   )
@@ -60,10 +60,10 @@ export function EmptyState({
 }) {
   return (
     <div className={`flex flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-300 bg-[#FAFBFC] px-6 text-center ${compact ? 'min-h-[160px] py-6' : 'min-h-[210px] py-8'}`}>
-      <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-[#0F766E] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+      <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-[#8A6A1F] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
         {icon}
       </span>
-      <h3 className="text-sm font-black text-[#142536]">{title}</h3>
+      <h3 className="text-sm font-black text-[#1A1A1D]">{title}</h3>
       <p className="mt-2 max-w-md text-xs font-medium leading-5 text-slate-400">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>

@@ -101,7 +101,7 @@ export function SenetRobotuCard({
             type="text"
             value={senetTitle}
             onChange={(e) => setSenetTitle(e.target.value)}
-            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#A855F7]"
+            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#A855F7]"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -113,7 +113,7 @@ export function SenetRobotuCard({
             value={senetPrincipal}
             onChange={(e) => setSenetPrincipal(e.target.value)}
             placeholder="0"
-            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#A855F7]"
+            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#A855F7]"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -124,7 +124,7 @@ export function SenetRobotuCard({
             max={60}
             value={senetMonths}
             onChange={(e) => setSenetMonths(e.target.value)}
-            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#A855F7]"
+            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#A855F7]"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -135,7 +135,7 @@ export function SenetRobotuCard({
             step={0.5}
             value={senetRate}
             onChange={(e) => setSenetRate(e.target.value)}
-            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#A855F7]"
+            className="h-10 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#A855F7]"
           />
         </div>
       </div>
@@ -155,11 +155,11 @@ export function SenetRobotuCard({
               <tbody>
                 {senetPreview.map((row, i) => (
                   <tr key={i} className="h-10 border-t border-[#E9D5FF]">
-                    <td className="px-3 font-black text-[#142536]">{i + 1}</td>
+                    <td className="px-3 font-black text-[#1A1A1D]">{i + 1}</td>
                     <td className="px-3 text-slate-600">
                       {new Date(row.dueDate).toLocaleDateString('tr-TR')}
                     </td>
-                    <td className="px-3 font-black text-[#0F2B3D]">₺{formatAmount(row.amount)}</td>
+                    <td className="px-3 font-black text-[#111113]">₺{formatAmount(row.amount)}</td>
                   </tr>
                 ))}
                 <tr className="h-10 border-t-2 border-[#C4B5FD] bg-[#F3E8FF]">

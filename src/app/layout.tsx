@@ -7,7 +7,7 @@ import "./globals.css";
 
 
 export const metadata: Metadata = {
-  title: "DentSoft",
+  title: "Ozanoğlu Poliklinik",
   description: "Ozanoglu Poliklinik Yonetim Sistemi",
 };
 

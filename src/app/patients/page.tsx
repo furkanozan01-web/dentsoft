@@ -13,7 +13,7 @@ import type {
 } from './PatientsClient'
 import { getFinansNavPermission, canSeeAyarlarNav } from '@/lib/permissions'
 
-export const metadata = { title: 'Hastalar — DentSoft' }
+export const metadata = { title: 'Hastalar — Ozanoğlu Poliklinik' }
 
 export default async function PatientsPage() {
   const supabase = await createClient()

@@ -97,7 +97,7 @@ export function PaymentPlanCard({
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setShowAdd(true)}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105"
           >
             <IconPlus />
             Taksit Ekle
@@ -105,7 +105,7 @@ export function PaymentPlanCard({
           <button
             onClick={() => setShowAuto(true)}
             disabled={pending || balance <= 0}
-            className="inline-flex h-10 items-center justify-center rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-xs font-black text-[#142536] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-10 items-center justify-center rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-xs font-black text-[#1A1A1D] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
             title={balance <= 0 ? 'Bölünecek kalan borç yok' : ''}
           >
             Otomatik Taksitlendir
@@ -136,12 +136,12 @@ export function PaymentPlanCard({
               {installments.map((it, index) => {
                 const overdue = !it.paid && it.due_date < today
                 return (
-                  <tr key={it.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04]">
-                    <td className="px-4 font-black text-[#142536]">#{index + 1}</td>
+                  <tr key={it.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04]">
+                    <td className="px-4 font-black text-[#1A1A1D]">#{index + 1}</td>
                     <td className="px-4 font-semibold text-slate-500">
                       {new Date(it.due_date).toLocaleDateString('tr-TR')}
                     </td>
-                    <td className="px-4 font-black text-[#0F2B3D]">₺{formatAmount(it.amount)}</td>
+                    <td className="px-4 font-black text-[#111113]">₺{formatAmount(it.amount)}</td>
                     <td className="px-4">
                       <InstallmentStatusBadge paid={it.paid} overdue={overdue} />
                     </td>
@@ -151,7 +151,7 @@ export function PaymentPlanCard({
                           <button
                             onClick={() => run(() => markInstallmentPaid(it.id))}
                             disabled={pending}
-                            className="rounded-xl bg-[#E9FBF8] px-3 py-1.5 text-[11px] font-black text-[#0F766E] transition hover:bg-[#DDF8F4] disabled:opacity-50"
+                            className="rounded-xl bg-[#FAF3DF] px-3 py-1.5 text-[11px] font-black text-[#8A6A1F] transition hover:bg-[#F6EBCB] disabled:opacity-50"
                           >
                             Ödendi
                           </button>
@@ -181,21 +181,21 @@ export function PaymentPlanCard({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="h-11 rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="h-11 rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
             <input
               type="text"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Tutar (₺)"
-              className="h-11 rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="h-11 rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={handleAdd}
               disabled={pending}
-              className="rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 py-2 text-xs font-black text-white disabled:opacity-50"
+              className="rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 py-2 text-xs font-black text-white disabled:opacity-50"
             >
               Kaydet
             </button>
@@ -218,7 +218,7 @@ export function PaymentPlanCard({
             max={60}
             value={autoMonths}
             onChange={(e) => setAutoMonths(e.target.value)}
-            className="h-10 w-24 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-black text-[#142536] outline-none focus:border-[#A855F7]"
+            className="h-10 w-24 rounded-[12px] border border-[#E9D5FF] bg-white px-3 text-sm font-black text-[#1A1A1D] outline-none focus:border-[#A855F7]"
           />
           <button
             onClick={handleAuto}
@@ -261,14 +261,14 @@ export function PaymentPlanCard({
                 type="date"
                 value={remDate}
                 onChange={(e) => setRemDate(e.target.value)}
-                className="h-10 rounded-[12px] border border-[#FED7AA] bg-white px-3 text-sm font-semibold text-[#142536] outline-none focus:border-[#F59E0B]"
+                className="h-10 rounded-[12px] border border-[#FED7AA] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#F59E0B]"
               />
               <input
                 type="text"
                 value={remNote}
                 onChange={(e) => setRemNote(e.target.value)}
                 placeholder="Not (opsiyonel)"
-                className="h-10 rounded-[12px] border border-[#FED7AA] bg-white px-3 text-sm font-semibold text-[#142536] outline-none placeholder:text-slate-400 focus:border-[#F59E0B]"
+                className="h-10 rounded-[12px] border border-[#FED7AA] bg-white px-3 text-sm font-semibold text-[#1A1A1D] outline-none placeholder:text-slate-400 focus:border-[#F59E0B]"
               />
             </div>
             <div className="mt-3 flex gap-2">
@@ -309,7 +309,7 @@ export function PaymentPlanCard({
               <span className="text-[11px] font-black text-[#B45309]">
                 {new Date(r.reminder_date).toLocaleDateString('tr-TR')}
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#142536]">
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#1A1A1D]">
                 {r.note || 'Hatırlatıcı'}
               </span>
               <button

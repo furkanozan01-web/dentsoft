@@ -5,7 +5,7 @@ import AppointmentsClient from './AppointmentsClient'
 import type { AppointmentTypeOption, ApptDoctor, ApptPatient, ApptTariff, NightShiftConfig } from './AppointmentsClient'
 import { getFinansNavPermission, canSeeAyarlarNav } from '@/lib/permissions'
 
-export const metadata = { title: 'Randevular — DentSoft' }
+export const metadata = { title: 'Randevular — Ozanoğlu Poliklinik' }
 
 export default async function AppointmentsPage() {
   const supabase = await createClient()

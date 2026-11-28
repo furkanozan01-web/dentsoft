@@ -68,7 +68,7 @@ export default function DashboardBell({
       {open && (
         <div className="absolute right-0 top-11 w-80 bg-white border border-gray-100 rounded-2xl shadow-xl z-50 overflow-hidden">
           <div className="px-4 py-3 border-b border-gray-100">
-            <p className="text-xs font-semibold text-[#0F2B3D]">Bildirimler</p>
+            <p className="text-xs font-semibold text-[#111113]">Bildirimler</p>
           </div>
 
           {!hasItems ? (
@@ -81,7 +81,7 @@ export default function DashboardBell({
                   className="flex items-start gap-3 px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50"
                 >
                   <span className="w-2 h-2 mt-1.5 rounded-full bg-yellow-400 flex-shrink-0" />
-                  <span className="text-sm text-[#0F2B3D]">
+                  <span className="text-sm text-[#111113]">
                     <span className="font-semibold">{pendingCount}</span> randevu onay bekliyor
                   </span>
                 </a>
@@ -94,9 +94,9 @@ export default function DashboardBell({
                   onClick={() => setOpen(false)}
                   className="flex items-start gap-3 px-4 py-3 border-b border-gray-50 hover:bg-gray-50 transition-colors"
                 >
-                  <span className="w-2 h-2 mt-1.5 rounded-full bg-[#2DD4BF] flex-shrink-0" />
+                  <span className="w-2 h-2 mt-1.5 rounded-full bg-[#C9A24D] flex-shrink-0" />
                   <div className="text-sm">
-                    <p className="font-medium text-[#0F2B3D]">{a.patient_name}</p>
+                    <p className="font-medium text-[#111113]">{a.patient_name}</p>
                     <p className="text-xs text-gray-400">
                       {new Date(a.scheduled_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} randevusu
                     </p>
@@ -113,7 +113,7 @@ export default function DashboardBell({
                 >
                   <span className="w-2 h-2 mt-1.5 rounded-full bg-red-400 flex-shrink-0" />
                   <div className="text-sm">
-                    <p className="font-medium text-[#0F2B3D]">{p.patient_name}</p>
+                    <p className="font-medium text-[#111113]">{p.patient_name}</p>
                     <p className="text-xs text-gray-400">
                       ₺{fmt(p.amount)} vadesi geçmiş · {new Date(p.due_date).toLocaleDateString('tr-TR')}
                     </p>

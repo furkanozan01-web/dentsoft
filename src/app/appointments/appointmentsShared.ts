@@ -48,8 +48,8 @@ export const SHIFT_CONFIG: Record<ShiftMode, { label: string; startMin: number; 
   duty: { label: 'Nöbet', startMin: DUTY_START_MIN, endMin: DAY_MIN + DUTY_END_MIN },
 }
 export const STATUS_STYLE: Record<string, string> = {
-  scheduled: 'bg-[#2DD4BF] text-[#0F2B3D]',
-  pending: 'bg-[#FDE047] text-[#0F2B3D]',
+  scheduled: 'bg-[#C9A24D] text-[#111113]',
+  pending: 'bg-[#FDE047] text-[#111113]',
   done: 'bg-green-200 text-green-800',
   cancelled: 'bg-red-200 text-red-700 line-through',
   no_show: 'bg-gray-300 text-gray-600',
@@ -79,9 +79,9 @@ export function appointmentTone(note: string | null): { card: string; bar: strin
   }
   if (key.includes('muayene')) {
     return {
-      card: 'bg-[#E6FFFA] border-[#99F6E4] text-[#0F766E]',
-      bar: 'bg-[#2DD4BF]',
-      badge: 'bg-white/70 text-[#0F766E]',
+      card: 'bg-[#FBF4E2] border-[#E8D49A] text-[#8A6A1F]',
+      bar: 'bg-[#C9A24D]',
+      badge: 'bg-white/70 text-[#8A6A1F]',
     }
   }
   if (key.includes('kanal') || key.includes('endodonti')) {

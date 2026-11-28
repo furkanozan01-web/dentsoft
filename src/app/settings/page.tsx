@@ -9,7 +9,7 @@ import { getFinansNavPermission, canSeeAyarlarNav, canSeeAllHakedis } from '@/li
 import type { AppointmentType, TariffCategory, TariffPriceHistory } from './types'
 import { tryDecrypt } from '@/lib/crypto'
 
-export const metadata = { title: 'Ayarlar — DentSoft' }
+export const metadata = { title: 'Ayarlar — Ozanoğlu Poliklinik' }
 
 export default async function SettingsPage() {
   const supabase = await createClient()

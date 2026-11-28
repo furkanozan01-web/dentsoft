@@ -295,23 +295,23 @@ export default function FinanceClient({
       <div className="px-4 pt-4 pb-0 md:px-8 md:pt-7">
         <div className="flex items-center justify-between mb-3 md:mb-5 flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-[#5FD3C1]/15 text-[#1EAEA0]">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-[#D9B968]/15 text-[#A8832F]">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
             </div>
             <div>
-              <h1 className="text-xl font-black text-[#0F2B3D]">Finans Yönetimi</h1>
+              <h1 className="text-xl font-black text-[#111113]">Finans Yönetimi</h1>
               <p className="hidden text-xs font-medium text-slate-400 md:block">Gelir, gider, alacak ve hakediş takibi</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="h-[42px] rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-[#142536] outline-none transition hover:border-[#BFEFE8] focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]">
+            <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="h-[42px] rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-[#1A1A1D] outline-none transition hover:border-[#BFEFE8] focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]">
               {MONTHS_TR.map((m, i) => (
                 <option key={i} value={i}>{m}</option>
               ))}
             </select>
-            <select value={year} onChange={(e) => { const y = Number(e.target.value); setYear(y); void ensureLoaded(`${y}-01-01`) }} className="h-[42px] rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-[#142536] outline-none transition hover:border-[#BFEFE8] focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]">
+            <select value={year} onChange={(e) => { const y = Number(e.target.value); setYear(y); void ensureLoaded(`${y}-01-01`) }} className="h-[42px] rounded-[14px] border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-[#1A1A1D] outline-none transition hover:border-[#BFEFE8] focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]">
               {years.map((y) => (
                 <option key={y} value={y}>{y}</option>
               ))}
@@ -326,7 +326,7 @@ export default function FinanceClient({
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold transition-colors md:px-5 md:py-2.5 ${
-                tab === t.id ? 'border-[#2DD4BF] text-[#142536]' : 'border-transparent text-slate-400 hover:text-[#142536]'
+                tab === t.id ? 'border-[#C9A24D] text-[#1A1A1D]' : 'border-transparent text-slate-400 hover:text-[#1A1A1D]'
               }`}
             >
               {t.label}

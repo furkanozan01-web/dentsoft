@@ -307,12 +307,12 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
             icon={<IconClipboard />}
             title="Yeni Reçete"
             description="Hasta için reçete oluşturun ve ilaçları listeden ekleyin."
-            iconClassName="bg-[#DDF8F4] text-[#0F766E]"
+            iconClassName="bg-[#F6EBCB] text-[#8A6A1F]"
           />
 
           <div className="mt-5 rounded-[18px] border border-[#E7ECF2] bg-[#FAFBFC] p-[18px]">
-            <div className="mb-4 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-black text-[#142536]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6FFFA] text-[#0F766E]">
+            <div className="mb-4 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-black text-[#1A1A1D]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FBF4E2] text-[#8A6A1F]">
                 <IconUser />
               </span>
               {toTitleCase(patient.name)} {toTitleCase(patient.surname)}
@@ -325,7 +325,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                   onChange={(e) => setTc(e.target.value)}
                   placeholder="TC kimlik girin"
                   maxLength={11}
-                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                 />
               </Field>
               <Field label="Tarih">
@@ -333,7 +333,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                   type="date"
                   value={printDate}
                   onChange={(e) => setPrintDate(e.target.value)}
-                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                 />
               </Field>
               <div className="md:col-span-2">
@@ -343,7 +343,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                     value={indication}
                     onChange={(e) => setIndication(e.target.value)}
                     placeholder="Örn: Çekim sonrası ağrı ve enfeksiyon profilaksisi"
-                    className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                    className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-3.5 text-sm font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                   />
                 </Field>
               </div>
@@ -352,7 +352,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
 
           <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1">
-              <p className="mb-2 text-xs font-black text-[#142536]">Hazır Şablonlar</p>
+              <p className="mb-2 text-xs font-black text-[#1A1A1D]">Hazır Şablonlar</p>
               <div className="flex flex-wrap gap-2">
                 {RX_QUICK.map((q, i) => (
                   <button
@@ -373,7 +373,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                 <select
                   value={doctorId ?? ''}
                   onChange={(e) => setDoctorId(e.target.value ? Number(e.target.value) : null)}
-                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-10 pr-3 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                  className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-10 pr-3 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                 >
                   <option value="">Hekim seçin…</option>
                   {doctors.map((d) => (
@@ -385,12 +385,12 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
           </div>
 
           <div className="mt-5">
-            <p className="mb-2 text-xs font-black text-[#142536]">Reçete İçeriği</p>
+            <p className="mb-2 text-xs font-black text-[#1A1A1D]">Reçete İçeriği</p>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={'İlaç adı, doz ve kullanım talimatları...\n\nSağdaki tablodan ilaç seçerek ekleyebilirsiniz.'}
-              className="min-h-[300px] w-full resize-y rounded-[18px] border border-[#E7ECF2] bg-white px-4 py-4 text-sm font-medium leading-7 text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="min-h-[300px] w-full resize-y rounded-[18px] border border-[#E7ECF2] bg-white px-4 py-4 text-sm font-medium leading-7 text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
             <div className="mt-3 flex items-start gap-2 rounded-[14px] border border-[#E7ECF2] bg-[#F8FAFC] px-3.5 py-3 text-xs font-semibold text-slate-500">
               <IconInfo />
@@ -402,7 +402,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
             <button
               onClick={save}
               disabled={pending || !content.trim()}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:bg-[#CCFBF1] disabled:text-slate-500 disabled:opacity-70"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:bg-[#F2E3B5] disabled:text-slate-500 disabled:opacity-70"
             >
               <IconSave />
               {pending ? 'Kaydediliyor...' : 'Kaydet'}
@@ -443,7 +443,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                 value={drugSearch}
                 onChange={(e) => setDrugSearch(e.target.value)}
                 placeholder="İlaç adı veya etken madde ara..."
-                className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-[#FAFBFC] pl-10 pr-3 text-sm font-medium text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:bg-white focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-[#FAFBFC] pl-10 pr-3 text-sm font-medium text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:bg-white focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
               />
             </div>
           </div>
@@ -460,18 +460,18 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                 <button
                   key={i}
                   onClick={() => appendDrug(drug)}
-                    className="group grid w-full grid-cols-[minmax(0,1fr)_86px_54px_34px] items-center gap-2 rounded-xl border-b border-[#EEF2F6] px-3 py-3 text-left transition hover:bg-[#5FD3C1]/[0.06]"
+                    className="group grid w-full grid-cols-[minmax(0,1fr)_86px_54px_34px] items-center gap-2 rounded-xl border-b border-[#EEF2F6] px-3 py-3 text-left transition hover:bg-[#D9B968]/[0.06]"
                   title={`Ekle: ${drug.name}`}
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-xs font-black text-[#142536]">{drug.name}</span>
+                    <span className="block truncate text-xs font-black text-[#1A1A1D]">{drug.name}</span>
                     <span className="mt-0.5 block truncate text-[11px] font-medium text-slate-400">{drug.ingredient}</span>
                   </span>
                   <span className="truncate rounded-full bg-[#F1F5F9] px-2 py-1 text-[10px] font-bold text-slate-500" title={drug.category}>
                     {drug.category}
                   </span>
-                  <span className="text-center text-xs font-black text-[#142536]">{drug.usage}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#E6FFFA] text-[#0F766E] transition group-hover:bg-[#5FD3C1] group-hover:text-white">
+                  <span className="text-center text-xs font-black text-[#1A1A1D]">{drug.usage}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FBF4E2] text-[#8A6A1F] transition group-hover:bg-[#D9B968] group-hover:text-white">
                     <IconPlus />
                   </span>
                 </button>
@@ -503,10 +503,10 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
             </div>
           ) : prescriptions.length === 0 ? (
             <div className="flex min-h-[180px] flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-300 bg-[#FAFBFC] px-6 text-center">
-              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0F766E] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#8A6A1F] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
                 <IconFileText />
               </span>
-              <h3 className="text-sm font-black text-[#142536]">Henüz reçete geçmişi yok.</h3>
+              <h3 className="text-sm font-black text-[#1A1A1D]">Henüz reçete geçmişi yok.</h3>
               <p className="mt-1 max-w-sm text-xs font-medium text-slate-400">Kaydedilen reçeteler burada görüntülenir.</p>
             </div>
           ) : (
@@ -529,7 +529,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                     <div className="flex shrink-0 items-center gap-1">
                       <button
                         onClick={() => printRx(rx)}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#E9FBF8] hover:text-[#0F766E]"
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F]"
                         title="Yazdır"
                       >
                         <IconPrinter />
@@ -544,7 +544,7 @@ li{padding:0 0 9px 5px;font-size:11pt;font-weight:700;color:#0f172a;break-inside
                       </button>
                     </div>
                   </div>
-                  <pre className="line-clamp-4 whitespace-pre-wrap font-sans text-sm font-medium leading-6 text-[#142536]">
+                  <pre className="line-clamp-4 whitespace-pre-wrap font-sans text-sm font-medium leading-6 text-[#1A1A1D]">
                     {rx.content}
                   </pre>
                 </article>
@@ -574,7 +574,7 @@ function SectionHeader({
         {icon}
       </span>
       <div>
-        <h2 className="text-base font-black text-[#0F2B3D]">{title}</h2>
+        <h2 className="text-base font-black text-[#111113]">{title}</h2>
         <p className="mt-0.5 text-xs font-medium text-slate-400">{description}</p>
       </div>
     </div>

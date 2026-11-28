@@ -17,7 +17,7 @@ import type {
 } from './FinanceClient'
 import { getFinansNavPermission, canSeeAyarlarNav, canSeeAllHakedis as getCanSeeAllHakedis } from '@/lib/permissions'
 
-export const metadata = { title: 'Finans — DentSoft' }
+export const metadata = { title: 'Finans — Ozanoğlu Poliklinik' }
 
 export default async function FinancePage() {
   const supabase = await createClient()

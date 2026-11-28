@@ -18,7 +18,7 @@ export function PendingRow({ appt, onChanged }: { appt: Appointment; onChanged: 
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-[#EEF2F6] bg-white px-4 py-3 text-sm shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,23,42,0.07)] sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <span className="block truncate font-black text-[#0F2B3D]">
+        <span className="block truncate font-black text-[#111113]">
           {appt.patient ? `${appt.patient.name} ${appt.patient.surname}` : '—'}
         </span>
         <span className="mt-1 block text-xs font-medium text-slate-500">

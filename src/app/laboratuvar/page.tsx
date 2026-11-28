@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { getLabCtx } from './labCtx'
 import LabPortal, { type LabEntry, type LabQuickItem, LabSignOut } from './LabPortal'
 
-export const metadata = { title: 'Laboratuvar — DentSoft' }
+export const metadata = { title: 'Laboratuvar — Ozanoğlu Poliklinik' }
 
 export default async function LaboratuvarPage() {
   const ctx = await getLabCtx()
@@ -12,7 +12,7 @@ export default async function LaboratuvarPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F0F4F9] p-6">
         <div className="max-w-md rounded-[24px] border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <p className="font-black text-[#142536]">Laboratuvar portalı kullanılamıyor</p>
+          <p className="font-black text-[#1A1A1D]">Laboratuvar portalı kullanılamıyor</p>
           <p className="mt-2 text-sm font-semibold text-slate-500">{ctx.reason}</p>
           <div className="mt-5"><LabSignOut /></div>
         </div>

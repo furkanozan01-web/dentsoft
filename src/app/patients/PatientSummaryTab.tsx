@@ -100,11 +100,11 @@ function HastaKartiTab({
         <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="mb-4 flex flex-col gap-3 border-b border-[#EEF2F6] pb-4 sm:flex-row sm:items-center sm:justify-between md:mb-6 md:gap-4 md:pb-5">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-base md:h-16 md:w-16 md:text-xl font-black text-[#0F766E]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FBF4E2] text-base md:h-16 md:w-16 md:text-xl font-black text-[#8A6A1F]">
                 {patientInitials}
               </div>
               <div>
-                <h2 className="text-lg font-black text-[#0F2B3D]">
+                <h2 className="text-lg font-black text-[#111113]">
                   {toTitleCase(patient.name)} {toTitleCase(patient.surname)}
                 </h2>
                 <p className="mt-1 text-sm font-semibold text-slate-400">
@@ -123,7 +123,7 @@ function HastaKartiTab({
               </button>
               <button
                 onClick={onEdit}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#142536] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(15,35,54,0.14)] transition hover:-translate-y-0.5 hover:bg-[#1a3d52]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#1A1A1D] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(15,35,54,0.14)] transition hover:-translate-y-0.5 hover:bg-[#2C2C30]"
               >
                 <IconPencil />
                 Düzenle
@@ -132,10 +132,10 @@ function HastaKartiTab({
           </div>
 
           <div className="mb-4 flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DDF8F4] text-[#0F766E]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F6EBCB] text-[#8A6A1F]">
               <IconUser />
             </span>
-            <h3 className="text-sm font-black text-[#0F2B3D]">Kişisel & İletişim Bilgileri</h3>
+            <h3 className="text-sm font-black text-[#111113]">Kişisel & İletişim Bilgileri</h3>
           </div>
 
           <div className="grid grid-cols-2 gap-2 md:gap-3 2xl:grid-cols-3">
@@ -164,10 +164,10 @@ function HastaKartiTab({
           <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-black text-[#0F2B3D]">Hasta Bakiyesi</h3>
+                <h3 className="text-sm font-black text-[#111113]">Hasta Bakiyesi</h3>
                 <p className="mt-0.5 text-xs font-medium text-slate-400">Finansal özet</p>
               </div>
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#8A6A1F]">
                 <IconLira />
               </span>
             </div>
@@ -176,7 +176,7 @@ function HastaKartiTab({
                 <p className="mb-2 text-sm font-semibold text-red-400">Yüklenemedi</p>
                 <button
                   onClick={onRetryFinance}
-                  className="rounded-lg bg-[#0F2B3D] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#1a3d52]"
+                  className="rounded-lg bg-[#111113] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#2C2C30]"
                 >
                   Yenile
                 </button>
@@ -199,7 +199,7 @@ function HastaKartiTab({
             {!loadFinanceError && !loadingFinance && (
               <button
                 onClick={onPay}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-bold text-[#0F766E] transition hover:bg-[#E9FBF8]"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-bold text-[#8A6A1F] transition hover:bg-[#FAF3DF]"
               >
                 <IconCreditCard />
                 Ödeme Al
@@ -209,7 +209,7 @@ function HastaKartiTab({
 
           {/* Durum */}
           <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-            <h3 className="mb-4 text-sm font-black text-[#0F2B3D]">Durum</h3>
+            <h3 className="mb-4 text-sm font-black text-[#111113]">Durum</h3>
             <div className="flex items-center gap-2">
               <span className={`h-2.5 w-2.5 rounded-full ${patient.status === 'active' ? 'bg-green-500' : 'bg-slate-400'}`} />
               <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${patient.status === 'active' ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>
@@ -262,7 +262,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[14px] border border-[#EEF2F6] bg-[#FAFBFC] px-3 py-2.5 md:px-3.5 md:py-3">
       <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-slate-400">{label}</p>
-      <p className={`break-words text-[13px] font-bold md:text-sm ${missing ? 'text-slate-400' : 'text-[#0F2B3D]'}`}>{value}</p>
+      <p className={`break-words text-[13px] font-bold md:text-sm ${missing ? 'text-slate-400' : 'text-[#111113]'}`}>{value}</p>
     </div>
   )
 }
@@ -286,7 +286,7 @@ function KvkkModal({ patient, tc, onClose }: { patient: Patient; tc: string | nu
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
               <IconShield />
             </span>
-            <h2 className="text-base font-bold text-[#0F2B3D]">KVKK Kişisel Veri Onamı</h2>
+            <h2 className="text-base font-bold text-[#111113]">KVKK Kişisel Veri Onamı</h2>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -337,7 +337,7 @@ Yukarıdaki bilgileri okudum, anladım ve kişisel verilerimin belirtilen amaçl
           </button>
           <button
             onClick={handleSmsSend}
-            className="flex items-center gap-2 rounded-xl bg-[#2DD4BF] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] transition-colors"
+            className="flex items-center gap-2 rounded-xl bg-[#C9A24D] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] transition-colors"
           >
             <IconSms />
             SMS ile Gönder
@@ -367,7 +367,7 @@ function OnamModal({ patient, tc, onClose }: { patient: Patient; tc: string | nu
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
               <IconClipboardCheck />
             </span>
-            <h2 className="text-base font-bold text-[#0F2B3D]">Dijital Tedavi Onam Formu</h2>
+            <h2 className="text-base font-bold text-[#111113]">Dijital Tedavi Onam Formu</h2>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -425,7 +425,7 @@ hastaya iletilerek onaylanacaktır.`}
           </button>
           <button
             onClick={handleSmsSend}
-            className="flex items-center gap-2 rounded-xl bg-[#2DD4BF] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] transition-colors"
+            className="flex items-center gap-2 rounded-xl bg-[#C9A24D] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] transition-colors"
           >
             <IconSms />
             SMS ile Gönder
@@ -491,8 +491,8 @@ function buildPrintHtml({ patient, tcValue, anamnesis, balance, totalOwed, total
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #1a1a1a; padding: 32px; }
-  h1 { font-size: 18px; font-weight: 800; color: #0F2B3D; margin-bottom: 4px; }
-  h2 { font-size: 13px; font-weight: 700; color: #0F2B3D; margin: 20px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+  h1 { font-size: 18px; font-weight: 800; color: #111113; margin-bottom: 4px; }
+  h2 { font-size: 13px; font-weight: 700; color: #111113; margin: 20px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
   .meta { font-size: 11px; color: #6b7280; }
   .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 16px; }
@@ -546,7 +546,7 @@ function buildPrintHtml({ patient, tcValue, anamnesis, balance, totalOwed, total
 </div>
 ${anamnesis.notes ? `<div class="notes"><span style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;">KLİNİK NOT:</span><br/>${anamnesis.notes}</div>` : ''}
 
-<div class="footer">Bu belge DentSoft hasta yönetim sistemi tarafından oluşturulmuştur. ${today}</div>
+<div class="footer">Bu belge Ozanoğlu Poliklinik hasta yönetim sistemi tarafından oluşturulmuştur. ${today}</div>
 </body></html>`
 }
 
@@ -667,11 +667,11 @@ function AnamnezBox({
     <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="mb-6 flex flex-col gap-4 border-b border-[#EEF2F6] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#8A6A1F]">
             <IconHeartPulse />
           </span>
           <div>
-            <h2 className="text-base font-black text-[#0F2B3D]">Anamnez / Sağlık Geçmişi</h2>
+            <h2 className="text-base font-black text-[#111113]">Anamnez / Sağlık Geçmişi</h2>
             <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
               <IconLock />
               Tıbbi bilgiler gizli saklanır
@@ -683,7 +683,7 @@ function AnamnezBox({
           <button
             onClick={save}
             disabled={!dirty || pending}
-            className="rounded-xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl bg-gradient-to-br from-[#D9B968] to-[#A8832F] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {pending ? 'Kaydediliyor…' : 'Anamnezi Kaydet'}
           </button>
@@ -697,9 +697,9 @@ function AnamnezBox({
           return (
             <label
               key={d.key}
-              className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition-colors ${active ? 'border-[#5FD3C1] bg-[#E6FFFA] text-[#0F766E]' : 'border-[#E7ECF2] bg-[#FAFBFC] text-slate-600 hover:border-[#5FD3C1]'}`}
+              className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-sm transition-colors ${active ? 'border-[#D9B968] bg-[#FBF4E2] text-[#8A6A1F]' : 'border-[#E7ECF2] bg-[#FAFBFC] text-slate-600 hover:border-[#D9B968]'}`}
             >
-              <input type="checkbox" checked={active} onChange={() => toggleDisease(d.key)} className="h-4 w-4 rounded accent-[#2DD4BF]" />
+              <input type="checkbox" checked={active} onChange={() => toggleDisease(d.key)} className="h-4 w-4 rounded accent-[#C9A24D]" />
               <span className="font-bold">{DISEASE_LABELS[d.key] ?? d.key}</span>
             </label>
           )
@@ -713,7 +713,7 @@ function AnamnezBox({
             value={draft.allergyDetail ?? ''}
             onChange={(e) => setDraft((d) => ({ ...d, allergyDetail: e.target.value }))}
             placeholder="Hangi ilaç / madde? (ör. Penisilin, lateks)"
-            className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-sm font-medium text-[#0F2B3D] outline-none transition focus:border-[#2DD4BF]"
+            className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-sm font-medium text-[#111113] outline-none transition focus:border-[#C9A24D]"
           />
         </div>
       )}
@@ -741,13 +741,13 @@ function AnamnezBox({
           onChange={(e) => setMedInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addMed(medInput) } }}
           placeholder="İlaç adı yazıp Enter'a basın…"
-          className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-11 pr-4 text-sm font-medium text-[#0F2B3D] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+          className="h-12 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-11 pr-4 text-sm font-medium text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
         />
         {medSuggestions.length > 0 && (
           <div className="absolute left-0 right-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
             {medSuggestions.map((d) => (
               <button key={d.name} onClick={() => addMed(d.name)} className="flex w-full justify-between px-3 py-2 text-left text-sm hover:bg-gray-50">
-                <span className="text-[#0F2B3D]">{d.name}</span>
+                <span className="text-[#111113]">{d.name}</span>
                 <span className="text-xs text-gray-400">{d.type}</span>
               </button>
             ))}
@@ -789,7 +789,7 @@ function AnamnezBox({
         onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
         rows={4}
         placeholder="Anamnez ile ilgili serbest not…"
-        className="min-h-[110px] w-full resize-none rounded-[14px] border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-medium text-[#0F2B3D] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+        className="min-h-[110px] w-full resize-none rounded-[14px] border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-medium text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
       />
     </div>
   )

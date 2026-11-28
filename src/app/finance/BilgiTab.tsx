@@ -9,7 +9,7 @@ import { formatAmount, formatAmountRounded, MONTHS_TR } from '@/lib/format'
 import type { FinTx, FinTreatment } from './FinanceClient'
 
 // ---- Bilgi ----
-const PIE_COLORS = ['#2DD4BF', '#3B82F6', '#8B5CF6', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899']
+const PIE_COLORS = ['#C9A24D', '#3B82F6', '#8B5CF6', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899']
 
 // Pasta etiketi: dilimden çıkan ok çizgisi + tedavi adı ve adedi. Küçük (<%6) dilimlerin etiketleri çakışmasın diye kademeli uzatılır.
 function renderPieLabel(props: {
@@ -50,8 +50,8 @@ function BarTip({ active, payload, label }: {
   const net = gelir - gider
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-lg px-3 py-2 text-xs">
-      <p className="font-semibold text-[#0F2B3D] mb-1">{label}</p>
-      <p className="text-[#2DD4BF]">Gelir: ₺{gelir.toLocaleString('tr-TR')}</p>
+      <p className="font-semibold text-[#111113] mb-1">{label}</p>
+      <p className="text-[#C9A24D]">Gelir: ₺{gelir.toLocaleString('tr-TR')}</p>
       <p className="text-red-400">Gider: ₺{gider.toLocaleString('tr-TR')}</p>
       <p className={`border-t border-gray-100 mt-1 pt-1 font-medium ${net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
         Net Kâr: ₺{net.toLocaleString('tr-TR')}
@@ -137,10 +137,10 @@ export default function BilgiTab({
             icon={<IconBarChart />}
             title="Son 6 Ay Gelir / Gider"
             description="Aylık gelir ve gider karşılaştırması"
-            iconClassName="bg-[#E6FFFA] text-[#0F766E]"
+            iconClassName="bg-[#FBF4E2] text-[#8A6A1F]"
           />
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6FFFA] px-2.5 py-1"><span className="h-2 w-2 rounded-full bg-[#2DD4BF]" />Gelir</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF4E2] px-2.5 py-1"><span className="h-2 w-2 rounded-full bg-[#C9A24D]" />Gelir</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1"><span className="h-2 w-2 rounded-full bg-[#F87171]" />Gider</span>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function BilgiTab({
             <XAxis dataKey="ay" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₺${Math.round(v).toLocaleString('tr-TR')}`} width={76} />
             <Tooltip content={<BarTip />} cursor={{ fill: '#F8FAFC' }} />
-            <Bar dataKey="Gelir" fill="#2DD4BF" radius={[10, 10, 0, 0]} maxBarSize={38} />
+            <Bar dataKey="Gelir" fill="#C9A24D" radius={[10, 10, 0, 0]} maxBarSize={38} />
             <Bar dataKey="Gider" fill="#F87171" radius={[10, 10, 0, 0]} maxBarSize={38} />
           </BarChart>
         </ResponsiveContainer>
@@ -197,7 +197,7 @@ export default function BilgiTab({
                 </ResponsiveContainer>
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <p className="text-2xl font-black text-[#142536]">{totalTreatments}</p>
+                    <p className="text-2xl font-black text-[#1A1A1D]">{totalTreatments}</p>
                     <p className="text-[10px] font-black uppercase text-slate-400">Tedavi</p>
                   </div>
                 </div>
@@ -235,12 +235,12 @@ export default function BilgiTab({
                       : t.description ?? 'Ödeme'
                     const method = t.type !== 'expense' && t.method ? methodLabel[t.method] ?? t.method : null
                     return (
-                      <tr key={t.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04]">
+                      <tr key={t.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04]">
                         <td className="px-4 font-semibold text-slate-500">
                           {new Date(t.transaction_date).toLocaleDateString('tr-TR')}
                         </td>
                         <td className="px-4">
-                          <span className="font-black text-[#142536]">{title}</span>
+                          <span className="font-black text-[#1A1A1D]">{title}</span>
                           {method && (
                             <span className="ml-2 rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-bold text-slate-500">
                               {method}
@@ -279,7 +279,7 @@ function Kpi({
   noBorder?: boolean
 }) {
   const toneClass = {
-    mint: 'bg-[#E6FFFA] text-[#0F766E]',
+    mint: 'bg-[#FBF4E2] text-[#8A6A1F]',
     blue: 'bg-[#EAF7FF] text-[#0284C7]',
     red: 'bg-red-50 text-red-600',
     green: 'bg-green-50 text-green-600',
@@ -287,7 +287,7 @@ function Kpi({
     orange: 'bg-orange-50 text-orange-600',
   }[tone]
   const valueClass = {
-    mint: 'text-[#0F766E]',
+    mint: 'text-[#8A6A1F]',
     blue: 'text-[#0284C7]',
     red: 'text-red-600',
     green: 'text-green-600',
@@ -332,7 +332,7 @@ function SectionTitle({
         {icon}
       </span>
       <div>
-        <h2 className="text-base font-black text-[#0F2B3D]">{title}</h2>
+        <h2 className="text-base font-black text-[#111113]">{title}</h2>
         <p className="mt-0.5 text-xs font-medium text-slate-400">{description}</p>
       </div>
     </div>

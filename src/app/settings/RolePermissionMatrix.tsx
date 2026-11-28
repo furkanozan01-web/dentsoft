@@ -81,14 +81,14 @@ export function RolePermissionMatrix({ rolePermissions, isAdmin }: { rolePermiss
           <div className="flex items-start gap-3">
             <SettingsIconBox><IconShield /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Rol İzin Matrisi</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Rol İzin Matrisi</h2>
               <p className="mt-1 text-sm font-medium text-slate-400">Modüllere göre rollerin görüntüleme/yazma yetkileri</p>
             </div>
           </div>
           <select
             value={selectedRole}
             onChange={(e) => setSelectedRole(e.target.value)}
-            className="h-10 rounded-full border border-[#E7ECF2] bg-white px-4 text-xs font-bold text-[#142536] outline-none transition focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15"
+            className="h-10 rounded-full border border-[#E7ECF2] bg-white px-4 text-xs font-bold text-[#1A1A1D] outline-none transition focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15"
           >
             {ROLE_OPTIONS.map((r) => (
               <option key={r.key} value={r.key}>{r.label}</option>
@@ -123,22 +123,22 @@ export function RolePermissionMatrix({ rolePermissions, isAdmin }: { rolePermiss
                   const allChecked = row.can_view && row.can_create && row.can_update && row.can_delete
                   const disabled = !isAdmin || pending
                   return (
-                    <tr key={item.key} className="h-14 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04]">
-                      <td className="px-5 py-2 font-bold text-[#142536]">{item.label}</td>
+                    <tr key={item.key} className="h-14 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04]">
+                      <td className="px-5 py-2 font-bold text-[#1A1A1D]">{item.label}</td>
                       <td className="px-3 py-2 text-center">
-                        <input type="checkbox" checked={row.can_view} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_view', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40" />
+                        <input type="checkbox" checked={row.can_view} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_view', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40" />
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <input type="checkbox" checked={row.can_create} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_create', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40" />
+                        <input type="checkbox" checked={row.can_create} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_create', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40" />
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <input type="checkbox" checked={row.can_update} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_update', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40" />
+                        <input type="checkbox" checked={row.can_update} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_update', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40" />
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <input type="checkbox" checked={row.can_delete} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_delete', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40" />
+                        <input type="checkbox" checked={row.can_delete} disabled={disabled} onChange={(e) => handleToggle(item.key, 'can_delete', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40" />
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <input type="checkbox" checked={allChecked} disabled={disabled} onChange={(e) => handleToggleAll(item.key, e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40" />
+                        <input type="checkbox" checked={allChecked} disabled={disabled} onChange={(e) => handleToggleAll(item.key, e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40" />
                       </td>
                     </tr>
                   )

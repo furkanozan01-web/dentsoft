@@ -285,11 +285,11 @@ export default function AppointmentsClient({
       <div className="px-3 pt-4 pb-3 md:px-6 md:pt-7 md:pb-4 lg:px-8">
         <div className="mb-3 flex items-center justify-between gap-3 md:mb-4 md:flex-wrap md:gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E] shadow-[0_10px_22px_rgba(45,212,191,0.14)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#8A6A1F] shadow-[0_10px_22px_rgba(201,162,77,0.14)]">
               <IconCalendarDays />
             </div>
             <div>
-              <h1 className="text-xl font-black tracking-normal text-[#0F2B3D] md:text-2xl">Randevular</h1>
+              <h1 className="text-xl font-black tracking-normal text-[#111113] md:text-2xl">Randevular</h1>
               <p className="mt-0.5 hidden text-sm font-medium text-slate-400 md:block">Haftalık / günlük randevu takvimi</p>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default function AppointmentsClient({
               setPrefill(null)
               setShowNew(true)
             }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] px-4 py-3 text-sm font-bold text-white md:py-2.5 shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-br from-[#D9B968] to-[#A8832F] px-4 py-3 text-sm font-bold text-white md:py-2.5 shadow-[0_8px_20px_rgba(31,174,160,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(31,174,160,0.24)]"
           >
             <IconPlus />
             Yeni Randevu
@@ -310,13 +310,13 @@ export default function AppointmentsClient({
           <div className="flex rounded-xl border border-[#E7ECF2] bg-slate-50 p-1">
             <button
               onClick={() => setView('week')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${view === 'week' ? 'bg-[#0F2B3D] text-white shadow-sm' : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${view === 'week' ? 'bg-[#111113] text-white shadow-sm' : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
             >
               Haftalık
             </button>
             <button
               onClick={() => setView('day')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${view === 'day' ? 'bg-[#0F2B3D] text-white shadow-sm' : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${view === 'day' ? 'bg-[#111113] text-white shadow-sm' : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
             >
               Günlük
             </button>
@@ -328,7 +328,7 @@ export default function AppointmentsClient({
                 key={mode}
                 onClick={() => setShiftMode(mode)}
                 disabled={mode === 'duty' && !nightShift.active}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${shiftMode === mode ? 'bg-[#0F2B3D] text-white shadow-sm' : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${shiftMode === mode ? 'bg-[#111113] text-white shadow-sm' : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
               >
                 {mode === 'duty' ? 'Gece Mesaisi' : SHIFT_CONFIG[mode].label}
               </button>
@@ -336,18 +336,18 @@ export default function AppointmentsClient({
           </div>
 
           <div className="flex items-center gap-1 rounded-xl border border-[#E7ECF2] bg-white p-1">
-            <button onClick={() => move(-1)} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#E9FBF8] hover:text-[#0F766E]">
+            <button onClick={() => move(-1)} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F]">
               <IconChevronLeft />
             </button>
-            <button onClick={() => setAnchor(new Date())} className="h-8 rounded-lg px-3 text-xs font-bold text-slate-600 transition hover:bg-[#E9FBF8] hover:text-[#0F766E]">
+            <button onClick={() => setAnchor(new Date())} className="h-8 rounded-lg px-3 text-xs font-bold text-slate-600 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F]">
               Bugün
             </button>
-            <button onClick={() => move(1)} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#E9FBF8] hover:text-[#0F766E]">
+            <button onClick={() => move(1)} className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F]">
               <IconChevronRightSmall />
             </button>
           </div>
 
-          <span className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-[#0F2B3D] md:text-sm">{rangeLabel}</span>
+          <span className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-black text-[#111113] md:text-sm">{rangeLabel}</span>
 
           <button type="button" onClick={() => setShowFilters((v) => !v)} className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-bold text-slate-600 md:hidden">
             Filtre
@@ -360,7 +360,7 @@ export default function AppointmentsClient({
           <select
             value={branchFilter}
             onChange={(e) => setBranchFilter(e.target.value)}
-            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#2DD4BF]/30"
+            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#C9A24D]/30"
             aria-label="Şube filtresi"
           >
             <option value={branchName}>{branchName}</option>
@@ -369,7 +369,7 @@ export default function AppointmentsClient({
           <select
             value={treatmentFilter}
             onChange={(e) => setTreatmentFilter(e.target.value)}
-            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#2DD4BF]/30"
+            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#C9A24D]/30"
             aria-label="İşlem filtresi"
           >
             <option value="all">Tüm İşlemler</option>
@@ -383,7 +383,7 @@ export default function AppointmentsClient({
           <select
             value={doctorFilter}
             onChange={(e) => setDoctorFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))}
-            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#2DD4BF]/30"
+            className="h-10 rounded-xl border border-[#E7ECF2] bg-white px-3 text-xs font-semibold text-slate-600 outline-none transition focus:ring-2 focus:ring-[#C9A24D]/30"
           >
             <option value="all">Tüm Hekimler</option>
             {doctors.map((d) => (
@@ -407,7 +407,7 @@ export default function AppointmentsClient({
             <div className="border-b border-[#EEF2F6] px-4 py-3 md:px-5 md:py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm font-black text-[#0F2B3D]">Takvim görünümü</p>
+                  <p className="text-sm font-black text-[#111113]">Takvim görünümü</p>
                   <p className="mt-0.5 text-xs font-medium text-slate-400">{activeShift.label} · {minutesToTime(activeShift.startMin)}–{minutesToTime(activeShift.endMin)} {shiftMode === 'duty' && nightShift.note ? `· ${nightShift.note}` : ''}</p>
                 </div>
                 {loading && <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-500">Yükleniyor...</span>}
@@ -428,7 +428,7 @@ export default function AppointmentsClient({
                     <div
                       key={isoDate(d)}
                       className={`flex h-16 items-center justify-center border-l border-[#EEF2F6] text-center ${
-                        isToday ? 'bg-gradient-to-br from-[#5FD3C1] to-[#1EAEA0] text-white' : isWeekend ? 'bg-[#FAFBFC] text-slate-500' : 'text-slate-500'
+                        isToday ? 'bg-gradient-to-br from-[#D9B968] to-[#A8832F] text-white' : isWeekend ? 'bg-[#FAFBFC] text-slate-500' : 'text-slate-500'
                       }`}
                     >
                       <div>
@@ -484,7 +484,7 @@ export default function AppointmentsClient({
                   return (
                     <div
                       key={dISO}
-                      className={`relative border-l border-[#EEF2F6] ${isToday ? 'bg-[#5FD3C1]/[0.04]' : isWeekend ? 'bg-[#FAFBFC]' : 'bg-white'}`}
+                      className={`relative border-l border-[#EEF2F6] ${isToday ? 'bg-[#D9B968]/[0.04]' : isWeekend ? 'bg-[#FAFBFC]' : 'bg-white'}`}
                       style={{ height: gridHeight }}
                     >
                       {/* slot click targets + grid lines */}
@@ -497,7 +497,7 @@ export default function AppointmentsClient({
                           <button
                             key={i}
                             onClick={() => openNewAt(isoDate(slotDate), time)}
-                            className={`block w-full border-t transition-colors hover:bg-[#2DD4BF]/[0.07] ${isHour ? 'border-[#F1F5F9]' : 'border-slate-100/60'}`}
+                            className={`block w-full border-t transition-colors hover:bg-[#C9A24D]/[0.07] ${isHour ? 'border-[#F1F5F9]' : 'border-slate-100/60'}`}
                             style={{ height: SLOT_PX }}
                             title={`${time} — yeni randevu`}
                           />
@@ -586,7 +586,7 @@ export default function AppointmentsClient({
                 <IconClockSmall />
               </span>
               <div>
-                <h2 className="text-base font-black text-[#0F2B3D]">Onay Bekleyen Randevular</h2>
+                <h2 className="text-base font-black text-[#111113]">Onay Bekleyen Randevular</h2>
                 <p className="text-xs font-medium text-slate-400">Online talepler ve bekleyen randevu istekleri</p>
               </div>
             </div>
@@ -599,7 +599,7 @@ export default function AppointmentsClient({
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
                 <IconCalendarCheck />
               </span>
-              <p className="mt-4 text-sm font-bold text-[#0F2B3D]">Onay bekleyen randevu bulunmuyor.</p>
+              <p className="mt-4 text-sm font-bold text-[#111113]">Onay bekleyen randevu bulunmuyor.</p>
               <p className="mt-1 text-xs font-medium text-slate-400">Online talepler geldiğinde burada görüntülenir.</p>
             </div>
           ) : (

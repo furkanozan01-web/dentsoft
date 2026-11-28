@@ -185,13 +185,13 @@ function firstPage(s: S, child: boolean, a: number | null, acct: Acct, o: { anam
     + sigBlock(s, child, o.senet ? 'senet' : 'plain')
 }
 
-const inputCls = 'mt-1 w-full rounded-lg border border-[#E7ECF2] bg-white px-2.5 py-2 text-sm font-semibold text-[#142536] outline-none focus:border-[#2DD4BF]'
+const inputCls = 'mt-1 w-full rounded-lg border border-[#E7ECF2] bg-white px-2.5 py-2 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#C9A24D]'
 const KEPT_KEYS = ['k_hekim', 'k_tel', 'k_lehtar', 'k_ltc', 'k_sehir', 'pg_anam', 'pg_dokum', 'pg_genel', 'pg_cerrahi', 'pg_resto', 'pg_senet']
 
 function Sec({ title, hint, open, children }: { title: string; hint?: string; open?: boolean; children: React.ReactNode }) {
   return (
     <details open={open} className="rounded-2xl border border-[#E7ECF2] bg-white">
-      <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-black text-[#142536]">{title}{hint && <small className="ml-auto text-xs font-medium text-slate-400">{hint}</small>}</summary>
+      <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-black text-[#1A1A1D]">{title}{hint && <small className="ml-auto text-xs font-medium text-slate-400">{hint}</small>}</summary>
       <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 px-4 pb-4">{children}</div>
     </details>
   )
@@ -412,8 +412,8 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
     </label>
   )
   const chk = (id: string, label: string) => (
-    <label key={id} className="flex cursor-pointer items-start gap-2 py-1 text-sm text-[#142536]">
-      <input type="checkbox" checked={on(id)} onChange={(e) => (id.startsWith('an_') ? toggleAnam(id.slice(3)) : set(id, e.target.checked))} className="mt-0.5 h-4 w-4 accent-[#0D9488]" />{label}
+    <label key={id} className="flex cursor-pointer items-start gap-2 py-1 text-sm text-[#1A1A1D]">
+      <input type="checkbox" checked={on(id)} onChange={(e) => (id.startsWith('an_') ? toggleAnam(id.slice(3)) : set(id, e.target.checked))} className="mt-0.5 h-4 w-4 accent-[#9A7A2A]" />{label}
     </label>
   )
   // Hasta kartına yazılan metin alanları: yazarken yerel, alandan çıkınca karta kaydedilir
@@ -433,7 +433,7 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]">
       <section className="flex min-w-0 flex-col gap-3" aria-label="Evrak bilgi girişi">
-        <div className="rounded-xl bg-[#E6FFFA] px-3 py-2.5 text-xs font-semibold text-[#0F766E]">
+        <div className="rounded-xl bg-[#FBF4E2] px-3 py-2.5 text-xs font-semibold text-[#8A6A1F]">
           Hasta bilgileri, anamnez ve hesap tutarları <b>hasta kartından otomatik</b> gelir. Alanları isterseniz burada değiştirebilirsiniz.
           {loading && ' (hesap bilgileri yükleniyor…)'}
           {Object.keys(edits).length > 0 && (
@@ -449,8 +449,8 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
             {chk('pg_senet', 'Senet (bono) — işlem dökümü dahil (sayfa 1)')}
             {chk('pg_genel', 'Genel onam (sayfa 2)')}
             <div className={`flex flex-wrap gap-x-4 gap-y-1 pb-1 pl-6 ${on('pg_genel') ? '' : 'pointer-events-none opacity-40'}`}>
-              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={!child} onChange={() => { set('tur', 'yetiskin'); set('p_borclu', 'hasta') }} className="accent-[#0D9488]" /> Yetişkin</label>
-              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={child} onChange={() => { set('tur', 'cocuk'); set('p_borclu', 'yakin') }} className="accent-[#0D9488]" /> Çocuk (veli onamı){pAge !== null && pAge < 18 ? <em className="not-italic text-slate-400"> · {pAge} yaş</em> : null}</label>
+              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={!child} onChange={() => { set('tur', 'yetiskin'); set('p_borclu', 'hasta') }} className="accent-[#9A7A2A]" /> Yetişkin</label>
+              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={child} onChange={() => { set('tur', 'cocuk'); set('p_borclu', 'yakin') }} className="accent-[#9A7A2A]" /> Çocuk (veli onamı){pAge !== null && pAge < 18 ? <em className="not-italic text-slate-400"> · {pAge} yaş</em> : null}</label>
             </div>
             {chk('pg_cerrahi', 'Ek onam — Ağız, diş ve çene cerrahisi (sayfa 2)')}
             {chk('pg_resto', 'Ek onam — Restoratif, endodontik ve protetik (sayfa 2)')}
@@ -486,7 +486,7 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
 
         <Sec title="Senet (bono)" open={on('pg_senet')}>
           {fld('p_toplam', 'Bono tutarı = toplam tedavi ücreti (TL)', { money: true })}
-          <div className="col-span-2 rounded-lg bg-[#E6FFFA] px-3 py-2 font-mono text-sm text-[#142536]">
+          <div className="col-span-2 rounded-lg bg-[#FBF4E2] px-3 py-2 font-mono text-sm text-[#1A1A1D]">
             {top ? `${tl(top)} TL · ${tutarYazi(top)}` : 'Toplam ücreti girin'}
           </div>
           {fld('p_duz', 'Düzenleme tarihi', { type: 'date' })}
@@ -538,7 +538,7 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
             {pages.length ? `${pages.length} sayfa · ${pages.map((p) => p[0]).join(' · ')}` : 'A4 önizleme'}
             {overflow && <span className="ml-2 font-black text-red-600">Sayfaya sığmıyor — taşan kısım yazdırılmaz. Kalem sayısını azaltın veya formu ayırın.</span>}
           </span>
-          <button type="button" onClick={print} className="rounded-xl bg-[#2DD4BF] px-4 py-2 text-sm font-bold text-[#0F2B3D] hover:bg-[#26b8a5]">Yazdır / PDF</button>
+          <button type="button" onClick={print} className="rounded-xl bg-[#C9A24D] px-4 py-2 text-sm font-bold text-[#111113] hover:bg-[#26b8a5]">Yazdır / PDF</button>
         </div>
         <div id="evrak-sheets" ref={sheetsRef} className="ev-sheets">
           {pages.length === 0

@@ -21,7 +21,7 @@ function ScheduleStatCard({ title, value, tone, icon }: { title: string; value: 
     <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
       <span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span>
       <p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p>
-      <p className="mt-1 text-2xl font-black text-[#142536]">{value}</p>
+      <p className="mt-1 text-2xl font-black text-[#1A1A1D]">{value}</p>
     </div>
   )
 }
@@ -55,7 +55,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
           <div className="mb-6 flex items-start gap-3">
             <SettingsIconBox><IconCalendar /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Randevu Ayarları</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Randevu Ayarları</h2>
               <p className="mt-1 text-sm font-medium text-slate-400">Klinik çalışma saatleri, randevu aralıkları ve online randevu kurallarını yönetin.</p>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
               <p className="-mt-2 text-xs font-semibold text-slate-400">Takvim slotlarının kaç dakikalık aralıklarla oluşturulacağını belirler.</p>
               <div>
                 <label className="mb-2 block text-[13px] font-bold text-slate-500">Randevu Aralığı</label>
-                <select name="default_duration" defaultValue={String(duration)} className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15">
+                <select name="default_duration" defaultValue={String(duration)} className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15">
                   {[15, 20, 30, 45, 60].map((v) => <option key={v} value={v}>{v} dk</option>)}
                 </select>
               </div>
@@ -95,7 +95,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
             </div>
 
             <div className="flex border-t border-[#EEF2F6] pt-5">
-              <button type="submit" disabled={pending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60 sm:w-auto">
+              <button type="submit" disabled={pending} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60 sm:w-auto">
                 <IconSave />
                 {pending ? 'Kaydediliyor...' : 'Kaydet'}
               </button>
@@ -108,7 +108,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
             <div className="mb-5 flex items-start gap-3">
               <SettingsIconBox><IconCalendar /></SettingsIconBox>
               <div>
-                <h3 className="text-base font-black text-[#142536]">Çalışma Takvimi Özeti</h3>
+                <h3 className="text-base font-black text-[#1A1A1D]">Çalışma Takvimi Özeti</h3>
                 <p className="mt-1 text-xs font-semibold text-slate-400">Günlük randevu kapasitesi</p>
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
           </section>
 
           <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-            <h3 className="text-base font-black text-[#142536]">Online Randevu</h3>
+            <h3 className="text-base font-black text-[#1A1A1D]">Online Randevu</h3>
             <div className="mt-4 flex flex-wrap gap-2">
               <span className={onlineBooking ? 'rounded-full bg-green-50 px-3 py-1.5 text-xs font-black text-green-700' : 'rounded-full bg-slate-100 px-3 py-1.5 text-xs font-black text-slate-500'}>{onlineBooking ? 'Açık' : 'Kapalı'}</span>
               <span className={requireApproval ? 'rounded-full bg-amber-50 px-3 py-1.5 text-xs font-black text-amber-600' : 'rounded-full bg-green-50 px-3 py-1.5 text-xs font-black text-green-700'}>{requireApproval ? 'Onay gerekli' : 'Otomatik onay'}</span>
@@ -128,10 +128,10 @@ export default function RandevuTab({ clinic, doctors, branches, appointmentTypes
           </section>
 
           <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-            <h3 className="text-base font-black text-[#142536]">Çalışma Günleri</h3>
+            <h3 className="text-base font-black text-[#1A1A1D]">Çalışma Günleri</h3>
             <p className="mt-1 text-xs font-semibold text-slate-400">Varsayılan çalışma günleri</p>
             <div className="mt-4 grid grid-cols-7 gap-2">
-              {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map((d, i) => <span key={d} className={(i < 5 ? 'bg-[#E6FFFA] text-[#0F766E]' : 'bg-[#F1F5F9] text-slate-400') + ' rounded-xl px-2 py-2 text-center text-xs font-black'}>{d}</span>)}
+              {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map((d, i) => <span key={d} className={(i < 5 ? 'bg-[#FBF4E2] text-[#8A6A1F]' : 'bg-[#F1F5F9] text-slate-400') + ' rounded-xl px-2 py-2 text-center text-xs font-black'}>{d}</span>)}
             </div>
           </section>
         </aside>
@@ -150,12 +150,12 @@ function SwitchField({ name, defaultChecked, title, description }: { name: strin
   return (
     <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-[#E7ECF2] bg-[#FAFBFC] px-4 py-3">
       <span>
-        <span className="block text-sm font-black text-[#142536]">{title}</span>
+        <span className="block text-sm font-black text-[#1A1A1D]">{title}</span>
         <span className="mt-0.5 block text-xs font-semibold text-slate-400">{description}</span>
       </span>
       <span className="relative inline-flex h-7 w-12 shrink-0 items-center">
         <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
-        <span className="absolute inset-0 rounded-full bg-slate-300 transition peer-checked:bg-[#5FD3C1]" />
+        <span className="absolute inset-0 rounded-full bg-slate-300 transition peer-checked:bg-[#D9B968]" />
         <span className="absolute left-1 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
       </span>
     </label>

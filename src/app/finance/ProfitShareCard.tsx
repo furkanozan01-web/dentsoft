@@ -80,7 +80,7 @@ export default function ProfitShareCard({
     <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-black text-[#142536]">Kâr Payı Dağıtımı</h3>
+          <h3 className="font-black text-[#1A1A1D]">Kâr Payı Dağıtımı</h3>
           <p className="mt-1 text-xs font-semibold text-slate-400">Şubenin hissedarlarına, hisse oranlarına göre kâr payı dağıtılır. Kâr payı, hakediş alacağından ayrıdır.</p>
         </div>
         <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function ProfitShareCard({
             onClick={() => setShowPay(true)}
             disabled={shareholders.length === 0}
             title={shareholders.length === 0 ? 'Bu şubede aktif hissedar yok' : undefined}
-            className="h-10 rounded-xl bg-[#1EAEA0] px-4 text-xs font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-10 rounded-xl bg-[#A8832F] px-4 text-xs font-black text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
           >
             Kâr Payı Dağıt
           </button>
@@ -112,8 +112,8 @@ export default function ProfitShareCard({
             <div className="mt-3 space-y-2">
               {shareholders.map((s) => (
                 <div key={s.id} className="flex items-center justify-between rounded-xl border border-[#EEF2F6] bg-[#FAFBFC] px-3 py-2.5">
-                  <span className="truncate text-sm font-black text-[#142536]">Dt. {doctorMap.get(s.doctor_id)?.name ?? `#${s.doctor_id}`}</span>
-                  <span className="shrink-0 text-sm font-black text-[#0F766E]">%{(s.rate_bps / 100).toLocaleString('tr-TR')}</span>
+                  <span className="truncate text-sm font-black text-[#1A1A1D]">Dt. {doctorMap.get(s.doctor_id)?.name ?? `#${s.doctor_id}`}</span>
+                  <span className="shrink-0 text-sm font-black text-[#8A6A1F]">%{(s.rate_bps / 100).toLocaleString('tr-TR')}</span>
                 </div>
               ))}
             </div>

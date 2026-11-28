@@ -5,7 +5,7 @@ import SocialMediaClient from '@/features/social-media/components/SocialMediaCli
 import { loadSocialPageData } from '@/features/social-media/queries/load-social-page'
 import { getFinansNavPermission, canSeeAyarlarNav } from '@/lib/permissions'
 
-export const metadata = { title: 'Sosyal Medya - DentSoft' }
+export const metadata = { title: 'Sosyal Medya - Ozanoğlu Poliklinik' }
 
 export default async function SocialPage() {
   const supabase = await createClient()

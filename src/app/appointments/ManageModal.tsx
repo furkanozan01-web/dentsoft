@@ -94,7 +94,7 @@ export function ManageModal({
             <select
               value={editDoctorId}
               onChange={(e) => setEditDoctorId(Number(e.target.value))}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
             >
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>Dt. {d.name}</option>
@@ -105,33 +105,33 @@ export function ManageModal({
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Tarih</label>
               <input type="date" value={editDate} onChange={(e) => setEditDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Saat</label>
               <input type="time" value={editTime}
                 onChange={(e) => setEditTime(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Süre (dk)</label>
               <input type="number" value={editDuration} min={5} step={5}
                 onChange={(e) => setEditDuration(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
             </div>
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Not</label>
             <input type="text" value={editNote} onChange={(e) => setEditNote(e.target.value)}
               placeholder="İşlem notu…"
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
           </div>
           <div className="flex gap-3 pt-1">
             <button onClick={() => setMode('view')} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50">
               Geri
             </button>
             <button onClick={saveEdit} disabled={pending}
-              className="flex-1 px-4 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] disabled:opacity-60">
+              className="flex-1 px-4 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] disabled:opacity-60">
               {pending ? 'Kaydediliyor…' : 'Kaydet'}
             </button>
           </div>
@@ -148,7 +148,7 @@ export function ManageModal({
           {appt.patient_id ? (
             <button
               onClick={() => goToPatient()}
-              className="text-[#0F2B3D] font-bold text-lg hover:text-[#2DD4BF] transition-colors flex items-center gap-1.5 group"
+              className="text-[#111113] font-bold text-lg hover:text-[#C9A24D] transition-colors flex items-center gap-1.5 group"
             >
               {appt.patient ? `${appt.patient.name} ${appt.patient.surname}` : '—'}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
@@ -158,7 +158,7 @@ export function ManageModal({
               </svg>
             </button>
           ) : (
-            <p className="text-[#0F2B3D] font-bold text-lg">
+            <p className="text-[#111113] font-bold text-lg">
               {appt.patient ? `${appt.patient.name} ${appt.patient.surname}` : '—'}
             </p>
           )}
@@ -218,7 +218,7 @@ export function ManageModal({
             )}
             {appt.status !== 'scheduled' && (
               <button onClick={() => setStatus('scheduled')} disabled={pending}
-                className="px-3 py-2 bg-[#2DD4BF]/15 text-[#0F2B3D] text-xs font-medium rounded-xl hover:bg-[#2DD4BF]/30 disabled:opacity-50">
+                className="px-3 py-2 bg-[#C9A24D]/15 text-[#111113] text-xs font-medium rounded-xl hover:bg-[#C9A24D]/30 disabled:opacity-50">
                 Planlandı
               </button>
             )}
@@ -249,13 +249,13 @@ export function ManageModal({
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => goToPatient('hasta-karti')}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#2DD4BF] px-4 py-2.5 text-sm font-semibold text-[#0F2B3D] transition-colors hover:bg-[#26b8a5]"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#C9A24D] px-4 py-2.5 text-sm font-semibold text-[#111113] transition-colors hover:bg-[#26b8a5]"
               >
                 Hasta Kartına Git
               </button>
               <button
                 onClick={() => goToPatient('oral')}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#BFEFE8] bg-[#E9FBF8] px-4 py-2.5 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-[#DDF8F4]"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[#BFEFE8] bg-[#FAF3DF] px-4 py-2.5 text-sm font-semibold text-[#8A6A1F] transition-colors hover:bg-[#F6EBCB]"
               >
                 Tedaviye Dönüştür
               </button>

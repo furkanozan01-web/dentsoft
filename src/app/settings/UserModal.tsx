@@ -48,7 +48,7 @@ export function UserModal({
             name="role"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
           >
             <option value="asistan">Asistan</option>
             <option value="hekim">Hekim</option>
@@ -62,7 +62,7 @@ export function UserModal({
             {labPartners.length === 0 ? (
               <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-700">Önce Finans → İş Ortaklarımız bölümünden türü “Laboratuvar” olan bir firma ekleyin.</p>
             ) : (
-              <select name="partner_id" required defaultValue="" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30">
+              <select name="partner_id" required defaultValue="" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30">
                 <option value="" disabled>Laboratuvar seçin…</option>
                 {labPartners.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
               </select>
@@ -84,7 +84,7 @@ export function UserModal({
             <select
               name="doctor_id"
               defaultValue="new"
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
             >
               <option value="new">+ Yeni hekim profili oluştur</option>
               {activeDoctors.map((d) => (
@@ -98,13 +98,13 @@ export function UserModal({
         )}
         {role !== 'laboratuvar' && <div>
           <label className="block text-xs font-medium text-gray-500 mb-1.5">Bağlı Şube</label>
-          <select name="branch_id" defaultValue={lockedBranchId ?? branches.find((branch) => branch.is_default)?.id ?? ''} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30">
+          <select name="branch_id" defaultValue={lockedBranchId ?? branches.find((branch) => branch.is_default)?.id ?? ''} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30">
             {branches.filter((branch) => branch.is_active && (lockedBranchId === null || branch.id === lockedBranchId)).map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
           </select>
         </div>}
         {role !== 'laboratuvar' && !(managerOnly && lockedBranchId !== null) && <div>
           <label className="block text-xs font-medium text-gray-500 mb-1.5">Yetki Seviyesi</label>
-          <select name="access_level" defaultValue="branch" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30">
+          <select name="access_level" defaultValue="branch" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30">
             <option value="branch">Yalnızca bağlı şube</option>
             <option value="all">Tüm şubeler</option>
           </select>

@@ -7,7 +7,7 @@ import { searchPatients } from '@/features/research/queries/search-patients'
 import type { ResearchDoctor, ResearchTag, SavedResearch } from '@/features/research/types'
 import { getFinansNavPermission, canSeeAyarlarNav } from '@/lib/permissions'
 
-export const metadata = { title: 'Araştırma - DentSoft' }
+export const metadata = { title: 'Araştırma - Ozanoğlu Poliklinik' }
 
 export default async function ResearchPage() {
   const supabase = await createClient()

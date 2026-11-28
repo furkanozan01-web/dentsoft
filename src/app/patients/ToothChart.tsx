@@ -653,14 +653,14 @@ function NumberRow({
             }}
             className={`shrink-0 rounded py-0.5 text-[12px] font-bold transition-colors ${
               isSel
-                ? 'bg-[#E6FFFA] text-[#0F766E]'
+                ? 'bg-[#FBF4E2] text-[#8A6A1F]'
                 : hidden
                 ? 'text-slate-300 hover:bg-white/60 hover:text-slate-400'
                 : marked
                 ? ''
                 : tr
                 ? 'text-[#A16207]'
-                : 'text-slate-500 hover:bg-white/60 hover:text-[#0F2B3D]'
+                : 'text-slate-500 hover:bg-white/60 hover:text-[#111113]'
             }`}
             title={hidden ? `Diş ${n} • çekilmiş` : `Diş ${n}`}
           >
@@ -834,8 +834,8 @@ function TeethRow({
                 transform: `translateY(${jaw === 'upper' ? smile : -smile}px)`,
                 ...(marked && markerColor ? { boxShadow: `0 0 0 2.5px ${markerColor}`, borderRadius: '12px' } : {}),
               }}
-              className={`group flex shrink-0 items-center justify-center rounded-xl p-0 transition-[background-color,box-shadow] duration-150 hover:bg-[#E6FFFA]/60 ${
-                isSel ? 'bg-[#E6FFFA]/80 ring-2 ring-[#5FD3C1] shadow-[0_8px_18px_rgba(13,148,136,0.14)]' : ''
+              className={`group flex shrink-0 items-center justify-center rounded-xl p-0 transition-[background-color,box-shadow] duration-150 hover:bg-[#FBF4E2]/60 ${
+                isSel ? 'bg-[#FBF4E2]/80 ring-2 ring-[#D9B968] shadow-[0_8px_18px_rgba(13,148,136,0.14)]' : ''
               }`}
               title={`Diş ${n}${hasTx(flags) ? ' • işlem var' : ''}`}
             >

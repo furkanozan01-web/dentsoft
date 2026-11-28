@@ -221,7 +221,7 @@ export default function LedgerDashboard({
         <button type="button" onClick={() => movePeriod(1)} className="h-9 w-9 rounded-xl border border-slate-200 bg-white text-sm font-black text-slate-500 hover:bg-slate-50" aria-label="Sonraki dönem">›</button>
         <div className="flex rounded-xl bg-slate-100 p-1">
           {(Object.keys(PERIOD_LABEL) as Period[]).map((p) => (
-            <button key={p} onClick={() => choosePeriod(p)} className={`rounded-lg px-3 py-1.5 text-[11px] font-black ${period === p ? 'bg-white text-[#0F766E] shadow-sm' : 'text-slate-400'}`}>
+            <button key={p} onClick={() => choosePeriod(p)} className={`rounded-lg px-3 py-1.5 text-[11px] font-black ${period === p ? 'bg-white text-[#8A6A1F] shadow-sm' : 'text-slate-400'}`}>
               {PERIOD_LABEL[p]}
             </button>
           ))}
@@ -236,7 +236,7 @@ export default function LedgerDashboard({
         <PeriodTableCard title="Gider" tone="red" total={totalExpense} netLabel="Net Kâr" netValue={net}
           headerAction={
             <div className="flex flex-wrap gap-2">
-              <button onClick={() => setModal('expense')} className="rounded-lg border border-[#BFEFE8] bg-[#E9FBF8] px-2.5 py-1.5 text-[11px] font-black text-[#0F766E]">+ Gider</button>
+              <button onClick={() => setModal('expense')} className="rounded-lg border border-[#BFEFE8] bg-[#FAF3DF] px-2.5 py-1.5 text-[11px] font-black text-[#8A6A1F]">+ Gider</button>
               <button onClick={() => setModal('company')} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-black text-slate-600">+ Firma</button>
               <button onClick={() => setModal('doctor')} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-black text-slate-600">+ Hekim</button>
             </div>
@@ -250,7 +250,7 @@ export default function LedgerDashboard({
         <ChartCard title="Aylara Göre Gelir-Gider" subtitle={`${end.slice(0, 4)} yılı aylık karşılaştırması`}>
           <ResponsiveContainer width="100%" height={310}><BarChart data={monthly} margin={{ left: 8, right: 8 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EEF2F6" /><XAxis dataKey="ay" tick={{ fontSize: 11 }} /><YAxis tickFormatter={(v) => `${Math.round(v / 100000)}B`} tick={{ fontSize: 10 }} /><Tooltip content={<ChartTooltip />} /><Legend /><Bar name="Gelir" dataKey="Gelir" fill="#22C55E" radius={[6, 6, 0, 0]} /><Bar name="Gider" dataKey="Gider" fill="#EF4444" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
         </ChartCard>
-        <ChartCard title="Gelir-Gider Eğilimi" subtitle="Seçilen aralığın dönemsel değişimi" action={<div className="flex rounded-xl bg-slate-100 p-1">{(Object.keys(PERIOD_LABEL) as Period[]).map((p) => <button key={p} onClick={() => choosePeriod(p)} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-black ${period === p ? 'bg-white text-[#0F766E] shadow-sm' : 'text-slate-400'}`}>{PERIOD_LABEL[p]}</button>)}</div>}>
+        <ChartCard title="Gelir-Gider Eğilimi" subtitle="Seçilen aralığın dönemsel değişimi" action={<div className="flex rounded-xl bg-slate-100 p-1">{(Object.keys(PERIOD_LABEL) as Period[]).map((p) => <button key={p} onClick={() => choosePeriod(p)} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-black ${period === p ? 'bg-white text-[#8A6A1F] shadow-sm' : 'text-slate-400'}`}>{PERIOD_LABEL[p]}</button>)}</div>}>
           <ResponsiveContainer width="100%" height={310}><LineChart data={trend} margin={{ left: 8, right: 8 }}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EEF2F6" /><XAxis dataKey="label" tick={{ fontSize: 10 }} /><YAxis tickFormatter={(v) => `${Math.round(v / 100000)}B`} tick={{ fontSize: 10 }} /><Tooltip content={<ChartTooltip />} /><Legend /><Line name="Gelir" dataKey="Gelir" stroke="#22C55E" strokeWidth={3} dot={{ r: 3 }} /><Line name="Gider" dataKey="Gider" stroke="#EF4444" strokeWidth={3} dot={{ r: 3 }} /></LineChart></ResponsiveContainer>
         </ChartCard>
       </div>
@@ -266,7 +266,7 @@ export default function LedgerDashboard({
 }
 
 function DateField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return <label className="text-[10px] font-black uppercase tracking-wide text-slate-400">{label}<input type="date" value={value} max={label === 'Başlangıç' ? undefined : undefined} onChange={(e) => onChange(e.target.value)} className="mt-1 block h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-[#2DD4BF]" /></label>
+  return <label className="text-[10px] font-black uppercase tracking-wide text-slate-400">{label}<input type="date" value={value} max={label === 'Başlangıç' ? undefined : undefined} onChange={(e) => onChange(e.target.value)} className="mt-1 block h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 outline-none focus:border-[#C9A24D]" /></label>
 }
 
 function PeriodTableCard({
@@ -285,7 +285,7 @@ function PeriodTableCard({
   return (
     <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5">
-        <h3 className="font-black text-[#142536]">{title}</h3>
+        <h3 className="font-black text-[#1A1A1D]">{title}</h3>
         {headerAction}
       </div>
       <div className="grid grid-cols-2 gap-3 px-6 pt-5">
@@ -310,8 +310,8 @@ function PeriodTableCard({
               <tr><td colSpan={2} className="py-8 text-center text-sm font-semibold text-slate-400">Bu aralıkta kayıt yok.</td></tr>
             ) : rows.map((row) => (
               <tr key={row.label} className="border-t border-slate-100">
-                <td className="py-3 font-bold text-[#142536]">{row.label}</td>
-                <td className="py-3 text-right font-black text-[#142536]">{money(row.total)}</td>
+                <td className="py-3 font-bold text-[#1A1A1D]">{row.label}</td>
+                <td className="py-3 text-right font-black text-[#1A1A1D]">{money(row.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -339,7 +339,7 @@ function TransactionTable({ rows, tone, patientMap, doctorMap, partnerMap, pendi
         <thead className="sticky top-0 bg-slate-50 text-left text-[10px] font-black uppercase tracking-wide text-slate-400"><tr>{['Tarih', 'Açıklama', 'Bağlantı', 'Yöntem', 'Tutar', ''].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
         <tbody>{rows.length === 0 ? <tr><td colSpan={6} className="p-8 text-center font-semibold text-slate-400">Bu tarih aralığında kayıt bulunmuyor.</td></tr> : rows.map((t) => <tr key={t.id} className="border-t border-slate-100 hover:bg-slate-50/70">
           <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-500">{dateText(t.transaction_date)}</td>
-          <td className="max-w-[220px] truncate px-4 py-3 font-bold text-[#142536]">{t.description || t.category || '—'}</td>
+          <td className="max-w-[220px] truncate px-4 py-3 font-bold text-[#1A1A1D]">{t.description || t.category || '—'}</td>
           <td className="px-4 py-3 font-semibold text-slate-500">{t.patient_id ? <button className="hover:underline" onClick={() => onPatientClick(t.patient_id!)}>{patientMap.get(t.patient_id) || `Hasta #${t.patient_id}`}</button> : t.doctor_id ? `Dt. ${doctorMap.get(t.doctor_id) || t.doctor_id}` : t.partner_id ? partnerMap.get(t.partner_id) : '—'}</td>
           <td className="px-4 py-3 font-semibold text-slate-500">{METHOD_LABEL[t.method || ''] || t.method || '—'}</td>
           <td className={`whitespace-nowrap px-4 py-3 text-right font-black ${tone === 'green' ? 'text-emerald-600' : 'text-red-600'}`}>{tone === 'green' ? '+' : '-'}{money(t.amount)}</td>
@@ -351,7 +351,7 @@ function TransactionTable({ rows, tone, patientMap, doctorMap, partnerMap, pendi
 }
 
 function SectionHeader({ title, subtitle, action }: { title: string; subtitle: string; action?: ReactNode }) {
-  return <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5"><div><h3 className="font-black text-[#142536]">{title}</h3><p className="mt-1 text-xs font-semibold text-slate-400">{subtitle}</p></div>{action}</div>
+  return <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5"><div><h3 className="font-black text-[#1A1A1D]">{title}</h3><p className="mt-1 text-xs font-semibold text-slate-400">{subtitle}</p></div>{action}</div>
 }
 
 function ChartCard({ title, subtitle, action, children }: { title: string; subtitle: string; action?: ReactNode; children: ReactNode }) {
@@ -359,20 +359,20 @@ function ChartCard({ title, subtitle, action, children }: { title: string; subti
 }
 
 function ManagementSection({ title, subtitle, button, onAdd, children }: { title: string; subtitle: string; button: string; onAdd: () => void; children: ReactNode }) {
-  return <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]"><SectionHeader title={title} subtitle={subtitle} action={<button onClick={onAdd} className="rounded-xl border border-[#BFEFE8] bg-[#E9FBF8] px-3 py-2 text-xs font-black text-[#0F766E]">+ {button}</button>} /><div className="divide-y divide-slate-100 px-6">{children}</div></section>
+  return <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]"><SectionHeader title={title} subtitle={subtitle} action={<button onClick={onAdd} className="rounded-xl border border-[#BFEFE8] bg-[#FAF3DF] px-3 py-2 text-xs font-black text-[#8A6A1F]">+ {button}</button>} /><div className="divide-y divide-slate-100 px-6">{children}</div></section>
 }
 
 function ManagementRow({ title, meta, amount, badge, action }: { title: string; meta: string; amount: number; badge: string; action?: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-4 py-4"><div className="min-w-0 flex-1"><p className="truncate text-sm font-black text-[#142536]">{title}</p><p className="mt-1 truncate text-xs font-semibold text-slate-400">{meta}</p></div><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-600">{badge}</span><strong className="text-sm text-red-600">{money(amount)}</strong>{action}</div>
+  return <div className="flex flex-wrap items-center gap-4 py-4"><div className="min-w-0 flex-1"><p className="truncate text-sm font-black text-[#1A1A1D]">{title}</p><p className="mt-1 truncate text-xs font-semibold text-slate-400">{meta}</p></div><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-600">{badge}</span><strong className="text-sm text-red-600">{money(amount)}</strong>{action}</div>
 }
 
 function Empty({ text }: { text: string }) { return <p className="py-8 text-center text-sm font-semibold text-slate-400">{text}</p> }
 
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-[24px] bg-white shadow-2xl"><div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-4 py-4 md:px-6 md:py-5"><h3 className="font-black text-[#142536]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100 text-slate-500">×</button></div>{children}</div></div>
+  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} aria-label="Kapat" /><div className="relative max-h-[92vh] w-full max-w-2xl overflow-auto rounded-[24px] bg-white shadow-2xl"><div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-4 py-4 md:px-6 md:py-5"><h3 className="font-black text-[#1A1A1D]">{title}</h3><button onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100 text-slate-500">×</button></div>{children}</div></div>
 }
 
-const field = 'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#2DD4BF]'
+const field = 'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#C9A24D]'
 function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="block text-xs font-black text-slate-500">{label}<div className="mt-1.5">{children}</div></label> }
 
 function EntryModal({ mode, branches, doctors, partners, patients, treatments, onClose, onSuccess }: { mode: 'expense' | 'fixed' | 'company' | 'doctor'; branches: FinBranch[]; doctors: FinDoctor[]; partners: FinBusinessPartner[]; patients: FinPatient[]; treatments: FinTreatment[]; onClose: () => void; onSuccess: () => void }) {
@@ -421,7 +421,7 @@ function EntryModal({ mode, branches, doctors, partners, patients, treatments, o
     <Field label="İlgili kasa / banka"><input value={account} onChange={(e) => setAccount(e.target.value)} className={field} placeholder="Ana Kasa / İş Bankası" /></Field>
     {mode === 'fixed' && <><Field label="Ödeme günü"><input type="number" min="1" max="31" value={paymentDay} onChange={(e) => setPaymentDay(e.target.value)} className={field} /></Field><Field label="Tekrarlama sıklığı"><select value={recurrence} onChange={(e) => setRecurrence(e.target.value)} className={field}><option value="aylik">Aylık</option><option value="yillik">Yıllık</option><option value="tek_seferlik">Tek seferlik</option></select></Field></>}
     {mode === 'company' && <><Field label="İlgili hasta"><select value={patientId} onChange={(e) => { setPatientId(e.target.value); setTreatmentId('') }} className={field}><option value="">Hasta seçilmedi</option>{patients.map((p) => <option key={p.id} value={p.id}>{p.name} {p.surname}</option>)}</select></Field><Field label="İlgili tedavi"><select value={treatmentId} onChange={(e) => setTreatmentId(e.target.value)} className={field}><option value="">Tedavi seçilmedi</option>{selectedTreatments.map((t) => <option key={t.id} value={t.id}>{t.treatment_name}</option>)}</select></Field><Field label="Fatura no"><input value={invoiceNo} onChange={(e) => setInvoiceNo(e.target.value)} className={field} /></Field><Field label="Fatura durumu"><select value={invoiceStatus} onChange={(e) => setInvoiceStatus(e.target.value)} className={field}><option value="belirsiz">Fatura bekleniyor</option><option value="faturali">Faturalı</option><option value="faturasiz">Faturasız</option></select></Field><Field label="Ödeme durumu"><select value={paymentStatus} onChange={(e) => setPaymentStatus(e.target.value)} className={field}><option value="odendi">Ödendi</option><option value="bekliyor">Bekliyor</option></select></Field></>}
-    <div className="flex gap-3 pt-3 sm:col-span-2"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 text-sm font-black text-slate-500">İptal</button><button disabled={pending} onClick={save} className="h-11 flex-1 rounded-xl bg-[#1EAEA0] text-sm font-black text-white disabled:opacity-50">{pending ? 'Kaydediliyor…' : 'Kaydet'}</button></div>
+    <div className="flex gap-3 pt-3 sm:col-span-2"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 text-sm font-black text-slate-500">İptal</button><button disabled={pending} onClick={save} className="h-11 flex-1 rounded-xl bg-[#A8832F] text-sm font-black text-white disabled:opacity-50">{pending ? 'Kaydediliyor…' : 'Kaydet'}</button></div>
   </div></Modal>
 }
 
@@ -429,5 +429,5 @@ function PayDebtModal({ debt, onClose, onSuccess }: { debt: ClinicDebt; onClose:
   const [amount, setAmount] = useState(((debt.total_amount - debt.paid_amount) / 100).toLocaleString('tr-TR'))
   const [pending, begin] = useTransition()
   const save = () => begin(async () => { const result = await payClinicDebt(debt.id, parseAmount(amount)); if (result?.error) toast.error(result.error); else { toast.success('Ödeme giderlere işlendi'); onSuccess() } })
-  return <Modal title="Sabit Gider Ödemesi" onClose={onClose}><div className="space-y-4 p-6"><p className="text-sm font-bold text-slate-600">{debt.title} • Kalan {money(debt.total_amount - debt.paid_amount)}</p><Field label="Ödenecek tutar (₺)"><input data-money value={amount} onChange={(e) => setAmount(e.target.value)} className={field} /></Field><div className="flex gap-3"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 font-black text-slate-500">İptal</button><button disabled={pending} onClick={save} className="h-11 flex-1 rounded-xl bg-[#1EAEA0] font-black text-white">Öde ve Gidere İşle</button></div></div></Modal>
+  return <Modal title="Sabit Gider Ödemesi" onClose={onClose}><div className="space-y-4 p-6"><p className="text-sm font-bold text-slate-600">{debt.title} • Kalan {money(debt.total_amount - debt.paid_amount)}</p><Field label="Ödenecek tutar (₺)"><input data-money value={amount} onChange={(e) => setAmount(e.target.value)} className={field} /></Field><div className="flex gap-3"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 font-black text-slate-500">İptal</button><button disabled={pending} onClick={save} className="h-11 flex-1 rounded-xl bg-[#A8832F] font-black text-white">Öde ve Gidere İşle</button></div></div></Modal>
 }

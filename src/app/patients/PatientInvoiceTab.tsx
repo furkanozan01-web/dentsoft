@@ -113,7 +113,7 @@ function FaturaTab({
     const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Fatura - ${patientName}</title>
       <style>
         body{font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b;padding:32px;max-width:760px;margin:0 auto}
-        h2{color:#0f2b3d;margin:0}
+        h2{color:#111113;margin:0}
         .head{display:flex;justify-content:space-between;margin-bottom:24px}
         .muted{color:#64748b;font-size:13px;margin:2px 0}
         table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
@@ -121,7 +121,7 @@ function FaturaTab({
         th{color:#64748b;font-size:12px}
         .totals{margin-top:16px;margin-left:auto;width:300px;font-size:14px}
         .totals div{display:flex;justify-content:space-between;padding:4px 0}
-        .totals .grand{font-weight:700;border-top:2px solid #0f2b3d;margin-top:4px;padding-top:8px;color:#0f2b3d}
+        .totals .grand{font-weight:700;border-top:2px solid #111113;margin-top:4px;padding-top:8px;color:#111113}
         hr{border:none;border-top:1px solid #e2e8f0;margin:16px 0}
       </style></head><body>
       <div class="head">
@@ -208,8 +208,8 @@ function FaturaTab({
   return (
     <div className="max-w-6xl space-y-6">
       <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
-        <button type="button" onClick={() => setMode('efatura')} className={`rounded-xl px-4 py-2 text-xs font-black transition ${mode === 'efatura' ? 'bg-[#142536] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>E-Fatura / Taslak</button>
-        <button type="button" onClick={() => setMode('kagit')} className={`rounded-xl px-4 py-2 text-xs font-black transition ${mode === 'kagit' ? 'bg-[#142536] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>Kağıt Fatura Kesildi</button>
+        <button type="button" onClick={() => setMode('efatura')} className={`rounded-xl px-4 py-2 text-xs font-black transition ${mode === 'efatura' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>E-Fatura / Taslak</button>
+        <button type="button" onClick={() => setMode('kagit')} className={`rounded-xl px-4 py-2 text-xs font-black transition ${mode === 'kagit' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}>Kağıt Fatura Kesildi</button>
       </div>
       {mode === 'kagit' && <PaperInvoicePanel patient={patient} transactions={transactions} treatments={treatments} onChanged={onChanged} />}
       {mode === 'efatura' && <>
@@ -219,7 +219,7 @@ function FaturaTab({
             icon={<IconReceipt />}
             title="Fatura Bilgileri"
             description="Hastaya ait fatura ve gönderim bilgilerini düzenleyin."
-            iconClassName="bg-[#DDF8F4] text-[#0F766E]"
+            iconClassName="bg-[#F6EBCB] text-[#8A6A1F]"
           />
           <span className="inline-flex w-fit rounded-full bg-amber-100 px-3 py-1.5 text-xs font-black text-amber-700">
             Taslak
@@ -231,14 +231,14 @@ function FaturaTab({
             <input
               value={invoiceNo}
               onChange={(e) => setInvoiceNoDraft(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
           </Field>
           <Field label="Alınan Ücret (₺)">
             <input
               data-money value={amountStr}
               onChange={(e) => setAmountDraft(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+              className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
             />
           </Field>
           <div className="md:col-span-2">
@@ -246,24 +246,24 @@ function FaturaTab({
               <input
                 value={lineDescription}
                 onChange={(e) => setLineDescriptionDraft(e.target.value)}
-                className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-[15px] font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
               />
             </Field>
           </div>
         </div>
 
         <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-[#E7ECF2] bg-[#F8FAFC] px-4 py-3.5 lg:flex-row lg:items-center">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F766E] shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#8A6A1F] shadow-sm">
             <IconCalculator />
           </span>
           <div className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-500">
             <p>
-              KDV dahil hesaplanır: matrah <strong className="text-[#142536]">₺{formatAmount(kdvMatrah)}</strong> · KDV %{vatPercent}{' '}
-              <strong className="text-[#142536]">₺{formatAmount(kdvTutar)}</strong>
+              KDV dahil hesaplanır: matrah <strong className="text-[#1A1A1D]">₺{formatAmount(kdvMatrah)}</strong> · KDV %{vatPercent}{' '}
+              <strong className="text-[#1A1A1D]">₺{formatAmount(kdvTutar)}</strong>
             </p>
             <p>
               Gönderim kurumu:{' '}
-              <strong className={institution ? 'text-[#142536]' : 'text-amber-700'}>
+              <strong className={institution ? 'text-[#1A1A1D]' : 'text-amber-700'}>
                 {institution || 'Tanımlı değil'}
               </strong>
             </p>
@@ -285,7 +285,7 @@ function FaturaTab({
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <button
             onClick={printInvoice}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:-translate-y-0.5 hover:brightness-105"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:-translate-y-0.5 hover:brightness-105"
           >
             <IconPrinter />
             Yazdır
@@ -293,7 +293,7 @@ function FaturaTab({
           <button
             onClick={sendInvoice}
             disabled={!canSend}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-[#F8FAFC] px-[18px] text-sm font-black text-slate-400 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 enabled:text-[#142536]"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-[#F8FAFC] px-[18px] text-sm font-black text-slate-400 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 enabled:text-[#1A1A1D]"
           >
             <IconSend />
             {pending ? 'Gönderiliyor...' : 'Gönder'}
@@ -318,11 +318,11 @@ function FaturaTab({
           <div className="mx-auto max-w-5xl rounded-[22px] border border-[#EEF2F6] bg-white p-4 md:p-5 shadow-[0_10px_28px_rgba(15,23,42,0.04)] sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6FFFA] text-[#0F766E]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FBF4E2] text-[#8A6A1F]">
                   <IconBuilding />
                 </span>
                 <div>
-                  <h2 className="text-xl font-black text-[#0F2B3D]">{clinic?.clinic_name ?? 'Klinik'}</h2>
+                  <h2 className="text-xl font-black text-[#111113]">{clinic?.clinic_name ?? 'Klinik'}</h2>
                   <p className="mt-1 text-xs font-semibold text-slate-400">Diş kliniği / sağlık hizmetleri</p>
                   {clinic?.address && <p className="mt-2 max-w-xl text-xs font-medium leading-5 text-slate-500">{clinic.address}</p>}
                   {clinic?.phone && <p className="text-xs font-medium text-slate-500">Tel: {clinic.phone}</p>}
@@ -363,8 +363,8 @@ function FaturaTab({
                 </thead>
                 <tbody>
                   <tr className="h-16 border-b border-[#EEF2F6] last:border-0">
-                    <td className="px-4 font-semibold text-[#0F2B3D]">{lineDescription || 'Diş tedavi hizmeti'}</td>
-                    <td className="px-4 text-right font-black text-[#142536]">₺{formatAmount(grossTotal)}</td>
+                    <td className="px-4 font-semibold text-[#111113]">{lineDescription || 'Diş tedavi hizmeti'}</td>
+                    <td className="px-4 text-right font-black text-[#1A1A1D]">₺{formatAmount(grossTotal)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -395,7 +395,7 @@ function FaturaTab({
               <div className="w-full rounded-[18px] border border-[#EEF2F6] bg-[#FAFBFC] p-4 text-sm lg:w-80">
                 <TotalLine label="KDV Matrahı" value={`₺${formatAmount(kdvMatrah)}`} />
                 <TotalLine label={`KDV (%${vatPercent})`} value={`₺${formatAmount(kdvTutar)}`} />
-                <div className="mt-3 flex justify-between border-t-2 border-[#5FD3C1] pt-3 text-[17px] font-black text-[#142536]">
+                <div className="mt-3 flex justify-between border-t-2 border-[#D9B968] pt-3 text-[17px] font-black text-[#1A1A1D]">
                   <span>Genel Toplam</span>
                   <span>₺{formatAmount(grossTotal)}</span>
                 </div>
@@ -426,7 +426,7 @@ function SectionHeader({
         {icon}
       </span>
       <div>
-        <h2 className="text-base font-black text-[#0F2B3D]">{title}</h2>
+        <h2 className="text-base font-black text-[#111113]">{title}</h2>
         <p className="mt-0.5 text-xs font-medium text-slate-400">{description}</p>
       </div>
     </div>
@@ -446,7 +446,7 @@ function PreviewMeta({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[#EEF2F6] py-1.5 last:border-0">
       <span className="font-semibold text-slate-400">{label}</span>
-      <span className="text-right font-black text-[#142536]">{value}</span>
+      <span className="text-right font-black text-[#1A1A1D]">{value}</span>
     </div>
   )
 }
@@ -455,7 +455,7 @@ function InfoItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-1 text-sm font-bold text-[#142536]">{value}</p>
+      <p className="mt-1 text-sm font-bold text-[#1A1A1D]">{value}</p>
     </div>
   )
 }

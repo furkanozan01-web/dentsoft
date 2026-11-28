@@ -35,7 +35,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconImage /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Klinik Logosu</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Klinik Logosu</h2>
               <p className="mt-1 text-sm font-medium text-slate-400">Fatura, reçete ve hasta çıktılarında kullanılacak klinik logosu.</p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                       if (f) setLogoPreview(URL.createObjectURL(f))
                     }}
                   />
-                  <span className="flex h-12 items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-[#FAFBFC] px-4 text-sm font-bold text-slate-500 transition hover:border-[#5FD3C1] hover:text-[#142536]">
+                  <span className="flex h-12 items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-[#FAFBFC] px-4 text-sm font-bold text-slate-500 transition hover:border-[#D9B968] hover:text-[#1A1A1D]">
                     <IconUpload />
                     Dosya Seç
                   </span>
@@ -72,7 +72,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                 <button
                   type="submit"
                   disabled={logoPending}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-5 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-5 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60"
                 >
                   <IconUpload />
                   {logoPending ? 'Yükleniyor...' : 'Yükle'}
@@ -89,7 +89,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           <div className="mb-6 flex items-start gap-3">
             <SettingsIconBox><IconBuilding /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Klinik Bilgileri</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Klinik Bilgileri</h2>
               <p className="mt-1 text-sm font-medium text-slate-400">Klinik kimlik, iletişim, vergi ve fatura ayarları.</p>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                 <ModernField label="Yetkili Kişi" name="authorized_person" defaultValue={clinic.authorized_person ?? ''} />
                 <ModernField label="Ünit Sayısı" name="unit_count" defaultValue={String(clinic.unit_count ?? 1)} type="number" />
                 <ModernField label="Banka Masrafı (%)" name="bank_fee_pct" defaultValue={String((clinic.bank_fee_bps ?? 0) / 100)} type="number" />
-                <label className="block"><span className="mb-2 block text-[13px] font-bold text-slate-500">Varsayılan Para Birimi</span><select name="default_currency" defaultValue={clinic.default_currency ?? 'TRY'} className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#142536]"><option value="TRY">TRY — Türk Lirası</option><option value="USD">USD — Amerikan Doları</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Sterlin</option></select></label>
+                <label className="block"><span className="mb-2 block text-[13px] font-bold text-slate-500">Varsayılan Para Birimi</span><select name="default_currency" defaultValue={clinic.default_currency ?? 'TRY'} className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#1A1A1D]"><option value="TRY">TRY — Türk Lirası</option><option value="USD">USD — Amerikan Doları</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Sterlin</option></select></label>
                 <label className="flex items-center gap-3 self-end rounded-2xl border border-[#E7ECF2] bg-[#FAFBFC] px-4 py-3 text-sm font-bold text-slate-600"><input type="checkbox" name="is_active" defaultChecked={clinic.is_active ?? true} />Klinik aktif</label>
               </div>
             </ClinicFormSection>
@@ -121,7 +121,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                     <button
                       type="button"
                       onClick={() => setVatEditable((v) => !v)}
-                      className="rounded-xl border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-2 text-xs font-black text-[#142536] transition hover:border-[#5FD3C1] hover:text-[#0F766E]"
+                      className="rounded-xl border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-2 text-xs font-black text-[#1A1A1D] transition hover:border-[#D9B968] hover:text-[#8A6A1F]"
                     >
                       {vatEditable ? 'Kilitle' : 'KDV Matrahını Değiştir'}
                     </button>
@@ -135,7 +135,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                       step={1}
                       readOnly={!vatEditable}
                       defaultValue={vatRate}
-                      className={`h-12 w-full rounded-2xl border border-[#E7ECF2] px-4 pr-10 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15 ${vatEditable ? 'bg-white' : 'bg-[#F8FAFC] text-slate-500'}`}
+                      className={`h-12 w-full rounded-2xl border border-[#E7ECF2] px-4 pr-10 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15 ${vatEditable ? 'bg-white' : 'bg-[#F8FAFC] text-slate-500'}`}
                     />
                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">%</span>
                   </div>
@@ -165,7 +165,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
                   name="address"
                   rows={4}
                   defaultValue={clinic.address ?? ''}
-                  className="min-h-24 w-full resize-y rounded-2xl border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-semibold text-[#142536] outline-none transition focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15"
+                  className="min-h-24 w-full resize-y rounded-2xl border border-[#E7ECF2] bg-white px-4 py-3 text-sm font-semibold text-[#1A1A1D] outline-none transition focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15"
                 />
               </div>
             </ClinicFormSection>
@@ -174,7 +174,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
               <button
                 type="submit"
                 disabled={pending}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60 sm:w-auto"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-6 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:translate-y-0 disabled:opacity-60 sm:w-auto"
               >
                 <IconSave />
                 {pending ? 'Kaydediliyor...' : 'Kaydet'}
@@ -189,7 +189,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconClipboard /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Klinik Profil Özeti</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Klinik Profil Özeti</h2>
               <p className="mt-1 text-xs font-semibold text-slate-400">Çıktılara yansıyacak temel bilgiler</p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           </div>
           <div className="mt-5 rounded-[18px] bg-[#FAFBFC] p-4">
             <p className="text-xs font-black uppercase tracking-wide text-slate-400">KDV Oranı</p>
-            <p className="mt-1 text-2xl font-black text-[#142536]">%{vatRate}</p>
+            <p className="mt-1 text-2xl font-black text-[#1A1A1D]">%{vatRate}</p>
           </div>
         </section>
 
@@ -210,7 +210,7 @@ export default function KlinikTab({ clinic, branches, doctors, activeBranchId, c
           <div className="mb-5 flex items-start gap-3">
             <SettingsIconBox><IconReceipt /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#142536]">Çıktılarda Kullanılır</h2>
+              <h2 className="text-base font-black text-[#1A1A1D]">Çıktılarda Kullanılır</h2>
               <p className="mt-1 text-xs font-semibold text-slate-400">Klinik profili bu belgelerde görünür.</p>
             </div>
           </div>
@@ -237,8 +237,8 @@ function ProfileStatusRow({ label, value, ok }: { label: string; value: string; 
 
 function PrintUsageRow({ icon, label }: { icon: ReactNode; label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-[#EEF2F6] bg-[#FAFBFC] px-4 py-3 text-sm font-bold text-[#142536]">
-      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#0F766E] shadow-[0_8px_18px_rgba(15,23,42,0.04)]">{icon}</span>
+    <div className="flex items-center gap-3 rounded-2xl border border-[#EEF2F6] bg-[#FAFBFC] px-4 py-3 text-sm font-bold text-[#1A1A1D]">
+      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#8A6A1F] shadow-[0_8px_18px_rgba(15,23,42,0.04)]">{icon}</span>
       {label}
     </div>
   )

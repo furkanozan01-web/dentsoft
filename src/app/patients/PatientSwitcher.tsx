@@ -46,7 +46,7 @@ export default function PatientSwitcher({
 
   return (
     <div ref={searchRef} className="relative">
-      <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition-colors focus-within:border-[#2DD4BF]">
+      <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm transition-colors focus-within:border-[#C9A24D]">
         <span className="shrink-0 text-slate-400"><IconSearch /></span>
         <input
           type="text"
@@ -54,7 +54,7 @@ export default function PatientSwitcher({
           onChange={(e) => { setSearchQuery(e.target.value); setShowSearchResults(true) }}
           onFocus={() => { if (searchQuery.length >= 2) setShowSearchResults(true) }}
           placeholder="Farklı hasta ara — isim, telefon veya protokol no..."
-          className="flex-1 bg-transparent text-sm font-medium text-[#0F2B3D] outline-none placeholder:text-slate-400"
+          className="flex-1 bg-transparent text-sm font-medium text-[#111113] outline-none placeholder:text-slate-400"
         />
         {searchQuery && (
           <button
@@ -81,11 +81,11 @@ export default function PatientSwitcher({
               }}
               className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition-colors"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6FFFA] text-xs font-black text-[#0F766E]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FBF4E2] text-xs font-black text-[#8A6A1F]">
                 {p.name.charAt(0)}{p.surname.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-[#0F2B3D] truncate">{toTitleCase(p.name)} {toTitleCase(p.surname)}</p>
+                <p className="text-sm font-bold text-[#111113] truncate">{toTitleCase(p.name)} {toTitleCase(p.surname)}</p>
                 <p className="text-xs text-slate-400">{p.phone1 ?? '—'}{p.protocol_no ? ` · ${p.protocol_no}` : ''}</p>
               </div>
               <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${p.status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>

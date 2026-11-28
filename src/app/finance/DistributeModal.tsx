@@ -50,14 +50,14 @@ export function DistributeModal({
     })
   }
 
-  const inputCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
+  const inputCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button type="button" aria-label="Kapat" onClick={onClose} className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" />
       <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-sm font-black text-[#0F2B3D]">{branchName} — Kâr Payı Dağıt</h2>
+          <h2 className="text-sm font-black text-[#111113]">{branchName} — Kâr Payı Dağıt</h2>
           <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
           </button>
@@ -80,10 +80,10 @@ export function DistributeModal({
             {preview.map((p) => (
               <div key={p.doctorId} className="flex items-center justify-between text-xs font-bold">
                 <span className="text-slate-600">Dt. {p.name} · %{(p.rateBps / 100).toLocaleString('tr-TR')}</span>
-                <span className="text-[#0F766E]">{money(p.share)}</span>
+                <span className="text-[#8A6A1F]">{money(p.share)}</span>
               </div>
             ))}
-            <div className="mt-2 flex items-center justify-between border-t border-[#E7ECF2] pt-2 text-xs font-black text-[#142536]">
+            <div className="mt-2 flex items-center justify-between border-t border-[#E7ECF2] pt-2 text-xs font-black text-[#1A1A1D]">
               <span>Dağıtılan Toplam</span>
               <span>{money(totalDistributed)}</span>
             </div>
@@ -91,7 +91,7 @@ export function DistributeModal({
         )}
         <div className="mt-5 flex gap-3">
           <button type="button" onClick={onClose} className="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50">İptal</button>
-          <button type="button" onClick={submit} disabled={pending || amount <= 0} className="flex-1 rounded-xl bg-[#2DD4BF] px-4 py-2.5 text-sm font-semibold text-[#0F2B3D] hover:bg-[#26b8a5] disabled:opacity-60">{pending ? 'Dağıtılıyor…' : 'Onayla ve Dağıt'}</button>
+          <button type="button" onClick={submit} disabled={pending || amount <= 0} className="flex-1 rounded-xl bg-[#C9A24D] px-4 py-2.5 text-sm font-semibold text-[#111113] hover:bg-[#26b8a5] disabled:opacity-60">{pending ? 'Dağıtılıyor…' : 'Onayla ve Dağıt'}</button>
         </div>
       </div>
     </div>

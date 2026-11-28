@@ -32,7 +32,7 @@ export function PasswordModal({
     })
   }
 
-  const cls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
+  const cls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
   return (
     <SModal
       title={self ? 'Şifremi Belirle' : 'Şifre Sıfırla'}

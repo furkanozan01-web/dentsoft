@@ -136,7 +136,7 @@ export function NewAppointmentModal({
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="block text-xs font-medium text-gray-500">Hasta Ara</label>
-            <button type="button" onClick={startNewPatient} className="text-xs font-semibold text-[#0F2B3D] hover:text-[#2DD4BF]">
+            <button type="button" onClick={startNewPatient} className="text-xs font-semibold text-[#111113] hover:text-[#C9A24D]">
               Yeni hasta ekle
             </button>
           </div>
@@ -145,10 +145,10 @@ export function NewAppointmentModal({
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPatientId('') }}
             placeholder="Ad soyad veya telefon yazın"
-            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
           />
           {selectedPatient && (
-            <p className="mt-2 text-xs text-[#0F2B3D]">Seçili hasta: {selectedPatient.name} {selectedPatient.surname}</p>
+            <p className="mt-2 text-xs text-[#111113]">Seçili hasta: {selectedPatient.name} {selectedPatient.surname}</p>
           )}
           {search.trim() && filteredPatients.length > 0 && !patientId && (
             <div className="mt-2 max-h-36 overflow-y-auto rounded-xl border border-gray-100 bg-white shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -157,9 +157,9 @@ export function NewAppointmentModal({
                   key={p.id}
                   type="button"
                   onClick={() => { setPatientId(p.id); setSearch(`${p.name} ${p.surname}`); setSaveNewPatient(false) }}
-                  className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#2DD4BF]/10"
+                  className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#C9A24D]/10"
                 >
-                  <span className="font-medium text-[#0F2B3D]">{p.name} {p.surname}</span>
+                  <span className="font-medium text-[#111113]">{p.name} {p.surname}</span>
                   <span className="text-xs text-gray-400">{p.phone1 ?? ''}</span>
                 </button>
               ))}
@@ -171,7 +171,7 @@ export function NewAppointmentModal({
         </div>
 
         {saveNewPatient && (
-          <div className="rounded-2xl border border-[#2DD4BF]/30 bg-[#2DD4BF]/5 p-4 space-y-3">
+          <div className="rounded-2xl border border-[#C9A24D]/30 bg-[#C9A24D]/5 p-4 space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Ad *" className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none" />
               <input value={newSurname} onChange={(e) => setNewSurname(e.target.value)} placeholder="Soyad *" className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none" />
@@ -191,12 +191,12 @@ export function NewAppointmentModal({
 
         <div>
           <label className="block text-xs font-medium text-gray-500 mb-1.5">Hekim</label>
-          <select value={doctorId} onChange={(e) => setDoctorId(Number(e.target.value))} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30">
+          <select value={doctorId} onChange={(e) => setDoctorId(Number(e.target.value))} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30">
             {doctors.map((d) => <option key={d.id} value={d.id}>Dt. {d.name}</option>)}
           </select>
         </div>
 
-        <div><label className="mb-2 block text-xs font-medium text-gray-500">Hızlı Randevu Türü</label><div className="flex max-h-32 flex-wrap gap-2 overflow-auto">{appointmentTypes.filter((type)=>!type.doctor_ids.length||type.doctor_ids.includes(Number(doctorId))).map((type)=><button key={type.id} type="button" onClick={()=>{setSelectedType(type);setCustomColor(type.color);setDuration(type.default_duration);setNote(type.name)}} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${selectedType?.id===type.id?'border-[#142536] bg-slate-50 text-[#142536]':'border-slate-200 text-slate-500'}`}><span className="h-3 w-3 rounded-full" style={{backgroundColor:type.color}}/>{type.name}</button>)}</div></div>
+        <div><label className="mb-2 block text-xs font-medium text-gray-500">Hızlı Randevu Türü</label><div className="flex max-h-32 flex-wrap gap-2 overflow-auto">{appointmentTypes.filter((type)=>!type.doctor_ids.length||type.doctor_ids.includes(Number(doctorId))).map((type)=><button key={type.id} type="button" onClick={()=>{setSelectedType(type);setCustomColor(type.color);setDuration(type.default_duration);setNote(type.name)}} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${selectedType?.id===type.id?'border-[#1A1A1D] bg-slate-50 text-[#1A1A1D]':'border-slate-200 text-slate-500'}`}><span className="h-3 w-3 rounded-full" style={{backgroundColor:type.color}}/>{type.name}</button>)}</div></div>
 
         <div className="grid grid-cols-2 gap-3"><label className="text-xs font-medium text-gray-500">Randevu Rengi<div className="mt-1.5 flex gap-2"><input type="color" value={customColor} onChange={e=>setCustomColor(e.target.value)} className="h-10 w-14 rounded-xl border border-gray-200"/><input value={customColor} onChange={e=>setCustomColor(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-gray-200 px-2 font-mono text-xs"/></div></label><div><p className="text-xs font-medium text-gray-500">Ön izleme</p><div className="mt-1.5 h-10 rounded-xl px-3 py-2 text-xs font-black text-white" style={{backgroundColor:customColor}}>{selectedType?.name||'Randevu'}</div></div></div>
 
@@ -204,18 +204,18 @@ export function NewAppointmentModal({
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">İşlem / Tedavi</label>
             {selectedTariff ? (
-              <div className="flex items-center justify-between px-3 py-2 bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 rounded-xl text-sm">
-                <span className="font-medium text-[#0F2B3D]">{selectedTariff.treatment_name}</span>
+              <div className="flex items-center justify-between px-3 py-2 bg-[#C9A24D]/10 border border-[#C9A24D]/30 rounded-xl text-sm">
+                <span className="font-medium text-[#111113]">{selectedTariff.treatment_name}</span>
                 <button type="button" onClick={() => { setSelectedTariff(null); setNote('') }} className="text-gray-400 hover:text-red-500">Kaldır</button>
               </div>
             ) : (
               <div className="relative">
-                <input value={tariffSearch} onChange={(e) => setTariffSearch(e.target.value)} placeholder="İşlem ara" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+                <input value={tariffSearch} onChange={(e) => setTariffSearch(e.target.value)} placeholder="İşlem ara" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
                 {tariffSearch.length > 0 && filteredTariffs.length > 0 && (
                   <div className="absolute z-10 mt-1 max-h-44 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {filteredTariffs.map((t) => (
-                      <button key={t.id} type="button" onClick={() => pickTariff(t)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#2DD4BF]/10">
-                        <span className="text-[#0F2B3D]">{t.treatment_name}</span>
+                      <button key={t.id} type="button" onClick={() => pickTariff(t)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#C9A24D]/10">
+                        <span className="text-[#111113]">{t.treatment_name}</span>
                         <span className="ml-2 text-xs text-gray-400">{t.duration_minutes ?? defaultDuration} dk</span>
                       </button>
                     ))}
@@ -229,16 +229,16 @@ export function NewAppointmentModal({
         <div className="grid grid-cols-3 gap-3">
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Tarih</label>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Saat</label>
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
             <p className="mt-1 text-[11px] text-gray-400">{shiftMode === 'work' ? '09:00-18:00' : '18:00-09:00'}</p>
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Süre (dk)</label>
-            <input type="number" value={duration} min={5} step={5} onChange={(e) => setDuration(Number(e.target.value))} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+            <input type="number" value={duration} min={5} step={5} onChange={(e) => setDuration(Number(e.target.value))} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
           </div>
         </div>
 
@@ -246,12 +246,12 @@ export function NewAppointmentModal({
 
         <div>
           <label className="block text-xs font-medium text-gray-500 mb-1.5">Not (opsiyonel)</label>
-          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ek notlar" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30" />
+          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ek notlar" className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30" />
         </div>
 
         <div className="flex gap-3 pt-1">
           <button onClick={onClose} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50">İptal</button>
-          <button onClick={save} disabled={pending} className="flex-1 px-4 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] disabled:opacity-60">
+          <button onClick={save} disabled={pending} className="flex-1 px-4 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] disabled:opacity-60">
             {pending ? 'Kaydediliyor…' : 'Randevu Oluştur'}
           </button>
         </div>

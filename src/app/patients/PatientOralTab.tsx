@@ -666,7 +666,7 @@ function OralTab({
             Faz {n}
           </PlanTabBtn>
         ))}
-        <PlanTabBtn active={activePlanTab === 'tedavi'} onClick={() => handleTabChange('tedavi')} color="#0F766E">
+        <PlanTabBtn active={activePlanTab === 'tedavi'} onClick={() => handleTabChange('tedavi')} color="#8A6A1F">
           Tedavi
         </PlanTabBtn>
       </div>
@@ -678,7 +678,7 @@ function OralTab({
           <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-black text-[#0F2B3D]">FDI Diş Şeması</h2>
+                <h2 className="text-base font-black text-[#111113]">FDI Diş Şeması</h2>
                 <p className="mt-0.5 text-xs font-medium text-slate-400">
                   {parsedTab.kind === 'tedavi'
                     ? 'Gerçek tedaviler'
@@ -692,13 +692,13 @@ function OralTab({
               <div className="flex rounded-xl border border-[#E7ECF2] bg-slate-50 p-1 text-xs">
                 <button
                   onClick={() => setShowMilk(false)}
-                  className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${!showMilk ? 'bg-[#142536] text-white shadow-sm' : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+                  className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${!showMilk ? 'bg-[#1A1A1D] text-white shadow-sm' : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
                 >
                   Daimi
                 </button>
                 <button
                   onClick={() => setShowMilk(true)}
-                  className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${showMilk ? 'bg-[#142536] text-white shadow-sm' : 'text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+                  className={`rounded-lg px-3 py-1.5 font-bold transition-colors ${showMilk ? 'bg-[#1A1A1D] text-white shadow-sm' : 'text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
                 >
                   Süt
                 </button>
@@ -740,7 +740,7 @@ function OralTab({
                     <button
                       onClick={handleBulkSave}
                       disabled={pending}
-                      className="shrink-0 rounded-full bg-[#0F766E] px-4 py-1.5 text-[11px] font-black text-white transition-colors hover:bg-[#0B5F59] disabled:opacity-40"
+                      className="shrink-0 rounded-full bg-[#8A6A1F] px-4 py-1.5 text-[11px] font-black text-white transition-colors hover:bg-[#0B5F59] disabled:opacity-40"
                     >
                       Kaydet
                     </button>
@@ -768,7 +768,7 @@ function OralTab({
                 states={displayStates}
                 hiddenTeeth={extractedTeeth}
                 markedTeeth={bulkMarked}
-                markerColor={bulkMarked.size > 0 ? '#0F766E' : undefined}
+                markerColor={bulkMarked.size > 0 ? '#8A6A1F' : undefined}
                 onSelect={handleToothClick}
               />
             ) : (
@@ -779,7 +779,7 @@ function OralTab({
                 states={displayStates}
                 hiddenTeeth={extractedTeeth}
                 markedTeeth={bulkMarked}
-                markerColor={bulkMarked.size > 0 ? '#0F766E' : undefined}
+                markerColor={bulkMarked.size > 0 ? '#8A6A1F' : undefined}
                 onSelect={handleToothClick}
               />
             )}
@@ -860,29 +860,29 @@ function OralTab({
         <button
           type="button"
           onClick={() => setPanelOpen(true)}
-          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-20 z-30 flex items-center justify-between gap-2 rounded-2xl bg-[#142536] px-4 py-3 text-left text-sm font-bold text-white shadow-[0_10px_28px_rgba(15,35,54,0.35)] md:hidden"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-20 z-30 flex items-center justify-between gap-2 rounded-2xl bg-[#1A1A1D] px-4 py-3 text-left text-sm font-bold text-white shadow-[0_10px_28px_rgba(15,35,54,0.35)] md:hidden"
         >
           <span className="min-w-0 truncate">
             {parsedTab.kind === 'diyagnoz'
               ? (selectedDiagItem ? selectedDiagItem.name : 'Tanı seç')
               : (selectedTariffItem ? selectedTariffItem.treatment_name : 'İşlem seç')}
           </span>
-          <span className="shrink-0 text-xs text-[#2DD4BF]">▲ Aç</span>
+          <span className="shrink-0 text-xs text-[#C9A24D]">▲ Aç</span>
         </button>
         {panelOpen && <div className="fixed inset-0 z-[44] bg-black/40 md:hidden" onClick={() => setPanelOpen(false)} />}
         <div className={`${panelOpen ? 'fixed inset-x-0 bottom-0 z-[45] max-h-[78vh] overflow-y-auto rounded-t-3xl bg-[#F0F4F9] p-3 pb-6 shadow-[0_-12px_40px_rgba(15,23,42,0.25)]' : 'hidden'} space-y-4 md:static md:z-auto md:block md:max-h-none md:overflow-visible md:rounded-none md:bg-transparent md:p-0 md:shadow-none`}>
           <div className="sticky top-0 z-10 -mx-3 -mt-3 mb-1 flex items-center justify-between bg-[#F0F4F9] px-4 py-3 md:hidden">
-            <span className="text-sm font-black text-[#0F2B3D]">{parsedTab.kind === 'diyagnoz' ? 'Tanı seç' : 'İşlem seç'}</span>
+            <span className="text-sm font-black text-[#111113]">{parsedTab.kind === 'diyagnoz' ? 'Tanı seç' : 'İşlem seç'}</span>
             <button type="button" onClick={() => setPanelOpen(false)} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-sm">Kapat</button>
           </div>
           {/* Hekim & Tarife & Tarih kartı — diyagnozda gizli */}
           {parsedTab.kind !== 'diyagnoz' && <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#8A6A1F]">
                 <IconUserRound />
               </span>
               <div>
-                <h3 className="text-sm font-black text-[#0F2B3D]">Hekim & Tarife</h3>
+                <h3 className="text-sm font-black text-[#111113]">Hekim & Tarife</h3>
                 <p className="text-xs font-medium text-slate-400">Eklenecek işlemin detayları</p>
               </div>
             </div>
@@ -893,7 +893,7 @@ function OralTab({
                   <select
                     value={doctorId ?? ''}
                     onChange={(e) => setDoctorId(e.target.value ? Number(e.target.value) : null)}
-                    className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#0F2B3D] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                    className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#111113] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                   >
                     {doctors.map((d) => (
                       <option key={d.id} value={d.id}>Dt. {d.name}</option>
@@ -907,7 +907,7 @@ function OralTab({
                   <select
                     value={selectedProfileId ?? ''}
                     onChange={(e) => handleProfileChange(e.target.value ? Number(e.target.value) : null)}
-                    className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#0F2B3D] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                    className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#111113] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                   >
                     {tariffProfiles.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}{p.is_default ? ' (Varsayılan)' : ''}</option>
@@ -921,7 +921,7 @@ function OralTab({
                   type="date"
                   value={treatmentDate}
                   onChange={(e) => setTreatmentDate(e.target.value)}
-                  className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#0F2B3D] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                  className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#111113] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                 />
               </div>
             </div>
@@ -931,7 +931,7 @@ function OralTab({
           <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-black text-[#0F2B3D]">
+                <h3 className="text-sm font-black text-[#111113]">
                   {parsedTab.kind === 'diyagnoz' ? 'Tanı Türleri' : 'İşlemler'}
                 </h3>
                 <p className="mt-0.5 text-xs font-medium text-slate-400">
@@ -941,7 +941,7 @@ function OralTab({
               {parsedTab.kind === 'planlama' && (
                 <button
                   onClick={() => toast.info('AI ile Faz dağılımı yakında aktif olacak')}
-                  className="shrink-0 rounded-xl border border-[#2DD4BF] px-3 py-1.5 text-[11px] font-black text-[#0F766E] transition-colors hover:bg-[#E6FFFA]"
+                  className="shrink-0 rounded-xl border border-[#C9A24D] px-3 py-1.5 text-[11px] font-black text-[#8A6A1F] transition-colors hover:bg-[#FBF4E2]"
                 >
                   ✦ AI ile Fazlara Böl
                 </button>
@@ -956,7 +956,7 @@ function OralTab({
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${
                       selectedDiagItem?.key === item.key
                         ? 'border font-bold'
-                        : 'font-semibold text-[#0F2B3D] hover:bg-[#E9FBF8]'
+                        : 'font-semibold text-[#111113] hover:bg-[#FAF3DF]'
                     }`}
                     style={selectedDiagItem?.key === item.key ? { borderColor: item.color, backgroundColor: item.color + '18', color: item.color } : {}}
                   >
@@ -973,7 +973,7 @@ function OralTab({
                   <button
                     type="button"
                     onClick={() => categoryBarRef.current?.scrollBy({ left: -220, behavior: 'smooth' })}
-                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#C9A24D] hover:text-[#8A6A1F]"
                     title="Önceki branşlar"
                     aria-label="Önceki branşlar"
                   >
@@ -982,7 +982,7 @@ function OralTab({
                   <div ref={categoryBarRef} className="flex min-w-0 flex-1 flex-wrap gap-1.5 pb-2 md:flex-nowrap md:overflow-x-auto [scrollbar-color:#94A3B8_#E2E8F0] [scrollbar-width:thin]">
                     <button
                       onClick={() => setActiveCat('all')}
-                      className={`shrink-0 rounded-md px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCat === 'all' ? 'bg-[#0F766E] text-white' : 'bg-[#F1F5F9] text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+                      className={`shrink-0 rounded-md px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCat === 'all' ? 'bg-[#8A6A1F] text-white' : 'bg-[#F1F5F9] text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
                     >
                       Tümü
                     </button>
@@ -990,7 +990,7 @@ function OralTab({
                       <button
                         key={branch}
                         onClick={() => setActiveCat(branch)}
-                        className={`shrink-0 rounded-md px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCat === branch ? 'bg-[#0F766E] text-white' : 'bg-[#F1F5F9] text-slate-500 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`}
+                        className={`shrink-0 rounded-md px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCat === branch ? 'bg-[#8A6A1F] text-white' : 'bg-[#F1F5F9] text-slate-500 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`}
                       >
                         {branch}
                       </button>
@@ -999,7 +999,7 @@ function OralTab({
                   <button
                     type="button"
                     onClick={() => categoryBarRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#2DD4BF] hover:text-[#0F766E]"
+                    className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border md:flex border-[#E7ECF2] bg-white text-lg font-black text-slate-500 transition hover:border-[#C9A24D] hover:text-[#8A6A1F]"
                     title="Sonraki branşlar"
                     aria-label="Sonraki branşlar"
                   >
@@ -1013,7 +1013,7 @@ function OralTab({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="İşlem ara..."
-                    className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-11 pr-3 text-sm font-medium text-[#0F2B3D] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
+                    className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-11 pr-3 text-sm font-medium text-[#111113] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
                   />
                 </div>
                 <div className="max-h-[400px] space-y-1.5 overflow-y-auto pr-1 [scrollbar-color:#CBD5E1_transparent] [scrollbar-width:thin]">
@@ -1022,10 +1022,10 @@ function OralTab({
                       key={t.id}
                       onClick={() => { setSelectedTariffItem((cur) => (cur?.id === t.id ? null : t)); setPanelOpen(false) }}
                       disabled={pending}
-                      className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors disabled:opacity-55 ${selectedTariffItem?.id === t.id ? 'border border-[#2DD4BF] bg-[#E6FFFA]' : 'hover:bg-[#E9FBF8]'}`}
+                      className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors disabled:opacity-55 ${selectedTariffItem?.id === t.id ? 'border border-[#C9A24D] bg-[#FBF4E2]' : 'hover:bg-[#FAF3DF]'}`}
                     >
-                      <span className="font-bold text-[#0F2B3D]">{t.treatment_name}</span>
-                      <span className="shrink-0 text-xs font-black text-[#0F766E]">
+                      <span className="font-bold text-[#111113]">{t.treatment_name}</span>
+                      <span className="shrink-0 text-xs font-black text-[#8A6A1F]">
                         ₺{(t.price / 100).toLocaleString('tr-TR')}
                       </span>
                     </button>
@@ -1044,7 +1044,7 @@ function OralTab({
       {copyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-[24px] bg-white p-4 md:p-6 shadow-2xl">
-            <h3 className="mb-1 text-base font-black text-[#0F2B3D]">Kalemleri Kopyala</h3>
+            <h3 className="mb-1 text-base font-black text-[#111113]">Kalemleri Kopyala</h3>
             <p className="mb-4 text-xs font-medium text-slate-500">
               {selectedItemIds.size} kalem → {copyModal.targetPlanType === 'planlama' ? 'Planlama' : 'Faz'} {copyModal.targetPlanNumber}
             </p>
@@ -1053,18 +1053,18 @@ function OralTab({
                 type="checkbox"
                 checked={copyModal.includeFee}
                 onChange={(e) => setCopyModal((c) => c && { ...c, includeFee: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#2DD4BF] accent-[#2DD4BF]"
+                className="h-4 w-4 rounded border-slate-300 text-[#C9A24D] accent-[#C9A24D]"
               />
-              <span className="text-sm font-semibold text-[#0F2B3D]">Fiyatı da kopyala</span>
+              <span className="text-sm font-semibold text-[#111113]">Fiyatı da kopyala</span>
             </label>
             <label className="mb-5 flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
                 checked={copyModal.includeDiscount}
                 onChange={(e) => setCopyModal((c) => c && { ...c, includeDiscount: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 text-[#2DD4BF] accent-[#2DD4BF]"
+                className="h-4 w-4 rounded border-slate-300 text-[#C9A24D] accent-[#C9A24D]"
               />
-              <span className="text-sm font-semibold text-[#0F2B3D]">İndirim oranını da kopyala</span>
+              <span className="text-sm font-semibold text-[#111113]">İndirim oranını da kopyala</span>
             </label>
             <div className="flex gap-3">
               <button
@@ -1076,7 +1076,7 @@ function OralTab({
               <button
                 onClick={handleCopyConfirm}
                 disabled={copyPending}
-                className="flex-1 h-11 rounded-[14px] bg-[#142536] text-sm font-black text-white transition hover:bg-[#0F2B3D] disabled:opacity-50"
+                className="flex-1 h-11 rounded-[14px] bg-[#1A1A1D] text-sm font-black text-white transition hover:bg-[#111113] disabled:opacity-50"
               >
                 {copyPending ? 'Kopyalanıyor...' : 'Kopyala'}
               </button>
@@ -1088,7 +1088,7 @@ function OralTab({
       {transferModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-sm rounded-[24px] bg-white p-4 md:p-6 shadow-2xl">
-            <h3 className="mb-1 text-base font-black text-[#0F2B3D]">Tedaviye Aktar</h3>
+            <h3 className="mb-1 text-base font-black text-[#111113]">Tedaviye Aktar</h3>
             <p className="mb-4 text-xs font-medium text-slate-500">
               {selectedItemIds.size} kalem, Tedavi sekmesine yapılmış işlem olarak eklenecek. Kalemin hekimi varsa o, yoksa sağ paneldeki hekim yazılır; ücret indirimli tutardır.
             </p>
@@ -1098,12 +1098,12 @@ function OralTab({
                 type="date"
                 value={transferModal.date}
                 onChange={(e) => setTransferModal({ date: e.target.value })}
-                className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#0F2B3D] outline-none focus:border-[#2DD4BF]"
+                className="h-10 w-full rounded-[12px] border border-[#E7ECF2] bg-white px-3 text-sm font-semibold text-[#111113] outline-none focus:border-[#C9A24D]"
               />
             </label>
             <div className="flex gap-3">
               <button onClick={() => setTransferModal(null)} className="h-11 flex-1 rounded-[14px] border border-[#E7ECF2] text-sm font-black text-slate-500 transition hover:bg-slate-50">İptal</button>
-              <button onClick={handleTransferConfirm} disabled={transferPending} className="h-11 flex-1 rounded-[14px] bg-[#0F766E] text-sm font-black text-white transition hover:bg-[#0B5F59] disabled:opacity-50">{transferPending ? 'Aktarılıyor...' : 'Aktar'}</button>
+              <button onClick={handleTransferConfirm} disabled={transferPending} className="h-11 flex-1 rounded-[14px] bg-[#8A6A1F] text-sm font-black text-white transition hover:bg-[#0B5F59] disabled:opacity-50">{transferPending ? 'Aktarılıyor...' : 'Aktar'}</button>
             </div>
           </div>
         </div>

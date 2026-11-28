@@ -161,7 +161,7 @@ function HesapTab({
 
           <div className="mt-5 flex flex-col items-center gap-2 border-t border-[#EEF2F6] pt-5">
             <DonutChart ratio={ratio} />
-            <p className="text-sm font-black text-[#142536]">Ödeme Oranı: %{Math.round(ratio * 100)}</p>
+            <p className="text-sm font-black text-[#1A1A1D]">Ödeme Oranı: %{Math.round(ratio * 100)}</p>
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2 border-t border-[#EEF2F6] pt-5">
@@ -169,7 +169,7 @@ function HesapTab({
               <button
                 type="button"
                 onClick={() => setShowClosed((v) => !v)}
-                className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[11px] font-black transition ${showClosed ? 'border-[#0F766E] bg-[#E6FFFA] text-[#0F766E]' : 'border-[#D9E4EA] bg-white text-[#315164] hover:bg-slate-50'}`}
+                className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[11px] font-black transition ${showClosed ? 'border-[#8A6A1F] bg-[#FBF4E2] text-[#8A6A1F]' : 'border-[#D9E4EA] bg-white text-[#315164] hover:bg-slate-50'}`}
               >
                 <IconEye />
                 {showClosed ? 'Kapalıları Gizle' : 'Kapalı Hesabı Göster'}
@@ -220,7 +220,7 @@ function HesapTab({
               </button>
               <button
                 onClick={onAddPayment}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105"
               >
                 <IconPlus />
                 Ödeme Ekle
@@ -236,7 +236,7 @@ function HesapTab({
               action={
                 <button
                   onClick={onAddPayment}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] border border-[#BFEFE8] bg-[#E9FBF8] px-4 text-xs font-black text-[#0F766E] transition hover:bg-[#DDF8F4]"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] border border-[#BFEFE8] bg-[#FAF3DF] px-4 text-xs font-black text-[#8A6A1F] transition hover:bg-[#F6EBCB]"
                 >
                   <IconPlus />
                   Ödeme Ekle
@@ -245,7 +245,7 @@ function HesapTab({
             />
           ) : (
             <>
-              <div className="mb-4 inline-flex w-fit rounded-full bg-[#E6FFFA] px-3 py-1.5 text-sm font-black text-[#0F766E]">
+              <div className="mb-4 inline-flex w-fit rounded-full bg-[#FBF4E2] px-3 py-1.5 text-sm font-black text-[#8A6A1F]">
                 Toplam Ödeme: ₺{formatAmount(totalPaid)}
               </div>
               <div className="overflow-x-auto">
@@ -261,12 +261,12 @@ function HesapTab({
                   </thead>
                   <tbody>
                     {payments.map((tx) => (
-                      <tr key={tx.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04]">
+                      <tr key={tx.id} className="h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04]">
                         <td className="px-4 font-semibold text-slate-500">
                           {new Date(tx.transaction_date).toLocaleDateString('tr-TR')}
                         </td>
                         <td className="px-4">
-                          <span className="font-black text-[#0F2B3D]">₺{formatAmount(tx.amount)}</span>
+                          <span className="font-black text-[#111113]">₺{formatAmount(tx.amount)}</span>
                           {tx.original_currency && tx.original_currency !== 'TRY' && tx.original_amount && tx.exchange_rate && (
                             <span className="ml-2 text-[11px] font-semibold text-slate-400">
                               ({Math.round(tx.original_amount / 100).toLocaleString('tr-TR')} {tx.original_currency} @ {Number(tx.exchange_rate).toLocaleString('tr-TR', { minimumFractionDigits: 2 })})
@@ -274,7 +274,7 @@ function HesapTab({
                           )}
                         </td>
                         <td className="px-4 text-slate-500">
-                          <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 font-bold text-[#142536]">
+                          <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 font-bold text-[#1A1A1D]">
                             {methodLabel[tx.method ?? ''] ?? tx.method ?? '—'}
                           </span>
                         </td>

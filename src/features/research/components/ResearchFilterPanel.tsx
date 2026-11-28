@@ -47,13 +47,13 @@ export default function ResearchFilterPanel({
       <div className="sticky top-0 max-h-none overflow-visible p-5 lg:max-h-screen lg:overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-black text-[#142536]">Filtreler</h2>
+            <h2 className="text-sm font-black text-[#1A1A1D]">Filtreler</h2>
             <p className="mt-1 text-xs font-semibold text-slate-400">Klinik kayıtlarını daraltın</p>
           </div>
           <button
             type="button"
             onClick={onReset}
-            className="text-xs font-black text-[#0F766E] transition hover:text-[#115E59]"
+            className="text-xs font-black text-[#8A6A1F] transition hover:text-[#7A5C1A]"
           >
             Temizle
           </button>
@@ -90,7 +90,7 @@ export default function ResearchFilterPanel({
           <FilterGroup title="Anamnez">
             <div className="flex flex-wrap gap-1.5">
               {ANAMNESIS_FILTERS.map((condition) => (
-                <label key={condition} className={`cursor-pointer rounded-md border px-2 py-1.5 text-[11px] font-bold transition ${filters.anamnesis.conditions.includes(condition) ? 'border-[#2DD4BF] bg-[#E9FBF8] text-[#0F766E]' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'}`}>
+                <label key={condition} className={`cursor-pointer rounded-md border px-2 py-1.5 text-[11px] font-bold transition ${filters.anamnesis.conditions.includes(condition) ? 'border-[#C9A24D] bg-[#FAF3DF] text-[#8A6A1F]' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'}`}>
                   <input type="checkbox" className="sr-only" checked={filters.anamnesis.conditions.includes(condition)} onChange={() => toggleCondition(condition)} />
                   {condition}
                 </label>
@@ -168,7 +168,7 @@ export default function ResearchFilterPanel({
           </FilterGroup>
         </div>
 
-        <button type="button" onClick={onRun} disabled={loading} className="mt-5 h-11 w-full rounded-md bg-[#142536] px-4 text-sm font-black text-white shadow-sm transition hover:bg-[#0F2B3D] disabled:cursor-wait disabled:opacity-60">
+        <button type="button" onClick={onRun} disabled={loading} className="mt-5 h-11 w-full rounded-md bg-[#1A1A1D] px-4 text-sm font-black text-white shadow-sm transition hover:bg-[#111113] disabled:cursor-wait disabled:opacity-60">
           {loading ? 'Araştırılıyor...' : 'Araştırmayı Çalıştır'}
         </button>
       </div>
@@ -179,7 +179,7 @@ export default function ResearchFilterPanel({
 function FilterGroup({ title, open = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
   return (
     <details open={open} className="group rounded-md border border-slate-200 bg-white">
-      <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-3 text-xs font-black text-[#142536]">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-3 text-xs font-black text-[#1A1A1D]">
         {title}<span className="text-slate-400 transition group-open:rotate-45">+</span>
       </summary>
       <div className="space-y-3 border-t border-slate-100 px-3 py-3">{children}</div>
@@ -192,11 +192,11 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function Input({ value, onChange, type = 'text', placeholder }: { value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return <input type={type} value={value} min={type === 'number' ? 0 : undefined} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#142536] outline-none transition placeholder:text-slate-300 focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/15" />
+  return <input type={type} value={value} min={type === 'number' ? 0 : undefined} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className="h-9 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-300 focus:border-[#C9A24D] focus:ring-2 focus:ring-[#C9A24D]/15" />
 }
 
 function Select({ value, onChange, children }: { value: string; onChange: (value: string) => void; children: React.ReactNode }) {
-  return <select value={value} onChange={(event) => onChange(event.target.value)} className="h-9 w-full rounded-md border border-slate-200 bg-white px-2 text-xs font-semibold text-[#142536] outline-none transition focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/15">{children}</select>
+  return <select value={value} onChange={(event) => onChange(event.target.value)} className="h-9 w-full rounded-md border border-slate-200 bg-white px-2 text-xs font-semibold text-[#1A1A1D] outline-none transition focus:border-[#C9A24D] focus:ring-2 focus:ring-[#C9A24D]/15">{children}</select>
 }
 
 function PresenceSelect({ value, onChange }: { value: string; onChange: (value: string) => void }) {

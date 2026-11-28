@@ -68,7 +68,7 @@ export function PlanItemsCard({
     <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex items-center justify-between gap-3 border-b border-[#EEF2F6] px-5 py-4">
         <div>
-          <h2 className="text-base font-black text-[#0F2B3D]">{tabLabel} Kalemleri</h2>
+          <h2 className="text-base font-black text-[#111113]">{tabLabel} Kalemleri</h2>
           <p className="mt-0.5 text-xs font-medium text-slate-400">{items.length} kalem</p>
         </div>
         {items.length > 0 && (
@@ -103,12 +103,12 @@ export function PlanItemsCard({
         <div>
           <ul className="divide-y divide-[#EEF2F6]">
             {items.map((item, idx) => (
-              <li key={item.id} className="flex items-center gap-3 px-5 py-3 hover:bg-[#5FD3C1]/[0.03]">
+              <li key={item.id} className="flex items-center gap-3 px-5 py-3 hover:bg-[#D9B968]/[0.03]">
                 <input
                   type="checkbox"
                   checked={selectedItemIds.has(item.id)}
                   onChange={() => onToggleItem(item.id)}
-                  className="h-4 w-4 rounded border-slate-300 accent-[#2DD4BF]"
+                  className="h-4 w-4 rounded border-slate-300 accent-[#C9A24D]"
                 />
                 {isFaz && (
                   <span className="w-5 shrink-0 text-center text-xs font-black text-slate-400">
@@ -116,16 +116,16 @@ export function PlanItemsCard({
                   </span>
                 )}
                 <div className="flex flex-1 flex-col gap-0.5">
-                  <span className="text-sm font-bold text-[#0F2B3D]">
+                  <span className="text-sm font-bold text-[#111113]">
                     {item.tooth_no ? (
-                      <span className="mr-1.5 inline-block rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs font-black text-[#142536]">
+                      <span className="mr-1.5 inline-block rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs font-black text-[#1A1A1D]">
                         {item.tooth_no}
                       </span>
                     ) : null}
                     {item.treatment_name}
                   </span>
                   {!isDiyagnoz && (item.doctor_id || item.fee > 0) && (
-                    <span className="flex flex-wrap items-center gap-x-2 text-xs font-bold text-[#0F766E]">
+                    <span className="flex flex-wrap items-center gap-x-2 text-xs font-bold text-[#8A6A1F]">
                       {item.doctor_id && doctorName.get(item.doctor_id) && <span className="font-semibold text-slate-500">Dt. {doctorName.get(item.doctor_id)}</span>}
                       {item.fee > 0 && (
                         <span>
@@ -144,14 +144,14 @@ export function PlanItemsCard({
                     <button
                       onClick={() => onReorder(item, 'up', items)}
                       disabled={pending || idx === 0}
-                      className="flex h-6 w-6 items-center justify-center rounded text-slate-400 transition hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-30"
+                      className="flex h-6 w-6 items-center justify-center rounded text-slate-400 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F] disabled:opacity-30"
                     >
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="18 15 12 9 6 15" /></svg>
                     </button>
                     <button
                       onClick={() => onReorder(item, 'down', items)}
                       disabled={pending || idx === items.length - 1}
-                      className="flex h-6 w-6 items-center justify-center rounded text-slate-400 transition hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-30"
+                      className="flex h-6 w-6 items-center justify-center rounded text-slate-400 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F] disabled:opacity-30"
                     >
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>
                     </button>
@@ -176,7 +176,7 @@ export function PlanItemsCard({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{tabLabel} Toplamı</p>
-                  <p className="mt-0.5 text-lg font-black text-[#0F2B3D]">
+                  <p className="mt-0.5 text-lg font-black text-[#111113]">
                     ₺{formatAmount(netTotal)}
                     {netTotal !== grossTotal && <span className="ml-2 text-xs font-semibold text-slate-400 line-through">₺{formatAmount(grossTotal)}</span>}
                   </p>
@@ -185,7 +185,7 @@ export function PlanItemsCard({
                   type="button"
                   onClick={() => setShowDiscount((v) => !v)}
                   disabled={pending}
-                  className="inline-flex h-10 items-center justify-center rounded-xl border border-[#5FD3C1] bg-white px-4 text-xs font-black text-[#0F766E] transition hover:bg-[#E9FBF8] disabled:opacity-40"
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-[#D9B968] bg-white px-4 text-xs font-black text-[#8A6A1F] transition hover:bg-[#FAF3DF] disabled:opacity-40"
                 >
                   İndirim
                 </button>
@@ -193,8 +193,8 @@ export function PlanItemsCard({
               {showDiscount && (
                 <div className="mt-4 flex flex-wrap items-end gap-3 rounded-2xl border border-[#BFEFE8] bg-[#F4FFFD] p-4">
                   <div className="inline-flex rounded-xl border border-[#D9E4EA] bg-white p-1">
-                    <button type="button" onClick={() => { setDiscType('percent'); setDiscValue('10') }} className={`rounded-lg px-3 py-1.5 text-xs font-black ${discType === 'percent' ? 'bg-[#142536] text-white' : 'text-slate-500'}`}>Yüzde</button>
-                    <button type="button" onClick={() => { setDiscType('fixed'); setDiscValue(formatAmount(netTotal).replace(/,00$/, '')) }} className={`rounded-lg px-3 py-1.5 text-xs font-black ${discType === 'fixed' ? 'bg-[#142536] text-white' : 'text-slate-500'}`}>Yeni toplam</button>
+                    <button type="button" onClick={() => { setDiscType('percent'); setDiscValue('10') }} className={`rounded-lg px-3 py-1.5 text-xs font-black ${discType === 'percent' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500'}`}>Yüzde</button>
+                    <button type="button" onClick={() => { setDiscType('fixed'); setDiscValue(formatAmount(netTotal).replace(/,00$/, '')) }} className={`rounded-lg px-3 py-1.5 text-xs font-black ${discType === 'fixed' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500'}`}>Yeni toplam</button>
                   </div>
                   <label className="block">
                     <span className="mb-1 block text-[11px] font-black text-slate-500">{discType === 'percent' ? 'İndirim oranı (%)' : 'Yeni toplam (₺)'}</span>
@@ -203,7 +203,7 @@ export function PlanItemsCard({
                       onChange={(e) => setDiscValue(e.target.value)}
                       inputMode="decimal"
                       {...(discType === 'fixed' ? { 'data-money': '' } : {})}
-                      className="h-10 w-40 rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#142536] outline-none focus:border-[#2DD4BF]"
+                      className="h-10 w-40 rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#1A1A1D] outline-none focus:border-[#C9A24D]"
                     />
                   </label>
                   <button
@@ -213,7 +213,7 @@ export function PlanItemsCard({
                       onApplyDiscount(discType, discNumber)
                       setShowDiscount(false)
                     }}
-                    className="h-10 rounded-xl bg-[#0F766E] px-4 text-xs font-black text-white hover:bg-[#0B5F59]"
+                    className="h-10 rounded-xl bg-[#8A6A1F] px-4 text-xs font-black text-white hover:bg-[#0B5F59]"
                   >
                     Uygula
                   </button>
@@ -226,13 +226,13 @@ export function PlanItemsCard({
           {/* Kopyalama araç çubuğu */}
           {selectedItemIds.size > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-t border-[#EEF2F6] bg-[#F8FAFC] px-5 py-3">
-              <span className="text-xs font-black text-[#0F2B3D]">{selectedItemIds.size} kalem seçildi →</span>
+              <span className="text-xs font-black text-[#111113]">{selectedItemIds.size} kalem seçildi →</span>
               <span className="text-xs font-semibold text-slate-500">Kopyala:</span>
               <div className="flex flex-wrap gap-1.5">
                 {!isDiyagnoz && (
                   <button
                     onClick={onTransfer}
-                    className="rounded-full bg-[#0F766E] px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-[#0B5F59]"
+                    className="rounded-full bg-[#8A6A1F] px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-[#0B5F59]"
                   >
                     Tedavi
                   </button>
@@ -241,7 +241,7 @@ export function PlanItemsCard({
                   <button
                     key={`${t.type}_${t.num}`}
                     onClick={() => onOpenCopyModal(t.type, t.num)}
-                    className="rounded-full bg-[#E6FFFA] px-2.5 py-1 text-[11px] font-bold text-[#0F766E] transition hover:bg-[#CCFBF1]"
+                    className="rounded-full bg-[#FBF4E2] px-2.5 py-1 text-[11px] font-bold text-[#8A6A1F] transition hover:bg-[#F2E3B5]"
                   >
                     {t.label}
                   </button>
@@ -301,7 +301,7 @@ function printPlan(
     return `<tr><td>${idx + 1}</td><td>${i.tooth_no ?? ''}</td><td>${escapeHtml(i.treatment_name)}</td><td>${i.doctor_id && doctorName.get(i.doctor_id) ? 'Dt. ' + escapeHtml(doctorName.get(i.doctor_id)) : ''}</td><td style="text-align:right">${i.fee > 0 ? '₺' + formatAmount(i.fee) : ''}</td><td style="text-align:right">${i.discount_rate > 0 ? '%' + (i.discount_rate / 10).toFixed(1) : ''}</td><td style="text-align:right">${i.fee > 0 ? '₺' + formatAmount(itemNet) : ''}</td></tr>`
   }).join('')
   const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${escapeHtml(title)} - ${escapeHtml(patientName)}</title>
-  <style>body{font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b;padding:32px;max-width:820px;margin:0 auto}h2{margin:0;color:#0f2b3d}.muted{color:#64748b;font-size:13px;margin:2px 0 16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}th{color:#64748b;font-size:11px;text-transform:uppercase}.tot{margin-top:14px;margin-left:auto;width:280px;font-size:14px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .g{font-weight:700;border-top:2px solid #0f2b3d;margin-top:4px;padding-top:8px}</style></head><body>
+  <style>body{font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b;padding:32px;max-width:820px;margin:0 auto}h2{margin:0;color:#111113}.muted{color:#64748b;font-size:13px;margin:2px 0 16px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}th{color:#64748b;font-size:11px;text-transform:uppercase}.tot{margin-top:14px;margin-left:auto;width:280px;font-size:14px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .g{font-weight:700;border-top:2px solid #111113;margin-top:4px;padding-top:8px}</style></head><body>
   <h2>${escapeHtml(clinicName)}</h2><p class="muted">${escapeHtml(title)} · Hasta: ${escapeHtml(patientName)} · ${new Date().toLocaleDateString('tr-TR')}</p>
   <table><thead><tr><th>#</th><th>Diş</th><th>İşlem</th><th>Hekim</th><th style="text-align:right">Ücret</th><th style="text-align:right">İndirim</th><th style="text-align:right">Net</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="tot"><div><span>Toplam</span><span>₺${formatAmount(gross)}</span></div><div><span>İndirim</span><span>₺${formatAmount(gross - net)}</span></div><div class="g"><span>Genel Toplam</span><span>₺${formatAmount(net)}</span></div></div>

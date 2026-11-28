@@ -42,7 +42,7 @@ export function NewPatientModal({
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Cinsiyet</label>
             <select
               name="gender"
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
             >
               <option value="">Seçiniz</option>
               <option value="male">Erkek</option>
@@ -64,7 +64,7 @@ export function NewPatientModal({
             name="address"
             rows={2}
             placeholder="Adres..."
-            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 resize-none"
+            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30 resize-none"
           />
         </div>
         <ModalActions onCancel={onClose} pending={pending} submitLabel="Hasta Ekle" />
@@ -145,7 +145,7 @@ export function EditPatientModal({
   }
 
   const inputCls =
-    'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
+    'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
 
   return (
     <Modal
@@ -322,7 +322,7 @@ export function AddPaymentModal({
     })
   }
 
-  const inputCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
+  const inputCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
   const firmaPartners = partners.filter((p) => p.is_active)
 
   return (
@@ -401,9 +401,9 @@ export function AddPaymentModal({
                 />
               </div>
             </div>
-            <div className="rounded-lg bg-white border border-blue-200 px-3 py-2 text-sm font-semibold text-[#0F2B3D]">
+            <div className="rounded-lg bg-white border border-blue-200 px-3 py-2 text-sm font-semibold text-[#111113]">
               {displayTry
-                ? <>TL Karşılığı: <span className="font-black text-[#0F766E]">₺{displayTry}</span></>
+                ? <>TL Karşılığı: <span className="font-black text-[#8A6A1F]">₺{displayTry}</span></>
                 : <span className="text-slate-400 font-medium">Tutar ve kur girilince TL karşılığı hesaplanır</span>
               }
             </div>
@@ -490,7 +490,7 @@ function Modal({
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-y-auto max-h-[90vh]">
         <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-gray-100">
           <div>
-            <h2 className="text-base font-semibold text-[#0F2B3D]">{title}</h2>
+            <h2 className="text-base font-semibold text-[#111113]">{title}</h2>
             {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
           </div>
           <button
@@ -536,7 +536,7 @@ function Field({
         placeholder={placeholder}
         maxLength={maxLength}
         defaultValue={defaultValue}
-        className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
+        className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
       />
     </div>
   )
@@ -563,7 +563,7 @@ function ModalActions({
       <button
         type="submit"
         disabled={pending}
-        className="flex-1 px-4 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60"
+        className="flex-1 px-4 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60"
       >
         {pending ? 'Kaydediliyor…' : submitLabel}
       </button>

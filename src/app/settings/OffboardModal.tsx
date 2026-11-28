@@ -65,7 +65,7 @@ export function OffboardModal({
   }
 
   const targets = summary?.targets ?? []
-  const selectCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
+  const selectCls = 'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
 
   return (
     <SModal
@@ -116,7 +116,7 @@ export function OffboardModal({
             type="button"
             onClick={submit}
             disabled={pending || loading || (needsTarget && targets.length === 0)}
-            className={`flex-1 px-4 py-2.5 text-white text-sm font-bold rounded-xl disabled:opacity-50 ${action === 'delete' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#0F2B3D] hover:bg-[#14364A]'}`}
+            className={`flex-1 px-4 py-2.5 text-white text-sm font-bold rounded-xl disabled:opacity-50 ${action === 'delete' ? 'bg-red-600 hover:bg-red-700' : 'bg-[#111113] hover:bg-[#14364A]'}`}
           >
             {pending ? 'İşleniyor…' : needsTarget ? `Aktar ve ${verb}` : verb}
           </button>

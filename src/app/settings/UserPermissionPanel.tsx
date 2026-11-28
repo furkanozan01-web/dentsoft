@@ -139,14 +139,14 @@ export function UserPermissionPanel({ user, isAdmin, onClose }: { user: Profile;
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-[#142536]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-[#1A1A1D]"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
             Geri
           </button>
           <div className="h-6 w-px bg-slate-200" />
           <div>
-            <h2 className="text-base font-black text-[#0F2B3D]">
+            <h2 className="text-base font-black text-[#111113]">
               {user.full_name ?? user.email ?? 'Kullanıcı'} — {roleLabel}
             </h2>
             <p className="mt-0.5 text-xs text-gray-400">
@@ -194,8 +194,8 @@ export function UserPermissionPanel({ user, isAdmin, onClose }: { user: Profile;
                       const status = rowStatus[item.key] ?? 'idle'
                       const disabled = !isAdmin
                       return (
-                        <tr key={item.key} className="h-14 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04]">
-                          <td className="px-5 py-2 font-bold text-[#142536]">
+                        <tr key={item.key} className="h-14 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04]">
+                          <td className="px-5 py-2 font-bold text-[#1A1A1D]">
                             <span className="inline-flex items-center gap-2">
                               {item.label}
                               {status === 'pending' && <span className="h-2 w-2 animate-pulse rounded-full bg-slate-300" />}
@@ -210,7 +210,7 @@ export function UserPermissionPanel({ user, isAdmin, onClose }: { user: Profile;
                                 checked={effective(item.key, field)}
                                 disabled={disabled}
                                 onChange={(e) => handleToggle(item.key, field, e.target.checked)}
-                                className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40"
+                                className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40"
                               />
                             </td>
                           ))}
@@ -238,7 +238,7 @@ export function TriStateCheckbox({ state, disabled, onChange }: { state: 'all' |
       checked={state === 'all'}
       disabled={disabled}
       onChange={(e) => onChange(e.target.checked)}
-      className="h-4 w-4 rounded border-slate-300 text-[#1EAEA0] focus:ring-[#5FD3C1] disabled:opacity-40"
+      className="h-4 w-4 rounded border-slate-300 text-[#A8832F] focus:ring-[#D9B968] disabled:opacity-40"
     />
   )
 }

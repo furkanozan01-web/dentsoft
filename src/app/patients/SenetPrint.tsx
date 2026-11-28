@@ -51,7 +51,7 @@ export default function SenetPrint({ patient, clinic, title, rows }: SenetPrintP
 
   const issueDate = localDateValue()
   const place = placeFromAddress(clinic?.address)
-  const creditor = clinic?.clinic_name || 'DentSoft Kliniği'
+  const creditor = clinic?.clinic_name || 'Ozanoğlu Poliklinik'
 
   return (
     <>
