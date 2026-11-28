@@ -267,7 +267,7 @@ function OralTab({
     return base
   }, [parsedTab, diagToothStates, planToothStates, toothStates])
 
-  // Çekilmiş dişe yapılan porselen/zirkonyum = köprü gövdesi (pontik): komşu kronlu dişlerle bağlanır
+  // Çekilmiş dişe yapılan porselen/zirkonyum = köprü gövdesi (pontik); bağlantı çizgisi çizilmez
   const displayStates = useMemo(() => {
     const isPontic = (tooth: number) => {
       const f = baseDisplayStates.get(tooth)
@@ -275,21 +275,8 @@ function OralTab({
     }
     const pontics = [...baseDisplayStates.keys()].filter(isPontic)
     if (pontics.length === 0) return baseDisplayStates
-    const jaws = [FDI.upperPermanent, FDI.lowerPermanent, FDI.upperPrimary, FDI.lowerPrimary]
     const out = new Map(baseDisplayStates)
-    const mark = (tooth: number) => out.set(tooth, { ...(out.get(tooth) ?? {}), bridge: true })
-    for (const p of pontics) {
-      mark(p)
-      const jaw = jaws.find((j) => j.includes(p))
-      if (!jaw) continue
-      const idx = jaw.indexOf(p)
-      for (const dir of [-1, 1]) {
-        let i = idx + dir
-        while (i >= 0 && i < jaw.length && isPontic(jaw[i])) i += dir
-        const abut = jaw[i]
-        if (abut !== undefined && baseDisplayStates.get(abut)?.crown) mark(abut)
-      }
-    }
+    for (const p of pontics) out.set(p, { ...(out.get(p) ?? {}), pontic: true })
     return out
   }, [baseDisplayStates, extractedTeeth])
 

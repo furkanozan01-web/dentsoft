@@ -19,6 +19,8 @@ export interface ToothFlags {
   fullArch?: boolean
   /** Köprü üyesi (ayak veya gövde): komşu köprü üyeleriyle bağlantı çubuğu çizilir; eksik dişte gövde (pontik) çizilir */
   bridge?: boolean
+  /** Çekilmiş dişe yapılan kron: gövde (pontik) çizilir, komşularla bağlantı çubuğu çizilmez */
+  pontic?: boolean
   /** Post-kor: kanal içine pim (metal veya fiber) çizilir */
   post?: boolean
   postFiber?: boolean

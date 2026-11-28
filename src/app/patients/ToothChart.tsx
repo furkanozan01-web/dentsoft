@@ -819,7 +819,7 @@ function TeethRow({
           const flags = states.get(n) ?? {}
           const isSel = selected === n
           // Köprü gövdesi (pontik): eksik dişin yerinde yapay taç çizilir
-          const pontic = Boolean(flags.bridge && (hiddenTeeth?.has(n) || flags.extracted) && !flags.implant)
+          const pontic = Boolean((flags.bridge || flags.pontic) && (hiddenTeeth?.has(n) || flags.extracted) && !flags.implant)
           const hidden = hiddenTeeth?.has(n) && !flags.implant && !prosthetic.has(n) && !pontic
           const marked = markedTeeth?.has(n)
           const width = cellWidth(n)
