@@ -6,6 +6,7 @@ import type {
   Patient,
   DoctorOption,
   TariffOption,
+  TariffCategoryOption,
   TariffProfile,
   ClinicInfo,
   PatientTreatmentSummary,
@@ -38,6 +39,7 @@ export default async function PatientsPage() {
     { data: branches },
     { data: tariffs },
     { data: tariffProfiles },
+    { data: tariffCategories },
     { data: clinic },
     { data: ongoingTreatments },
     { data: treatmentSummaries },
@@ -70,6 +72,12 @@ export default async function PatientsPage() {
       .select('id, name, is_default')
       .eq('clinic_id', clinicId)
       .order('name'),
+    supabase
+      .from('tariff_categories')
+      .select('id, profile_id, name, sort_order, is_active')
+      .eq('clinic_id', clinicId)
+      .order('sort_order')
+      .order('id'),
     supabase
       .from('clinic_settings')
       .select('clinic_name, address, phone, email, tax_no, tax_office, vat_rate, logo_url, invoice_institution')
@@ -104,6 +112,7 @@ export default async function PatientsPage() {
           doctors={(doctors ?? []) as DoctorOption[]}
           tariffs={(tariffs ?? []) as TariffOption[]}
           tariffProfiles={(tariffProfiles ?? []) as TariffProfile[]}
+          tariffCategories={(tariffCategories ?? []) as TariffCategoryOption[]}
           clinic={(clinic ?? null) as ClinicInfo | null}
           clinicId={clinicId}
           userRole={profile.role ?? ''}

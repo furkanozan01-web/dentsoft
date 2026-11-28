@@ -23,6 +23,7 @@ import type {
   Prescription,
   TabId,
   TariffOption,
+  TariffCategoryOption,
   TariffProfile,
   Transaction,
   Treatment,
@@ -38,7 +39,7 @@ import EvrakTab from './PatientEvrakTab'
 import NotGoruntuTab from './PatientNotesImagesTab'
 import ReceteTab from './PatientPrescriptionTab'
 import TakipTab from './PatientFollowupTab'
-export type { ClinicInfo, DoctorOption, Patient, TariffOption, TariffProfile } from './types'
+export type { ClinicInfo, DoctorOption, Patient, TariffOption, TariffCategoryOption, TariffProfile } from './types'
 
 export interface PatientTreatmentSummary {
   patient_id: number | null
@@ -54,6 +55,7 @@ export default function PatientsClient({
   doctors,
   tariffs,
   tariffProfiles,
+  tariffCategories = [],
   clinic,
   clinicId,
   userRole = '',
@@ -65,6 +67,7 @@ export default function PatientsClient({
   doctors: DoctorOption[]
   tariffs: TariffOption[]
   tariffProfiles: TariffProfile[]
+  tariffCategories?: TariffCategoryOption[]
   clinic: ClinicInfo | null
   clinicId: number
   userRole?: string
@@ -546,6 +549,7 @@ export default function PatientsClient({
             doctors={doctors}
             tariffs={tariffs}
             tariffProfiles={tariffProfiles}
+            tariffCategories={tariffCategories}
             onChanged={() => loadFinancials(selected.id)}
           />
         )}

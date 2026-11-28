@@ -121,6 +121,14 @@ export interface TariffOption {
   cost?: number | null
 }
 
+export interface TariffCategoryOption {
+  id: number
+  profile_id: number
+  name: string
+  sort_order: number
+  is_active: boolean
+}
+
 export interface TariffProfile {
   id: number
   name: string

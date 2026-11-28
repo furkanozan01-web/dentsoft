@@ -73,3 +73,10 @@ export {
   addTariffItemToProfile,
 } from './tariffActions'
 export type { TariffProfile } from './tariffActions'
+export {
+  addTariffCategory,
+  renameTariffCategory,
+  toggleTariffCategoryActive,
+  moveTariffCategory,
+  setTariffItemCategory,
+} from './tariffCategoryActions'

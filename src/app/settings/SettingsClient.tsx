@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { SETTINGS_TABS as TABS } from './constants'
-import type { AppointmentType, ClinicSettings, Doctor, Profile, SettingsTab, Tariff, TariffPriceHistory } from './types'
+import type { AppointmentType, ClinicSettings, Doctor, Profile, SettingsTab, Tariff, TariffCategory, TariffPriceHistory } from './types'
 import type { TariffProfile, RolePermissionRow } from './actions'
 import { UserModal } from './UserModal'
 import KlinikTab from './KlinikTab'
@@ -23,6 +23,7 @@ export default function SettingsClient({
   branches,
   tariffs: initialTariffs,
   tariffProfiles: initialTariffProfiles,
+  tariffCategories,
   tariffHistory,
   appointmentTypes,
   isAdmin,
@@ -38,6 +39,7 @@ export default function SettingsClient({
   branches: Branch[]
   tariffs: Tariff[]
   tariffProfiles: TariffProfile[]
+  tariffCategories: TariffCategory[]
   tariffHistory: TariffPriceHistory[]
   appointmentTypes: AppointmentType[]
   isAdmin: boolean
@@ -122,6 +124,7 @@ export default function SettingsClient({
           <TarifeTab
             tariffProfiles={initialTariffProfiles}
             tariffs={initialTariffs}
+            categories={tariffCategories}
             defaultCostBps={clinic.default_cost_bps ?? 1000}
             canManage={isAdmin}
             onChanged={refresh}

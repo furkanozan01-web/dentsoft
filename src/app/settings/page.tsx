@@ -6,7 +6,7 @@ import SettingsClient from './SettingsClient'
 import type { Branch, ClinicSettings, Doctor, Profile, Tariff, TariffProfile } from './SettingsClient'
 import type { RolePermissionRow } from './actions'
 import { getFinansNavPermission, canSeeAyarlarNav, canSeeAllHakedis } from '@/lib/permissions'
-import type { AppointmentType, TariffPriceHistory } from './types'
+import type { AppointmentType, TariffCategory, TariffPriceHistory } from './types'
 import { tryDecrypt } from '@/lib/crypto'
 
 export const metadata = { title: 'Ayarlar — DentSoft' }
@@ -222,6 +222,13 @@ export default async function SettingsPage() {
     .eq('is_active', true)
     .order('name')
 
+  const { data: tariffCategories } = await supabase
+    .from('tariff_categories')
+    .select('id, profile_id, name, sort_order, is_active')
+    .eq('clinic_id', clinicId)
+    .order('sort_order')
+    .order('id')
+
   return (
     <div className="flex min-h-screen bg-[#F0F4F9]">
       <Sidebar fullName={profile.full_name ?? ''} role={profile.role ?? ''} canSeeFinans={canSeeFinans} canSeeAyarlar={canSeeAyarlar} />
@@ -233,6 +240,7 @@ export default async function SettingsPage() {
           branches={(branches ?? []) as Branch[]}
           tariffs={(tariffRows ?? []) as Tariff[]}
           tariffProfiles={(tariffProfiles ?? []) as TariffProfile[]}
+          tariffCategories={(tariffCategories ?? []) as TariffCategory[]}
           tariffHistory={(tariffHistory ?? []).map((row) => ({ ...row, changed_by_name: enrichedProfiles.find((item) => item.id === row.changed_by)?.full_name ?? null })) as TariffPriceHistory[]}
           appointmentTypes={(appointmentTypes ?? []) as AppointmentType[]}
           isAdmin={profile.role === 'bashekim'}

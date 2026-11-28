@@ -19,6 +19,11 @@ import {
   updateTariffItemDuration,
   updateTariffItemDetails,
   addTariffItemToProfile,
+  addTariffCategory,
+  renameTariffCategory,
+  toggleTariffCategoryActive,
+  moveTariffCategory,
+  setTariffItemCategory,
 } from './actions'
 import type { TariffProfile } from './actions'
 import { fmtPrice } from './helpers'
@@ -27,11 +32,12 @@ import TdbExcelImport,{ TDB_OFFICIAL_URL } from './TdbExcelImport'
 import { usePersistedPreference } from '@/lib/hooks/usePersistedPreference'
 import { BulkPriceModal, PriceHistoryModal, TariffCards, TreatmentVisual, VISUAL_SCHEMAS, inferTariffVisual } from './TariffEnhancements'
 import { SummaryLine, SettingsIconBox, UserStatCard, IconClipboard, IconCheckCircle, IconPlus, IconInfo, IconCalendar } from './SettingsSharedUI'
-import type { Branch, Tariff, TariffPriceHistory, R } from './types'
+import type { Branch, Tariff, TariffCategory, TariffPriceHistory, R } from './types'
 
 export default function TarifeTab({
   tariffProfiles,
   tariffs,
+  categories,
   defaultCostBps,
   canManage,
   onChanged,
@@ -40,6 +46,7 @@ export default function TarifeTab({
 }: {
   tariffProfiles: TariffProfile[]
   tariffs: Tariff[]
+  categories: TariffCategory[]
   defaultCostBps: number
   canManage: boolean
   onChanged: () => void
@@ -151,15 +158,25 @@ export default function TarifeTab({
     return items
   }, [profileItems, filterStatus, search])
 
+  const profileCategories = useMemo(
+    () => categories.filter((c) => c.profile_id === activeProfileId).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id),
+    [categories, activeProfileId],
+  )
+  const inactiveCategoryNames = useMemo(() => new Set(profileCategories.filter((c) => !c.is_active).map((c) => c.name)), [profileCategories])
+
   const grouped = useMemo(() => {
     const map = new Map<string, Tariff[]>()
+    // Tanımlı kategoriler sırayla (boş olanlar dahil; arama/filtre varken yalnız eşleşenler)
+    if (!search.trim() && filterStatus === 'all') {
+      for (const c of profileCategories) map.set(c.name, [])
+    }
     for (const t of filtered) {
       const cat = t.category ?? 'Diğer'
       if (!map.has(cat)) map.set(cat, [])
       map.get(cat)!.push(t)
     }
     return map
-  }, [filtered])
+  }, [filtered, profileCategories, search, filterStatus])
 
   const handleToggle = (itemId: number) => {
     startTransition(async () => {
@@ -386,6 +403,15 @@ export default function TarifeTab({
             <button onClick={() => setShowBulk(true)} className="h-12 rounded-2xl bg-[#1EAEA0] px-5 text-sm font-black text-white shadow-sm hover:bg-[#178F84]">Toplu Fiyat Değiştir</button>
           </div>
 
+          {canManage && activeProfile && (
+            <CategoryManager
+              profileId={activeProfile.id}
+              categories={profileCategories}
+              counts={Object.fromEntries(profileCategories.map((c) => [c.name, profileItems.filter((t) => t.category === c.name).length]))}
+              onChanged={onChanged}
+            />
+          )}
+
           {viewMode === 'cards' && <TariffCards items={filtered} branches={branches} onHistory={setHistoryItem} onEdit={setEditingItem} />}
 
           {/* Tarife grupları */}
@@ -404,6 +430,7 @@ export default function TarifeTab({
               <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 bg-gray-50/60">
                 <div className="flex items-center gap-2">
                   <h3 className="text-xs font-semibold text-[#0F2B3D] uppercase tracking-wide">{category}</h3>
+                  {inactiveCategoryNames.has(category) && <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-black text-red-600">Kapalı</span>}
                   <span className="text-xs text-gray-400 bg-white border border-gray-100 px-2 py-0.5 rounded-full">{items.length}</span>
                 </div>
                 <button
@@ -700,7 +727,7 @@ export default function TarifeTab({
       )}
       {showBulk && activeProfile && <BulkPriceModal profileId={activeProfile.id} items={profileItems} branches={branches} onClose={() => setShowBulk(false)} onChanged={onChanged} />}
       {historyItem && <PriceHistoryModal item={historyItem} history={history} onClose={() => setHistoryItem(null)} />}
-      {editingItem && <TreatmentEditModal item={editingItem} onClose={() => setEditingItem(null)} onSaved={() => { setEditingItem(null); onChanged() }} />}
+      {editingItem && <TreatmentEditModal item={editingItem} categories={categories.filter((c) => c.profile_id === editingItem.profile_id)} onClose={() => setEditingItem(null)} onSaved={() => { setEditingItem(null); onChanged() }} />}
     </div>
   )
 }
@@ -710,7 +737,8 @@ function IconSearch() {
   return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
 }
 
-function TreatmentEditModal({ item, onClose, onSaved }: { item: Tariff; onClose: () => void; onSaved: () => void }) {
+function TreatmentEditModal({ item, categories, onClose, onSaved }: { item: Tariff; categories: TariffCategory[]; onClose: () => void; onSaved: () => void }) {
+  const [category, setCategory] = useState(item.category ?? '')
   const [name, setName] = useState(item.treatment_name)
   const [price, setPrice] = useState(kurusToInput(item.price))
   const [cost, setCost] = useState(item.cost ? kurusToInput(item.cost) : '')
@@ -723,6 +751,10 @@ function TreatmentEditModal({ item, onClose, onSaved }: { item: Tariff; onClose:
     const costNormalized = Number(cleanMoney(cost) || '0')
     if (!Number.isFinite(costNormalized) || costNormalized < 0) { toast.error('Geçerli bir masraf girin'); return }
     start(async () => {
+      if (category && category !== (item.category ?? '')) {
+        const moved = await setTariffItemCategory(item.id, category)
+        if (moved?.error) { toast.error(moved.error); return }
+      }
       const result = await updateTariffItemDetails(item.id, { name, price: Math.round(normalized * 100), cost: Math.round(costNormalized * 100), visualSchema: schemas.join('+') })
       if (result?.error) { toast.error(result.error); return }
       toast.success('Tedavi güncellendi')
@@ -732,7 +764,7 @@ function TreatmentEditModal({ item, onClose, onSaved }: { item: Tariff; onClose:
   const field = 'mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-[#142536] outline-none focus:border-[#5FD3C1]'
   const toggleSchema = (id: string) => setSchemas((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
   const schemaValue = schemas.join('+')
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button aria-label="Kapat" onClick={onClose} className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" /><section className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[26px] bg-white shadow-2xl"><header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5"><div><h2 className="text-lg font-black text-[#142536]">Tedaviyi Düzenle</h2><p className="mt-1 text-xs font-semibold text-slate-400">İsim, fiyat ve Oral görünümünde kullanılacak tedavi sembolleri</p></div><button onClick={onClose} className="h-9 w-9 rounded-xl bg-slate-100 font-black">×</button></header><div className="p-6"><div className="grid gap-4 md:grid-cols-2"><label className="block text-xs font-black text-slate-500">Tedavi adı<input value={name} onChange={(e) => setName(e.target.value)} className={field} /></label><label className="block text-xs font-black text-slate-500">Fiyat ({item.currency})<input data-money value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" className={field} /></label><label className="block text-xs font-black text-slate-500">Masraf ({item.currency}) <span className="font-semibold text-slate-400">lab, malzeme</span><input data-money value={cost} onChange={(e) => setCost(e.target.value)} inputMode="decimal" placeholder="0" className={field} /></label></div><div className="mt-6"><p className="text-xs font-black text-slate-500">Hazır tedavi sembolleri</p><p className="mt-1 text-[11px] font-semibold text-slate-400">Birden fazla sembol seçilebilir. Örneğin implant + kuron aynı dişte üst üste gösterilir.</p><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">{VISUAL_SCHEMAS.map(([id, label]) => { const selected = schemas.includes(id); return <button key={id} type="button" onClick={() => toggleSchema(id)} className={`overflow-hidden rounded-2xl border-2 text-left transition ${selected ? 'border-[#1EAEA0] bg-[#E8F8F5] shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'}`}><TreatmentVisual schema={id} className="h-24 w-full" /><span className={`block px-3 py-2 text-center text-[11px] font-black ${selected ? 'text-[#0F766E]' : 'text-slate-600'}`}>{label}</span></button> })}</div></div><div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4"><p className="text-[10px] font-black uppercase tracking-wide text-slate-400">Birleşik ön izleme</p><div className="mt-3 flex items-center gap-4"><TreatmentVisual schema={schemaValue} className="h-28 w-36 rounded-2xl border border-slate-200 bg-white" /><div><p className="font-black text-[#142536]">{name || 'Tedavi adı'}</p><p className="mt-1 text-xs font-semibold text-slate-400">{schemas.map((id) => VISUAL_SCHEMAS.find(([key]) => key === id)?.[1]).filter(Boolean).join(' + ') || 'Sembol seçilmedi'}</p></div></div></div></div><footer className="sticky bottom-0 flex gap-3 border-t border-slate-100 bg-white px-6 py-5"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 font-black text-slate-500">İptal</button><button onClick={save} disabled={pending || !schemas.length} className="h-11 flex-1 rounded-xl bg-[#142536] font-black text-white disabled:opacity-50">{pending ? 'Kaydediliyor…' : 'Kaydet'}</button></footer></section></div>
+  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button aria-label="Kapat" onClick={onClose} className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" /><section className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[26px] bg-white shadow-2xl"><header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5"><div><h2 className="text-lg font-black text-[#142536]">Tedaviyi Düzenle</h2><p className="mt-1 text-xs font-semibold text-slate-400">İsim, fiyat ve Oral görünümünde kullanılacak tedavi sembolleri</p></div><button onClick={onClose} className="h-9 w-9 rounded-xl bg-slate-100 font-black">×</button></header><div className="p-6"><div className="grid gap-4 md:grid-cols-2"><label className="block text-xs font-black text-slate-500">Tedavi adı<input value={name} onChange={(e) => setName(e.target.value)} className={field} /></label><label className="block text-xs font-black text-slate-500">Fiyat ({item.currency})<input data-money value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" className={field} /></label><label className="block text-xs font-black text-slate-500">Masraf ({item.currency}) <span className="font-semibold text-slate-400">lab, malzeme</span><input data-money value={cost} onChange={(e) => setCost(e.target.value)} inputMode="decimal" placeholder="0" className={field} /></label></div><label className="mt-4 block text-xs font-black text-slate-500">Kategori<select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>{!categories.some((c) => c.name === category) && <option value={category}>{category || 'Kategorisiz'}</option>}{categories.map((c) => <option key={c.id} value={c.name}>{c.name}{c.is_active ? '' : ' (kapalı)'}</option>)}</select></label><div className="mt-6"><p className="text-xs font-black text-slate-500">Hazır tedavi sembolleri</p><p className="mt-1 text-[11px] font-semibold text-slate-400">Birden fazla sembol seçilebilir. Örneğin implant + kuron aynı dişte üst üste gösterilir.</p><div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">{VISUAL_SCHEMAS.map(([id, label]) => { const selected = schemas.includes(id); return <button key={id} type="button" onClick={() => toggleSchema(id)} className={`overflow-hidden rounded-2xl border-2 text-left transition ${selected ? 'border-[#1EAEA0] bg-[#E8F8F5] shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'}`}><TreatmentVisual schema={id} className="h-24 w-full" /><span className={`block px-3 py-2 text-center text-[11px] font-black ${selected ? 'text-[#0F766E]' : 'text-slate-600'}`}>{label}</span></button> })}</div></div><div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4"><p className="text-[10px] font-black uppercase tracking-wide text-slate-400">Birleşik ön izleme</p><div className="mt-3 flex items-center gap-4"><TreatmentVisual schema={schemaValue} className="h-28 w-36 rounded-2xl border border-slate-200 bg-white" /><div><p className="font-black text-[#142536]">{name || 'Tedavi adı'}</p><p className="mt-1 text-xs font-semibold text-slate-400">{schemas.map((id) => VISUAL_SCHEMAS.find(([key]) => key === id)?.[1]).filter(Boolean).join(' + ') || 'Sembol seçilmedi'}</p></div></div></div></div><footer className="sticky bottom-0 flex gap-3 border-t border-slate-100 bg-white px-6 py-5"><button onClick={onClose} className="h-11 flex-1 rounded-xl border border-slate-200 font-black text-slate-500">İptal</button><button onClick={save} disabled={pending || !schemas.length} className="h-11 flex-1 rounded-xl bg-[#142536] font-black text-white disabled:opacity-50">{pending ? 'Kaydediliyor…' : 'Kaydet'}</button></footer></section></div>
 }
 
 function AddTreatmentModal({ profileId, category, action, pending, error, onClose }: { profileId: number; category: string; action: (payload: FormData) => void; pending: boolean; error?: string; onClose: () => void }) {
@@ -741,6 +773,73 @@ function AddTreatmentModal({ profileId, category, action, pending, error, onClos
   const schemaValue = schemas.join('+')
   const field = 'mt-1.5 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm font-semibold outline-none focus:border-[#5FD3C1]'
   return <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><button type="button" aria-label="Kapat" onClick={onClose} className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm"/><form action={action} className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white shadow-2xl"><input type="hidden" name="profile_id" value={profileId}/><input type="hidden" name="category" value={category}/><input type="hidden" name="visual_schema" value={schemaValue}/><header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-4"><div><h2 className="font-black text-[#142536]">Tedavi Ekle</h2><p className="mt-1 text-xs font-semibold text-slate-400">{category}</p></div><button type="button" onClick={onClose} className="h-8 w-8 rounded-lg bg-slate-100">×</button></header><div className="grid gap-5 p-5 md:grid-cols-[1fr_150px]"><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-black text-slate-500 sm:col-span-2">Tedavi adı<input name="treatment_name" required className={field}/></label><label className="text-xs font-black text-slate-500">Kod<input name="treatment_code" className={field}/></label><label className="text-xs font-black text-slate-500">Fiyat<input data-money name="price" required inputMode="decimal" className={field}/></label><label className="text-xs font-black text-slate-500">Masraf (lab, malzeme)<input data-money name="cost" inputMode="decimal" placeholder="0" className={field}/></label><label className="text-xs font-black text-slate-500">Para birimi<select name="currency" className={field}><option>TRY</option><option>EUR</option><option>USD</option></select></label><label className="text-xs font-black text-slate-500">Uygulama bölgesi<input name="application_region" placeholder="Tek diş" className={field}/></label></div><div><p className="mb-2 text-[10px] font-black uppercase text-slate-400">Ön izleme</p><TreatmentVisual schema={schemaValue} className="h-32 w-full rounded-2xl border border-slate-200"/></div></div><div className="border-t border-slate-100 px-5 py-4"><p className="text-xs font-black text-slate-500">Tedavi sembolleri</p><p className="mt-1 text-[10px] font-semibold text-slate-400">Birden fazla seçilebilir.</p><div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">{VISUAL_SCHEMAS.map(([id,label])=>{const selected=schemas.includes(id);return <button key={id} type="button" onClick={()=>toggle(id)} className={`overflow-hidden rounded-xl border-2 ${selected?'border-[#1EAEA0] bg-[#E8F8F5]':'border-slate-200'}`}><TreatmentVisual schema={id} className="h-14 w-full"/><span className="block truncate px-1 py-1.5 text-[9px] font-black text-slate-600">{label}</span></button>})}</div></div>{error&&<p className="mx-5 rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-600">{error}</p>}<footer className="sticky bottom-0 flex gap-3 border-t border-slate-100 bg-white px-5 py-4"><button type="button" onClick={onClose} className="h-10 flex-1 rounded-xl border border-slate-200 font-black text-slate-500">İptal</button><button type="submit" disabled={pending||!schemas.length} className="h-10 flex-1 rounded-xl bg-[#142536] font-black text-white disabled:opacity-50">{pending?'Ekleniyor…':'Tedaviyi Ekle'}</button></footer></form></div>
+}
+
+function CategoryManager({ profileId, categories, counts, onChanged }: { profileId: number; categories: TariffCategory[]; counts: Record<string, number>; onChanged: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [newName, setNewName] = useState('')
+  const [editing, setEditing] = useState<{ id: number; val: string } | null>(null)
+  const [pending, start] = useTransition()
+  const run = (fn: () => Promise<R>, okMsg?: string) => start(async () => {
+    const res = await fn()
+    if (res?.error) toast.error(res.error)
+    else { if (okMsg) toast.success(okMsg); onChanged() }
+  })
+  return (
+    <div className="rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+      <button type="button" onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
+        <span>
+          <span className="block text-sm font-black text-[#0F2B3D]">Kategoriler</span>
+          <span className="block text-xs font-medium text-slate-400">{categories.filter((c) => c.is_active).length} açık · {categories.filter((c) => !c.is_active).length} kapalı — yeni kategori aç, adı değiştir, kapat</span>
+        </span>
+        <span className="text-xs font-black text-[#0F766E]">{open ? 'Gizle' : 'Düzenle'}</span>
+      </button>
+      {open && (
+        <div className="space-y-2 border-t border-slate-100 px-5 py-4">
+          {categories.map((c, i) => (
+            <div key={c.id} className={`flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 ${c.is_active ? 'border-[#E7ECF2] bg-white' : 'border-red-100 bg-red-50/40'}`}>
+              {editing?.id === c.id ? (
+                <input
+                  autoFocus
+                  value={editing.val}
+                  onChange={(e) => setEditing({ id: c.id, val: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setEditing(null)
+                    if (e.key === 'Enter') { const v = editing.val; setEditing(null); run(() => renameTariffCategory(c.id, v), 'Kategori adı güncellendi') }
+                  }}
+                  onBlur={() => setEditing(null)}
+                  className="h-9 min-w-[200px] flex-1 rounded-lg border border-[#2DD4BF] px-3 text-sm font-bold outline-none"
+                />
+              ) : (
+                <button type="button" onClick={() => setEditing({ id: c.id, val: c.name })} title="Adı değiştirmek için tıklayın" className="min-w-[200px] flex-1 text-left text-sm font-bold text-[#0F2B3D] hover:text-[#0F766E]">
+                  {c.name} <span className="ml-1 text-xs font-semibold text-slate-400">({counts[c.name] ?? 0} işlem)</span>
+                </button>
+              )}
+              <button type="button" disabled={pending || i === 0} onClick={() => run(() => moveTariffCategory(c.id, 'up'))} className="h-8 w-8 rounded-lg border border-slate-200 text-xs font-black text-slate-500 hover:bg-slate-50 disabled:opacity-30" title="Yukarı">↑</button>
+              <button type="button" disabled={pending || i === categories.length - 1} onClick={() => run(() => moveTariffCategory(c.id, 'down'))} className="h-8 w-8 rounded-lg border border-slate-200 text-xs font-black text-slate-500 hover:bg-slate-50 disabled:opacity-30" title="Aşağı">↓</button>
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => run(() => toggleTariffCategoryActive(c.id), c.is_active ? 'Kategori kapatıldı' : 'Kategori açıldı')}
+                className={`h-8 rounded-lg px-3 text-[11px] font-black disabled:opacity-40 ${c.is_active ? 'border border-red-200 bg-white text-red-600 hover:bg-red-50' : 'bg-emerald-500 text-white hover:bg-emerald-600'}`}
+              >
+                {c.is_active ? 'Kapat' : 'Aç'}
+              </button>
+            </div>
+          ))}
+          {categories.length === 0 && <p className="text-xs font-semibold text-slate-400">Bu tarifede henüz kategori yok.</p>}
+          <form
+            className="flex gap-2 pt-1"
+            onSubmit={(e) => { e.preventDefault(); const v = newName; setNewName(''); run(() => addTariffCategory(profileId, v), 'Kategori eklendi') }}
+          >
+            <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Yeni kategori adı" className="h-10 flex-1 rounded-xl border border-slate-200 px-3 text-sm font-semibold outline-none focus:border-[#5FD3C1]" />
+            <button type="submit" disabled={pending || !newName.trim()} className="h-10 rounded-xl bg-[#0F766E] px-4 text-xs font-black text-white hover:bg-[#0B5F59] disabled:opacity-40">Kategori Aç</button>
+          </form>
+          <p className="text-[11px] font-medium text-slate-400">Kapalı kategori, hasta Oral sekmesindeki işlem listesinde görünmez; işlemler silinmez, tekrar açılabilir.</p>
+        </div>
+      )}
+    </div>
+  )
 }
 
 function TariffDateCard({ title, value, icon }: { title: string; value: string; icon: ReactNode }) {

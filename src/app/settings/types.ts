@@ -147,6 +147,14 @@ export interface Tariff {
   cost?: number | null
 }
 
+export interface TariffCategory {
+  id: number
+  profile_id: number
+  name: string
+  sort_order: number
+  is_active: boolean
+}
+
 export interface TariffPriceHistory {
   id: number
   tariff_id: number
