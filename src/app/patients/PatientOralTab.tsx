@@ -86,6 +86,8 @@ function OralTab({
     localDateValue()
   )
   const [selectedTariffItem, setSelectedTariffItem] = useState<TariffOption | null>(null)
+  // Telefonda sağ panel (işlem/tanı listesi) alttan açılan panel olarak gösterilir
+  const [panelOpen, setPanelOpen] = useState(false)
   const [selectedDiagItem, setSelectedDiagItem] = useState<typeof DIAGNOSIS_ITEMS[number] | null>(null)
   const [selectedTreatmentIds, setSelectedTreatmentIds] = useState<Set<number>>(new Set())
   const [search, setSearch] = useState('')
@@ -713,7 +715,7 @@ function OralTab({
               ) : (
                 <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#FED7AA] bg-[#FFF7E6] px-3 py-2.5 text-xs font-semibold text-[#B45309]">
                   <IconAlertTriangle />
-                  Sağ panelden bir tanı türü seçin, ardından dişe tıklayın
+                  Bir tanı türü seçin, ardından dişe tıklayın
                 </div>
               )
             ) : selectedTariffItem ? (
@@ -754,7 +756,7 @@ function OralTab({
             ) : (
               <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#FED7AA] bg-[#FFF7E6] px-3 py-2.5 text-xs font-semibold text-[#B45309]">
                 <IconAlertTriangle />
-                Sağ panelden bir işlem seçin, ardından dişe tıklayın
+                Bir işlem seçin, ardından dişe tıklayın
               </div>
             )}
 
@@ -854,7 +856,25 @@ function OralTab({
         </div>
 
         {/* ─── Sağ panel (paylaşılan) ─── */}
-        <div className="space-y-4">
+        {/* Telefon: alttaki çubuk + alttan açılan panel */}
+        <button
+          type="button"
+          onClick={() => setPanelOpen(true)}
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-20 z-30 flex items-center justify-between gap-2 rounded-2xl bg-[#142536] px-4 py-3 text-left text-sm font-bold text-white shadow-[0_10px_28px_rgba(15,35,54,0.35)] md:hidden"
+        >
+          <span className="min-w-0 truncate">
+            {parsedTab.kind === 'diyagnoz'
+              ? (selectedDiagItem ? selectedDiagItem.name : 'Tanı seç')
+              : (selectedTariffItem ? selectedTariffItem.treatment_name : 'İşlem seç')}
+          </span>
+          <span className="shrink-0 text-xs text-[#2DD4BF]">▲ Aç</span>
+        </button>
+        {panelOpen && <div className="fixed inset-0 z-[44] bg-black/40 md:hidden" onClick={() => setPanelOpen(false)} />}
+        <div className={`${panelOpen ? 'fixed inset-x-0 bottom-0 z-[45] max-h-[78vh] overflow-y-auto rounded-t-3xl bg-[#F0F4F9] p-3 pb-6 shadow-[0_-12px_40px_rgba(15,23,42,0.25)]' : 'hidden'} space-y-4 md:static md:z-auto md:block md:max-h-none md:overflow-visible md:rounded-none md:bg-transparent md:p-0 md:shadow-none`}>
+          <div className="sticky top-0 z-10 -mx-3 -mt-3 mb-1 flex items-center justify-between bg-[#F0F4F9] px-4 py-3 md:hidden">
+            <span className="text-sm font-black text-[#0F2B3D]">{parsedTab.kind === 'diyagnoz' ? 'Tanı seç' : 'İşlem seç'}</span>
+            <button type="button" onClick={() => setPanelOpen(false)} className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-sm">Kapat</button>
+          </div>
           {/* Hekim & Tarife & Tarih kartı — diyagnozda gizli */}
           {parsedTab.kind !== 'diyagnoz' && <div className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
             <div className="mb-3 flex items-center gap-2">
@@ -932,7 +952,7 @@ function OralTab({
                 {DIAGNOSIS_ITEMS.map((item) => (
                   <button
                     key={item.key}
-                    onClick={() => setSelectedDiagItem((prev) => prev?.key === item.key ? null : item)}
+                    onClick={() => { setSelectedDiagItem((prev) => prev?.key === item.key ? null : item); setPanelOpen(false) }}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${
                       selectedDiagItem?.key === item.key
                         ? 'border font-bold'
@@ -1000,7 +1020,7 @@ function OralTab({
                   {filteredTariffs.map((t) => (
                     <button
                       key={t.id}
-                      onClick={() => setSelectedTariffItem((cur) => (cur?.id === t.id ? null : t))}
+                      onClick={() => { setSelectedTariffItem((cur) => (cur?.id === t.id ? null : t)); setPanelOpen(false) }}
                       disabled={pending}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors disabled:opacity-55 ${selectedTariffItem?.id === t.id ? 'border border-[#2DD4BF] bg-[#E6FFFA]' : 'hover:bg-[#E9FBF8]'}`}
                     >
