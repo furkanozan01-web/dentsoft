@@ -13,7 +13,7 @@ export default function DashboardNewPatientButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-semibold text-[#111113] shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:border-[#C9A24D]/50 hover:bg-[#FAF3DF]"
+        className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-xs font-semibold text-[#0F2B3D] shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:border-[#2DD4BF]/50 hover:bg-[#E9FBF8]"
       >
         <span aria-hidden="true" className="text-base leading-none">+</span>
         Hasta Ekle

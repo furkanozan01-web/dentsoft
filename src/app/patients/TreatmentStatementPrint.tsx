@@ -265,18 +265,18 @@ export default function TreatmentStatementPrint({
             position: absolute;
             inset: 0;
             width: 190mm;
-            color: #1A1A1D;
+            color: #142536;
             background: white;
             font-family: Arial, sans-serif;
             font-size: 9pt;
           }
-          .statement-header { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 2px solid #8A6A1F; padding-bottom: 4mm; }
+          .statement-header { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 2px solid #0f766e; padding-bottom: 4mm; }
           .statement-clinic { display: flex; align-items: center; gap: 4mm; min-width: 0; }
-          .statement-clinic h1 { margin: 0 0 1mm; font-size: 15pt; color: #111113; }
+          .statement-clinic h1 { margin: 0 0 1mm; font-size: 15pt; color: #0f2b3d; }
           .statement-clinic p { margin: .5mm 0; color: #526579; font-size: 8pt; }
           .statement-logo { width: 18mm; height: 18mm; object-fit: contain; }
           .statement-title { text-align: right; white-space: nowrap; }
-          .statement-title span { display: block; color: #8A6A1F; font-size: 13pt; font-weight: 900; }
+          .statement-title span { display: block; color: #0f766e; font-size: 13pt; font-weight: 900; }
           .statement-title strong { display: block; margin-top: 2mm; font-size: 8pt; color: #64748b; }
           .statement-patient-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4mm 0; border: 1px solid #d9e4ea; border-radius: 2mm; overflow: hidden; }
           .statement-field { min-width: 0; padding: 2.5mm 3mm; border-right: 1px solid #e7ecf2; border-bottom: 1px solid #e7ecf2; }
@@ -285,7 +285,7 @@ export default function TreatmentStatementPrint({
           .statement-field span { display: block; margin-bottom: 1mm; color: #7b8b9b; font-size: 6.5pt; font-weight: 700; text-transform: uppercase; }
           .statement-field strong { display: block; overflow-wrap: anywhere; font-size: 8.5pt; }
           .statement-section { margin-top: 4mm; }
-          .statement-section h2 { margin: 0 0 2mm; color: #111113; font-size: 10pt; }
+          .statement-section h2 { margin: 0 0 2mm; color: #0f2b3d; font-size: 10pt; }
           .statement-chart-section { break-inside: avoid; }
           .statement-chart { height: 68mm; overflow: hidden; zoom: .7; pointer-events: none; }
           .statement-chart > div { border: 0 !important; border-radius: 0 !important; background: white !important; box-shadow: none !important; padding: 0 !important; }
@@ -302,13 +302,13 @@ export default function TreatmentStatementPrint({
           .statement-closed { display: inline-block; margin-left: 2mm; border: 1px solid #94a3b8; border-radius: 2mm; padding: .3mm 1.3mm; color: #64748b; font-size: 6pt; }
           .statement-discount { color: #15803d; }
           .statement-summary { display: grid; grid-template-columns: 1fr 72mm; gap: 6mm; margin-top: 4mm; break-inside: avoid; }
-          .statement-note { border-left: 2px solid #D9B968; padding: 2mm 3mm; color: #526579; font-size: 7.5pt; line-height: 1.5; }
-          .statement-note strong { color: #111113; }
+          .statement-note { border-left: 2px solid #5fd3c1; padding: 2mm 3mm; color: #526579; font-size: 7.5pt; line-height: 1.5; }
+          .statement-note strong { color: #0f2b3d; }
           .statement-note p { margin: 1mm 0 0; }
           .statement-totals { border: 1px solid #d9e4ea; border-radius: 2mm; overflow: hidden; }
           .statement-summary-line { display: flex; justify-content: space-between; gap: 4mm; padding: 1.7mm 2.5mm; border-bottom: 1px solid #e7ecf2; font-size: 7.5pt; }
           .statement-summary-line:last-child { border-bottom: 0; }
-          .statement-summary-line.is-strong { background: #eef7f6; color: #111113; font-size: 8.5pt; print-color-adjust: exact; }
+          .statement-summary-line.is-strong { background: #eef7f6; color: #0f2b3d; font-size: 8.5pt; print-color-adjust: exact; }
           .statement-promise { display: flex; justify-content: space-between; gap: 15mm; margin-top: 10mm; color: #315164; font-size: 8pt; break-inside: avoid; }
           .statement-patient-signature { min-width: 65mm; }
           .statement-patient-signature span { display: block; margin-top: 2mm; padding-left: 24mm; color: #526579; }

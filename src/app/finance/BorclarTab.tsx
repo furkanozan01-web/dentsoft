@@ -78,11 +78,11 @@ export default function BorclarTab({
 
       {/* Başlık + Ekle butonu */}
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-black text-[#111113]">Aktif Borçlar</h2>
+        <h2 className="text-sm font-black text-[#0F2B3D]">Aktif Borçlar</h2>
         <button
           type="button"
           onClick={() => { setEditDebt(null); setShowForm(true) }}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#C9A24D] px-4 text-xs font-black text-[#111113] hover:bg-[#26b8a5] transition-colors"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#2DD4BF] px-4 text-xs font-black text-[#0F2B3D] hover:bg-[#26b8a5] transition-colors"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
           Borç Ekle
@@ -105,13 +105,13 @@ export default function BorclarTab({
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-black text-[#111113]">{d.title}</p>
+                      <p className="font-black text-[#0F2B3D]">{d.title}</p>
                       {isOverdue && (
                         <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-black text-red-600">Vadesi Geçti</span>
                       )}
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">{RECURRENCE_LABEL[d.recurrence] ?? d.recurrence}</span>
                       {d.installment_total ? <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-black text-violet-700">Taksit {d.installment_no}/{d.installment_total} • aylık ₺{formatAmountRounded(d.total_amount)}</span> : null}
-                      {d.partner_id ? <span className="rounded-full bg-[#FAF3DF] px-2 py-0.5 text-[10px] font-black text-[#8A6A1F]">İş ortağı borcu</span> : null}
+                      {d.partner_id ? <span className="rounded-full bg-[#E9FBF8] px-2 py-0.5 text-[10px] font-black text-[#0F766E]">İş ortağı borcu</span> : null}
                     </div>
                     {d.due_date && (
                       <p className={`mt-0.5 text-xs font-semibold ${isOverdue ? 'text-red-500' : 'text-slate-400'}`}>
@@ -126,7 +126,7 @@ export default function BorclarTab({
                         <span>₺{formatAmountRounded(remaining)} kalan / ₺{formatAmountRounded(d.total_amount)} toplam</span>
                       </div>
                       <div className="h-2 w-full rounded-full bg-slate-100">
-                        <div className="h-2 rounded-full bg-[#C9A24D] transition-all" style={{ width: `${paidPct}%` }} />
+                        <div className="h-2 rounded-full bg-[#2DD4BF] transition-all" style={{ width: `${paidPct}%` }} />
                       </div>
                     </div>
                   </div>
@@ -134,7 +134,7 @@ export default function BorclarTab({
                     <button
                       type="button"
                       onClick={() => { setPayingId(isPaying ? null : d.id); setPayStr('') }}
-                      className="h-8 rounded-lg bg-[#C9A24D]/10 px-3 text-xs font-black text-[#8A6A1F] hover:bg-[#C9A24D]/20 transition-colors"
+                      className="h-8 rounded-lg bg-[#2DD4BF]/10 px-3 text-xs font-black text-[#0F766E] hover:bg-[#2DD4BF]/20 transition-colors"
                     >
                       Öde
                     </button>
@@ -167,14 +167,14 @@ export default function BorclarTab({
                         value={payStr}
                         onChange={(e) => setPayStr(e.target.value)}
                         placeholder={`Maks. ₺${formatAmountRounded(remaining)}`}
-                        className="w-full rounded-lg border border-[#E7ECF2] bg-white py-2 pl-7 pr-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
+                        className="w-full rounded-lg border border-[#E7ECF2] bg-white py-2 pl-7 pr-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => handlePay(d.id)}
                       disabled={pending}
-                      className="h-9 rounded-lg bg-[#C9A24D] px-4 text-xs font-black text-[#111113] hover:bg-[#26b8a5] disabled:opacity-60 transition-colors"
+                      className="h-9 rounded-lg bg-[#2DD4BF] px-4 text-xs font-black text-[#0F2B3D] hover:bg-[#26b8a5] disabled:opacity-60 transition-colors"
                     >
                       {pending ? '…' : 'Kaydet'}
                     </button>
@@ -234,7 +234,7 @@ function DebtFormModal({
   const [err, setErr] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
 
-  const inputCls = 'w-full rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
+  const inputCls = 'w-full rounded-xl border border-[#E7ECF2] bg-white px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
 
   const submit = () => {
     const amountTL = parseFloat(cleanMoney(amountStr))
@@ -255,7 +255,7 @@ function DebtFormModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div className="w-full max-w-md rounded-[24px] bg-white p-4 md:p-6 shadow-[0_24px_60px_rgba(15,23,42,0.18)]" onClick={(e) => e.stopPropagation()}>
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-sm font-black text-[#111113]">{isEdit ? 'Borcu Düzenle' : 'Yeni Borç Ekle'}</h2>
+          <h2 className="text-sm font-black text-[#0F2B3D]">{isEdit ? 'Borcu Düzenle' : 'Yeni Borç Ekle'}</h2>
           <button type="button" onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
           </button>
@@ -291,7 +291,7 @@ function DebtFormModal({
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <button type="button" onClick={onClose} className="h-9 rounded-xl px-4 text-xs font-bold text-slate-500 hover:bg-slate-100 transition-colors">İptal</button>
-          <button type="button" onClick={submit} disabled={pending} className="h-9 rounded-xl bg-[#C9A24D] px-5 text-xs font-black text-[#111113] hover:bg-[#26b8a5] disabled:opacity-60 transition-colors">
+          <button type="button" onClick={submit} disabled={pending} className="h-9 rounded-xl bg-[#2DD4BF] px-5 text-xs font-black text-[#0F2B3D] hover:bg-[#26b8a5] disabled:opacity-60 transition-colors">
             {pending ? 'Kaydediliyor…' : isEdit ? 'Güncelle' : 'Ekle'}
           </button>
         </div>

@@ -19,7 +19,7 @@ export function SModal({
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4">
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <div>
-            <h2 className="text-base font-semibold text-[#111113]">{title}</h2>
+            <h2 className="text-base font-semibold text-[#0F2B3D]">{title}</h2>
             {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
           </div>
           <button type="button" onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400">
@@ -56,7 +56,7 @@ export function SettField({
         required={required}
         placeholder={placeholder}
         defaultValue={defaultValue}
-        className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30"
+        className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30"
       />
     </div>
   )
@@ -67,7 +67,7 @@ export function SaveBtn({ pending }: { pending: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="flex items-center gap-2 px-5 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60"
+      className="flex items-center gap-2 px-5 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60"
     >
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" /></svg>
       {pending ? 'Kaydediliyor…' : 'Kaydet'}
@@ -89,7 +89,7 @@ export function MActions({
       <button type="button" onClick={onCancel} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50 transition-colors">
         İptal
       </button>
-      <button type="submit" disabled={pending} className="flex-1 px-4 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60">
+      <button type="submit" disabled={pending} className="flex-1 px-4 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60">
         {pending ? 'Kaydediliyor…' : label}
       </button>
     </div>
@@ -106,15 +106,15 @@ export function ErrBox({ msg }: { msg: string }) {
 // Tarife + Randevu: SummaryLine; ikonlar birden fazla sekmede tekrarlanıyor).
 
 export function SettingsIconBox({ children }: { children: ReactNode }) {
-  return <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#D9B968]/15 text-[#A8832F]">{children}</span>
+  return <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#5FD3C1]/15 text-[#1EAEA0]">{children}</span>
 }
 
 export function ClinicFormSection({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-2 border-b border-[#EEF2F6] pb-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#8A6A1F]">{icon}</span>
-        <h3 className="text-sm font-black text-[#1A1A1D]">{title}</h3>
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F8FAFC] text-[#0F766E]">{icon}</span>
+        <h3 className="text-sm font-black text-[#142536]">{title}</h3>
       </div>
       {children}
     </section>
@@ -131,7 +131,7 @@ export function ModernField({ label, name, type = 'text', required, placeholder,
         required={required}
         placeholder={placeholder}
         defaultValue={defaultValue}
-        className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#1A1A1D] outline-none transition placeholder:text-slate-300 focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15"
+        className="h-12 w-full rounded-2xl border border-[#E7ECF2] bg-white px-4 text-sm font-semibold text-[#142536] outline-none transition placeholder:text-slate-300 focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15"
       />
     </div>
   )
@@ -143,14 +143,14 @@ export function UserStatCard({ title, value, tone, icon }: { title: string; valu
     green: 'bg-green-50 text-green-600',
     violet: 'bg-violet-50 text-violet-600',
   }[tone]
-  return <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"><span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span><p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p><p className="mt-1 text-3xl font-black text-[#1A1A1D]">{value}</p></div>
+  return <div className="rounded-[20px] border border-[#E7ECF2] bg-white p-4 md:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"><span className={'mb-4 flex h-10 w-10 items-center justify-center rounded-2xl ' + toneClass}>{icon}</span><p className="text-xs font-black uppercase tracking-wide text-slate-400">{title}</p><p className="mt-1 text-3xl font-black text-[#142536]">{value}</p></div>
 }
 
 export function SummaryLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-[#EEF2F6] py-3 text-sm last:border-0">
       <span className="font-semibold text-slate-500">{label}</span>
-      <strong className="text-right font-black text-[#1A1A1D]">{value}</strong>
+      <strong className="text-right font-black text-[#142536]">{value}</strong>
     </div>
   )
 }

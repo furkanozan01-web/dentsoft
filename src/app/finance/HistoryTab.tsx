@@ -47,14 +47,14 @@ export default function HistoryTab({ txs, patients, partners, doctors, onPatient
     <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 md:px-6 md:py-5">
         <div>
-          <h3 className="font-black text-[#1A1A1D]">İşlem Geçmişi</h3>
+          <h3 className="font-black text-[#142536]">İşlem Geçmişi</h3>
           <p className="mt-1 text-xs font-semibold text-slate-400">Tüm gelir ve gider hareketleri, en yeniden eskiye.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {([['all', 'Tümü'], ['income', 'Gelir'], ['expense', 'Gider']] as const).map(([id, label]) => (
-            <button key={id} onClick={() => { setKind(id); setShown(PAGE) }} className={`h-9 rounded-xl px-4 text-xs font-black transition ${kind === id ? 'bg-[#1A1A1D] text-white' : 'border border-slate-200 text-slate-500 hover:bg-slate-50'}`}>{label}</button>
+            <button key={id} onClick={() => { setKind(id); setShown(PAGE) }} className={`h-9 rounded-xl px-4 text-xs font-black transition ${kind === id ? 'bg-[#142536] text-white' : 'border border-slate-200 text-slate-500 hover:bg-slate-50'}`}>{label}</button>
           ))}
-          <input value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE) }} placeholder="Ara: hasta, açıklama, firma…" className="h-9 w-56 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#C9A24D]" />
+          <input value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE) }} placeholder="Ara: hasta, açıklama, firma…" className="h-9 w-56 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700 outline-none focus:border-[#2DD4BF]" />
         </div>
       </div>
 
@@ -81,7 +81,7 @@ export default function HistoryTab({ txs, patients, partners, doctors, onPatient
                     <td className="px-3 py-3"><span className={`rounded-full px-2.5 py-1 text-[10px] font-black ${isExpense ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'}`}>{isExpense ? 'Gider' : 'Gelir'}</span></td>
                     <td className="max-w-[300px] truncate px-3 py-3 font-semibold text-slate-700" title={t.description ?? ''}>{t.description || t.category || '—'}</td>
                     <td className="px-3 py-3 font-semibold text-slate-600">
-                      {t.patient_id && who ? <button onClick={() => onPatientClick(t.patient_id as number)} className="font-bold text-[#9A7A2A] hover:underline">{who}</button> : who || '—'}
+                      {t.patient_id && who ? <button onClick={() => onPatientClick(t.patient_id as number)} className="font-bold text-[#0D9488] hover:underline">{who}</button> : who || '—'}
                     </td>
                     <td className="px-3 py-3 text-slate-500">{t.method ? METHOD_LABEL[t.method] ?? t.method : '—'}</td>
                     <td className={`whitespace-nowrap px-6 py-3 text-right font-black ${isExpense ? 'text-red-600' : 'text-emerald-600'}`}>{isExpense ? '−' : '+'}{money(t.amount)}</td>

@@ -26,7 +26,7 @@ export default function ResearchClient({ initialResults, initialSaved, initialTa
   const [tagId, setTagId] = useState('')
   const [saveName, setSaveName] = useState('')
   const [newTagName, setNewTagName] = useState('')
-  const [newTagColor, setNewTagColor] = useState('#8A6A1F')
+  const [newTagColor, setNewTagColor] = useState('#0F766E')
   const [showSave, setShowSave] = useState(false)
   const [showTag, setShowTag] = useState(false)
   const [pending, startTransition] = useTransition()
@@ -142,21 +142,21 @@ export default function ResearchClient({ initialResults, initialSaved, initialTa
     <div className="flex min-h-screen flex-col bg-[#F0F4F9]">
       <header className="border-b border-slate-200 bg-white px-5 py-5 lg:px-7">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
-          <div><h1 className="text-2xl font-black tracking-normal text-[#1A1A1D]">Araştırma</h1><p className="mt-1 text-sm font-semibold text-slate-400">{results.length} hasta eşleşiyor</p></div>
+          <div><h1 className="text-2xl font-black tracking-normal text-[#142536]">Araştırma</h1><p className="mt-1 text-sm font-semibold text-slate-400">{results.length} hasta eşleşiyor</p></div>
           <div className="flex flex-1 flex-wrap items-center gap-2 xl:justify-end">
-            <button type="button" onClick={() => setShowTag((value) => !value)} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#1A1A1D] transition hover:border-[#C9A24D]">Yeni Etiket</button>
-            <button type="button" onClick={() => setShowSave((value) => !value)} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#1A1A1D] transition hover:border-[#C9A24D]">Araştırmayı Kaydet</button>
-            <button type="button" onClick={exportCsv} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#1A1A1D] transition hover:border-[#C9A24D]">CSV Aktar</button>
-            <button type="button" onClick={transferToSocial} className="h-10 rounded-md bg-[#8A6A1F] px-3 text-xs font-black text-white transition hover:bg-[#7A5C1A]">Sosyal Medyaya Aktar</button>
+            <button type="button" onClick={() => setShowTag((value) => !value)} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#142536] transition hover:border-[#2DD4BF]">Yeni Etiket</button>
+            <button type="button" onClick={() => setShowSave((value) => !value)} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#142536] transition hover:border-[#2DD4BF]">Araştırmayı Kaydet</button>
+            <button type="button" onClick={exportCsv} className="h-10 rounded-md border border-slate-200 bg-white px-3 text-xs font-black text-[#142536] transition hover:border-[#2DD4BF]">CSV Aktar</button>
+            <button type="button" onClick={transferToSocial} className="h-10 rounded-md bg-[#0F766E] px-3 text-xs font-black text-white transition hover:bg-[#115E59]">Sosyal Medyaya Aktar</button>
           </div>
         </div>
 
         {(showSave || showTag) && <div className="mt-4 flex flex-wrap gap-3 border-t border-slate-100 pt-4">
-          {showSave && <div className="flex items-center gap-2"><input value={saveName} onChange={(event) => setSaveName(event.target.value)} placeholder="Araştırma adı" className="h-9 w-60 rounded-md border border-slate-200 px-3 text-xs font-semibold outline-none focus:border-[#C9A24D]" /><button type="button" onClick={save} disabled={pending || !saveName.trim()} className="h-9 rounded-md bg-[#1A1A1D] px-3 text-xs font-black text-white disabled:opacity-40">Kaydet</button></div>}
-          {showTag && <div className="flex items-center gap-2"><input value={newTagName} onChange={(event) => setNewTagName(event.target.value)} placeholder="Etiket adı" className="h-9 w-44 rounded-md border border-slate-200 px-3 text-xs font-semibold outline-none focus:border-[#C9A24D]" /><input type="color" value={newTagColor} onChange={(event) => setNewTagColor(event.target.value)} className="h-9 w-10 cursor-pointer rounded-md border border-slate-200 bg-white p-1" title="Etiket rengi" /><button type="button" onClick={createTag} disabled={tagging || !newTagName.trim()} className="h-9 rounded-md bg-[#1A1A1D] px-3 text-xs font-black text-white disabled:opacity-40">Oluştur</button></div>}
+          {showSave && <div className="flex items-center gap-2"><input value={saveName} onChange={(event) => setSaveName(event.target.value)} placeholder="Araştırma adı" className="h-9 w-60 rounded-md border border-slate-200 px-3 text-xs font-semibold outline-none focus:border-[#2DD4BF]" /><button type="button" onClick={save} disabled={pending || !saveName.trim()} className="h-9 rounded-md bg-[#142536] px-3 text-xs font-black text-white disabled:opacity-40">Kaydet</button></div>}
+          {showTag && <div className="flex items-center gap-2"><input value={newTagName} onChange={(event) => setNewTagName(event.target.value)} placeholder="Etiket adı" className="h-9 w-44 rounded-md border border-slate-200 px-3 text-xs font-semibold outline-none focus:border-[#2DD4BF]" /><input type="color" value={newTagColor} onChange={(event) => setNewTagColor(event.target.value)} className="h-9 w-10 cursor-pointer rounded-md border border-slate-200 bg-white p-1" title="Etiket rengi" /><button type="button" onClick={createTag} disabled={tagging || !newTagName.trim()} className="h-9 rounded-md bg-[#142536] px-3 text-xs font-black text-white disabled:opacity-40">Oluştur</button></div>}
         </div>}
 
-        {saved.length > 0 && <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-4"><span className="shrink-0 text-[10px] font-black uppercase text-slate-400">Kaydedilenler</span>{saved.map((item) => <div key={item.id} className="flex shrink-0 items-center rounded-md border border-slate-200 bg-[#F8FAFC]"><button type="button" onClick={() => loadSaved(item)} className="px-2.5 py-1.5 text-[11px] font-black text-[#1A1A1D] hover:text-[#8A6A1F]">{item.name}</button><button type="button" onClick={() => removeSaved(item.id)} className="border-l border-slate-200 px-2 py-1.5 text-xs font-black text-slate-400 hover:text-red-600" title="Kaydı sil" aria-label={`${item.name} kaydını sil`}>×</button></div>)}</div>}
+        {saved.length > 0 && <div className="mt-4 flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-4"><span className="shrink-0 text-[10px] font-black uppercase text-slate-400">Kaydedilenler</span>{saved.map((item) => <div key={item.id} className="flex shrink-0 items-center rounded-md border border-slate-200 bg-[#F8FAFC]"><button type="button" onClick={() => loadSaved(item)} className="px-2.5 py-1.5 text-[11px] font-black text-[#142536] hover:text-[#0F766E]">{item.name}</button><button type="button" onClick={() => removeSaved(item.id)} className="border-l border-slate-200 px-2 py-1.5 text-xs font-black text-slate-400 hover:text-red-600" title="Kaydı sil" aria-label={`${item.name} kaydını sil`}>×</button></div>)}</div>}
       </header>
 
       <div className="flex flex-1 flex-col lg:flex-row">

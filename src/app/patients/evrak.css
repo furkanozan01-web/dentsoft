@@ -91,3 +91,11 @@
   html[data-print-target="evrak"] .ev-wrap:last-child .ev-sheet { break-after: auto; page-break-after: auto; }
 }
 .ev-sheet .hs-tab .disc { color: #b42318; }
+
+/* Onam formları (tam metin, kendi sayfasında): ferah aralıklar */
+.ev-sheet .ev-full .txt h4 { margin: 2.4mm 0 .7mm; font-size: 1em; }
+.ev-sheet .ev-full .txt h4:first-child { margin-top: 0; }
+.ev-sheet .ev-full .txt p { margin: 0 0 1.1mm; }
+.ev-sheet .ev-full .txt li { margin: 0 0 .7mm; }
+.ev-sheet .ev-full .sigs { padding-top: 4mm; gap: 3.2mm; }
+.ev-sheet .ev-full .fill .u { height: 7mm; }

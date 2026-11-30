@@ -35,7 +35,7 @@ export function BranchSharesEditor({
       <div className="mb-5 flex items-start gap-3">
         <SettingsIconBox><IconPie /></SettingsIconBox>
         <div>
-          <h2 className="text-base font-black text-[#1A1A1D]">Hissedarlar (Şube Bazlı)</h2>
+          <h2 className="text-base font-black text-[#142536]">Hissedarlar (Şube Bazlı)</h2>
           <p className="mt-1 text-sm font-medium text-slate-400">
             Her şubenin hissedarlarını ve oranlarını belirleyin. Bir şubenin toplamı tam %100 olmalıdır. Finans → Hakediş → Kâr Payı Dağıt bu oranlarla dağıtır.
           </p>
@@ -99,11 +99,11 @@ function BranchCard({ branch, doctors, canManage, onSaved }: { branch: Branch; d
     : diff > 0 ? { text: `Toplam ${fmtPct(total)} — ${fmtPct(diff)} fazla`, cls: 'text-red-600' }
     : { text: `Toplam ${fmtPct(total)} — ${fmtPct(-diff)} eksik`, cls: 'text-amber-600' }
 
-  const inputCls = 'h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-[#1A1A1D] outline-none focus:border-[#D9B968] disabled:bg-slate-50 disabled:text-slate-500'
+  const inputCls = 'h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-[#142536] outline-none focus:border-[#5FD3C1] disabled:bg-slate-50 disabled:text-slate-500'
   return (
     <div className={`rounded-2xl border p-4 ${rows.length > 0 && diff !== 0 ? 'border-red-200 bg-red-50/40' : 'border-slate-200 bg-slate-50/40'}`}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-black text-[#1A1A1D]">{branch.name}</h3>
+        <h3 className="text-sm font-black text-[#142536]">{branch.name}</h3>
         <span className={`text-xs font-black ${status.cls}`}>{status.text}</span>
       </div>
 
@@ -119,7 +119,7 @@ function BranchCard({ branch, doctors, canManage, onSaved }: { branch: Branch; d
                 ))}
               </select>
             ) : (
-              <span className="min-w-0 flex-1 text-sm font-bold text-[#1A1A1D]">Dt. {nameOf(r.doctorId)}</span>
+              <span className="min-w-0 flex-1 text-sm font-bold text-[#142536]">Dt. {nameOf(r.doctorId)}</span>
             )}
             <div className="flex items-center gap-1">
               <input
@@ -143,14 +143,14 @@ function BranchCard({ branch, doctors, canManage, onSaved }: { branch: Branch; d
 
       {canManage && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={add} className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-black text-[#1A1A1D] hover:bg-slate-50">
+          <button type="button" onClick={add} className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-black text-[#142536] hover:bg-slate-50">
             + Hissedar Ekle
           </button>
           <button
             type="button"
             onClick={save}
             disabled={pending || !valid || !dirty}
-            className="h-9 rounded-xl bg-[#111113] px-4 text-xs font-black text-white hover:bg-[#14364A] disabled:opacity-40"
+            className="h-9 rounded-xl bg-[#0F2B3D] px-4 text-xs font-black text-white hover:bg-[#14364A] disabled:opacity-40"
             title={!valid ? 'Toplam tam %100 olmalı' : ''}
           >
             {pending ? 'Kaydediliyor…' : 'Kaydet'}

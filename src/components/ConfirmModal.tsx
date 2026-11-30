@@ -55,7 +55,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
             <div className="flex items-start gap-3 mb-4">
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  danger ? 'bg-red-50 text-red-500' : 'bg-[#C9A24D]/15 text-[#111113]'
+                  danger ? 'bg-red-50 text-red-500' : 'bg-[#2DD4BF]/15 text-[#0F2B3D]'
                 }`}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -65,7 +65,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 </svg>
               </div>
               <div className="flex-1 pt-0.5">
-                <h2 className="text-base font-semibold text-[#111113]">{opts.title ?? 'Onay'}</h2>
+                <h2 className="text-base font-semibold text-[#0F2B3D]">{opts.title ?? 'Onay'}</h2>
                 <p className="text-sm text-gray-500 mt-1 whitespace-pre-line">{opts.message}</p>
               </div>
             </div>
@@ -83,7 +83,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 className={`flex-1 px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
                   danger
                     ? 'bg-red-500 text-white hover:bg-red-600'
-                    : 'bg-[#C9A24D] text-[#111113] hover:bg-[#26b8a5]'
+                    : 'bg-[#2DD4BF] text-[#0F2B3D] hover:bg-[#26b8a5]'
                 }`}
               >
                 {opts.confirmText ?? (danger ? 'Evet, Sil' : 'Onayla')}

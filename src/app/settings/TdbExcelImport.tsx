@@ -60,16 +60,16 @@ export default function TdbExcelImport({ onClose, onDone }: { onClose: () => voi
     })
   }
 
-  const inputCls = 'w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
+  const inputCls = 'w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <div className="relative mx-4 flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-white p-4 md:p-6 shadow-2xl">
-        <h2 className="text-base font-semibold text-[#111113]">TDB Tarifesini Dosyadan Yükle</h2>
+        <h2 className="text-base font-semibold text-[#0F2B3D]">TDB Tarifesini Dosyadan Yükle</h2>
         <p className="mt-1 text-xs text-gray-400">
           Resmî listeyi{' '}
-          <a href={TDB_OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9A7A2A] underline">Türk Dişhekimleri Birliği sitesinden</a>
+          <a href={TDB_OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0D9488] underline">Türk Dişhekimleri Birliği sitesinden</a>
           {' '}indirin; PDF’i olduğu gibi (TDB’nin yayımladığı biçimde) ya da Excel (.xlsx) / CSV olarak buraya yükleyin. Excel/CSV’de “işlem adı” ve “fiyat (KDV dahil)” sütunları bulunmalıdır.
         </p>
 
@@ -87,7 +87,7 @@ export default function TdbExcelImport({ onClose, onDone }: { onClose: () => voi
           </div>
 
           <label className="block text-xs font-medium text-gray-500">Dosya (.pdf / .xlsx / .csv)
-            <input type="file" accept=".pdf,.xlsx,.csv,.txt" onChange={(e) => void onFile(e.target.files?.[0])} className={`mt-1.5 ${inputCls} file:mr-3 file:rounded-lg file:border-0 file:bg-[#FBF4E2] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#8A6A1F]`} />
+            <input type="file" accept=".pdf,.xlsx,.csv,.txt" onChange={(e) => void onFile(e.target.files?.[0])} className={`mt-1.5 ${inputCls} file:mr-3 file:rounded-lg file:border-0 file:bg-[#E6FFFA] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#0F766E]`} />
           </label>
 
           {reading && <p className="text-xs text-gray-400">Dosya okunuyor…</p>}
@@ -95,7 +95,7 @@ export default function TdbExcelImport({ onClose, onDone }: { onClose: () => voi
 
           {preview && (
             <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 text-xs text-gray-600">
-              <p className="font-semibold text-[#111113]">{fileName}</p>
+              <p className="font-semibold text-[#0F2B3D]">{fileName}</p>
               <p className="mt-1">{preview.items.length} işlem · {preview.categories} kategori{preview.skipped > 0 ? ` · ${preview.skipped} satır atlandı` : ''}</p>
               {preview.warnings.map((w) => <p key={w} className="mt-1 text-amber-700">{w}</p>)}
               {preview.items.length > 0 && (
@@ -113,7 +113,7 @@ export default function TdbExcelImport({ onClose, onDone }: { onClose: () => voi
 
         <div className="mt-5 flex gap-3">
           <button type="button" onClick={onClose} className="flex-1 rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50">İptal</button>
-          <button type="button" onClick={submit} disabled={pending || !preview || preview.items.length === 0 || year.length !== 4} className="flex-1 rounded-xl bg-[#C9A24D] px-4 py-2 text-sm font-semibold text-[#111113] transition-colors hover:bg-[#26b8a5] disabled:opacity-50">
+          <button type="button" onClick={submit} disabled={pending || !preview || preview.items.length === 0 || year.length !== 4} className="flex-1 rounded-xl bg-[#2DD4BF] px-4 py-2 text-sm font-semibold text-[#0F2B3D] transition-colors hover:bg-[#26b8a5] disabled:opacity-50">
             {pending ? 'Aktarılıyor…' : 'İçe Aktar'}
           </button>
         </div>

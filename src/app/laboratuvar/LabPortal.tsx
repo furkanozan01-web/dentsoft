@@ -30,7 +30,7 @@ function priceToInput(kurus: number) {
   return (kurus / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-const field = 'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#C9A24D]'
+const field = 'h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-[#2DD4BF]'
 
 export function LabSignOut() {
   const router = useRouter()
@@ -125,7 +125,7 @@ export default function LabPortal({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-6">
           <div>
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Laboratuvar Portalı</p>
-            <h1 className="text-xl font-black text-[#1A1A1D]">{labName}</h1>
+            <h1 className="text-xl font-black text-[#142536]">{labName}</h1>
             <p className="text-xs font-semibold text-slate-400">{userName}</p>
           </div>
           <LabSignOut />
@@ -140,7 +140,7 @@ export default function LabPortal({
         </section>
 
         <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-          <h2 className="font-black text-[#1A1A1D]">Yapılan İşi Bildir</h2>
+          <h2 className="font-black text-[#142536]">Yapılan İşi Bildir</h2>
           <p className="mt-1 text-xs font-semibold text-slate-400">Birim fiyat × adet otomatik hesaplanır ve kliniğin borcuna eklenir. Ödemeyi klinik yapar.</p>
 
           {quickItems.length > 0 && (
@@ -150,7 +150,7 @@ export default function LabPortal({
                   key={item.id}
                   type="button"
                   onClick={() => pickItem(item)}
-                  className="rounded-full border border-[#BFEFE8] bg-[#FAF3DF] px-3 py-1.5 text-xs font-black text-[#8A6A1F] hover:bg-[#d8f7f2]"
+                  className="rounded-full border border-[#BFEFE8] bg-[#E9FBF8] px-3 py-1.5 text-xs font-black text-[#0F766E] hover:bg-[#d8f7f2]"
                 >
                   {item.name} · {money(item.unit_price)}
                 </button>
@@ -177,7 +177,7 @@ export default function LabPortal({
             <div className="flex items-end">
               <div className="w-full rounded-xl bg-slate-50 px-3 py-2.5">
                 <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">Toplam</p>
-                <p className="text-lg font-black text-[#8A6A1F]">{money(total)}</p>
+                <p className="text-lg font-black text-[#0F766E]">{money(total)}</p>
               </div>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function LabPortal({
               type="button"
               disabled={pending || !name.trim() || total <= 0}
               onClick={save}
-              className="h-11 rounded-xl bg-[#A8832F] px-6 text-sm font-black text-white shadow-lg disabled:opacity-50"
+              className="h-11 rounded-xl bg-[#1EAEA0] px-6 text-sm font-black text-white shadow-lg disabled:opacity-50"
             >
               {pending ? 'Ekleniyor…' : 'Hesaba Ekle'}
             </button>
@@ -194,7 +194,7 @@ export default function LabPortal({
         </section>
 
         <section className="rounded-[24px] border border-slate-200 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-          <h2 className="font-black text-[#1A1A1D]">Hızlı Giriş Kalemlerim</h2>
+          <h2 className="font-black text-[#142536]">Hızlı Giriş Kalemlerim</h2>
           <p className="mt-1 text-xs font-semibold text-slate-400">Sık yaptığınız işleri birim fiyatıyla kaydedin; yukarıda tek tıkla seçersiniz.</p>
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <label className="text-xs font-black text-slate-500">Kalem
@@ -203,7 +203,7 @@ export default function LabPortal({
             <label className="text-xs font-black text-slate-500">Birim fiyat (₺)
               <input value={newItemPrice} onChange={(e) => setNewItemPrice(e.target.value)} inputMode="decimal" data-money placeholder="0,00" className={`mt-1.5 w-36 ${field}`} />
             </label>
-            <button type="button" disabled={pending || !newItemName.trim()} onClick={saveItem} className="h-11 rounded-xl border border-[#BFEFE8] bg-[#FAF3DF] px-4 text-xs font-black text-[#8A6A1F] disabled:opacity-50">+ Kalem Ekle</button>
+            <button type="button" disabled={pending || !newItemName.trim()} onClick={saveItem} className="h-11 rounded-xl border border-[#BFEFE8] bg-[#E9FBF8] px-4 text-xs font-black text-[#0F766E] disabled:opacity-50">+ Kalem Ekle</button>
           </div>
           {quickItems.length > 0 && (
             <ul className="mt-4 divide-y divide-slate-100">
@@ -211,7 +211,7 @@ export default function LabPortal({
                 <li key={item.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="font-bold text-slate-700">{item.name}</span>
                   <span className="flex items-center gap-3">
-                    <span className="font-black text-[#8A6A1F]">{money(item.unit_price)}</span>
+                    <span className="font-black text-[#0F766E]">{money(item.unit_price)}</span>
                     <button type="button" onClick={() => editItemPrice(item)} className="text-xs font-black text-slate-400 hover:text-slate-600">Fiyat</button>
                     <button type="button" onClick={() => removeItem(item.id)} className="text-xs font-black text-red-400 hover:text-red-600">Sil</button>
                   </span>
@@ -223,7 +223,7 @@ export default function LabPortal({
 
         <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
           <div className="border-b border-slate-100 px-6 py-5">
-            <h2 className="font-black text-[#1A1A1D]">Bildirdiğiniz İşler</h2>
+            <h2 className="font-black text-[#142536]">Bildirdiğiniz İşler</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-xs">
@@ -239,7 +239,7 @@ export default function LabPortal({
                   return (
                     <tr key={e.id} className="border-t border-slate-100">
                       <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-500">{dateText(e.date)}</td>
-                      <td className="px-4 py-3 font-bold text-[#1A1A1D]">{e.name}{e.note ? <span className="block text-[11px] font-semibold text-slate-400">{e.note}</span> : null}</td>
+                      <td className="px-4 py-3 font-bold text-[#142536]">{e.name}{e.note ? <span className="block text-[11px] font-semibold text-slate-400">{e.note}</span> : null}</td>
                       <td className="px-4 py-3 font-semibold text-slate-600">{e.quantity}</td>
                       <td className="px-4 py-3 font-semibold text-slate-600">{e.unitPrice != null ? money(e.unitPrice) : '—'}</td>
                       <td className="px-4 py-3 font-black text-slate-700">{money(e.amount)}</td>
@@ -259,7 +259,7 @@ export default function LabPortal({
 }
 
 function Card({ label, value, tone = 'slate' }: { label: string; value: string; tone?: 'slate' | 'green' | 'amber' }) {
-  const cls = tone === 'green' ? 'text-emerald-600' : tone === 'amber' ? 'text-amber-600' : 'text-[#1A1A1D]'
+  const cls = tone === 'green' ? 'text-emerald-600' : tone === 'amber' ? 'text-amber-600' : 'text-[#142536]'
   return (
     <div className="rounded-[20px] border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
       <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">{label}</p>

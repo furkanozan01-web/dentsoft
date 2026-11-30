@@ -197,11 +197,11 @@ function NotGoruntuTab({
       {/* Klinik Notlar */}
       <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-6 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
         <div className="mb-[18px] flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#8A6A1F]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#0F766E]">
             <IconFileText />
           </span>
           <div>
-            <h2 className="text-base font-black text-[#111113]">Klinik Notlar</h2>
+            <h2 className="text-base font-black text-[#0F2B3D]">Klinik Notlar</h2>
             <p className="mt-0.5 text-xs font-medium text-slate-400">
               Hasta ile ilgili klinik gözlem ve hekim notları
             </p>
@@ -212,7 +212,7 @@ function NotGoruntuTab({
           value={noteText}
           onChange={(e) => setNoteText(e.target.value)}
           placeholder="Yeni klinik not yazın..."
-          className="min-h-[130px] w-full resize-y rounded-[18px] border border-[#E7ECF2] bg-white px-4 py-4 text-sm font-medium text-[#1A1A1D] outline-none transition placeholder:text-slate-400 focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
+          className="min-h-[130px] w-full resize-y rounded-[18px] border border-[#E7ECF2] bg-white px-4 py-4 text-sm font-medium text-[#142536] outline-none transition placeholder:text-slate-400 focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
         />
         <p className="mt-2 text-[11px] font-semibold text-slate-400">
           Notlar hasta dosyasında tarih ve hekim bilgisiyle saklanır.
@@ -227,7 +227,7 @@ function NotGoruntuTab({
               <select
                 value={doctorId ?? ''}
                 onChange={(e) => setDoctorId(e.target.value ? Number(e.target.value) : null)}
-                className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-10 pr-3 text-sm font-semibold text-[#111113] outline-none transition focus:border-[#C9A24D] focus:shadow-[0_0_0_4px_rgba(201,162,77,0.12)]"
+                className="h-11 w-full rounded-[14px] border border-[#E7ECF2] bg-white pl-10 pr-3 text-sm font-semibold text-[#0F2B3D] outline-none transition focus:border-[#2DD4BF] focus:shadow-[0_0_0_4px_rgba(45,212,191,0.12)]"
               >
                 {doctors.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -240,7 +240,7 @@ function NotGoruntuTab({
           <button
             onClick={saveNote}
             disabled={pending || !noteText.trim()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-[18px] text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
           >
             <IconPlus />
             Not Ekle
@@ -254,10 +254,10 @@ function NotGoruntuTab({
             </div>
           ) : notes.length === 0 ? (
             <div className="flex min-h-[210px] flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-300 bg-[#FAFBFC] px-6 text-center">
-              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FBF4E2] text-[#8A6A1F]">
+              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6FFFA] text-[#0F766E]">
                 <IconMessageSquare />
               </span>
-              <h3 className="text-sm font-black text-[#1A1A1D]">Henüz klinik not eklenmemiş.</h3>
+              <h3 className="text-sm font-black text-[#142536]">Henüz klinik not eklenmemiş.</h3>
               <p className="mt-1 max-w-sm text-xs font-medium text-slate-400">
                 Yeni notlar burada zaman sırasına göre görüntülenir.
               </p>
@@ -268,7 +268,7 @@ function NotGoruntuTab({
                 key={n.id}
                 className={`group relative rounded-[18px] border p-4 transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] ${n.is_important ? 'border-red-200 bg-red-50/60 hover:border-red-300' : 'border-[#E7ECF2] bg-[#FAFBFC] hover:border-[#D9E5EA]'}`}
               >
-                <span className={`absolute left-[-10px] top-5 hidden h-5 w-5 items-center justify-center rounded-full border-2 border-white text-[11px] font-black text-white shadow-sm sm:flex ${n.is_important ? 'bg-red-600' : 'bg-[#D9B968]'}`}>
+                <span className={`absolute left-[-10px] top-5 hidden h-5 w-5 items-center justify-center rounded-full border-2 border-white text-[11px] font-black text-white shadow-sm sm:flex ${n.is_important ? 'bg-red-600' : 'bg-[#5FD3C1]'}`}>
                   {n.is_important ? '!' : ''}
                 </span>
                 <div className="mb-2 flex items-center justify-between gap-3">
@@ -296,7 +296,7 @@ function NotGoruntuTab({
                       <button
                         onClick={() => setEditingNote({ id: n.id, text: n.content })}
                         disabled={pending}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#FAF3DF] hover:text-[#8A6A1F] disabled:opacity-40"
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-40"
                         title="Düzenle"
                       >
                         <IconPencil />
@@ -320,13 +320,13 @@ function NotGoruntuTab({
                       onChange={(e) => setEditingNote({ id: n.id, text: e.target.value })}
                       rows={3}
                       autoFocus
-                      className="w-full resize-y rounded-[14px] border border-[#C9A24D] bg-white px-3 py-2 text-sm font-medium text-[#1A1A1D] outline-none shadow-[0_0_0_4px_rgba(201,162,77,0.10)]"
+                      className="w-full resize-y rounded-[14px] border border-[#2DD4BF] bg-white px-3 py-2 text-sm font-medium text-[#142536] outline-none shadow-[0_0_0_4px_rgba(45,212,191,0.10)]"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={saveEditNote}
                         disabled={pending || !editingNote.text.trim()}
-                        className="rounded-xl bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 py-2 text-xs font-black text-white disabled:opacity-40"
+                        className="rounded-xl bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 py-2 text-xs font-black text-white disabled:opacity-40"
                       >
                         Kaydet
                       </button>
@@ -339,7 +339,7 @@ function NotGoruntuTab({
                     </div>
                   </div>
                 ) : (
-                  <p className="whitespace-pre-wrap text-sm font-medium leading-6 text-[#1A1A1D]">{n.content}</p>
+                  <p className="whitespace-pre-wrap text-sm font-medium leading-6 text-[#142536]">{n.content}</p>
                 )}
               </article>
             ))
@@ -355,7 +355,7 @@ function NotGoruntuTab({
               <IconFolderImage />
             </span>
             <div>
-              <h2 className="text-base font-black text-[#111113]">Röntgen & Görüntüler</h2>
+              <h2 className="text-base font-black text-[#0F2B3D]">Röntgen & Görüntüler</h2>
               <p className="mt-0.5 text-xs font-medium text-slate-400">
                 Hasta görüntüleri, röntgenler ve klinik dosyalar
               </p>
@@ -363,8 +363,8 @@ function NotGoruntuTab({
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={!selectedImage || !selectedUrl} onClick={() => setShowAiWorkspace(true)} className="inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-indigo-600 px-4 text-xs font-black text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"><span className="rounded bg-white/20 px-1.5 py-0.5 text-[9px]">AI</span>Yapay Zeka Analizi</button>
-            <a href={selectedUrl ?? undefined} download={selectedImage?.file_name} aria-disabled={!selectedUrl} onClick={(event) => { if (!selectedUrl) event.preventDefault() }} className={`inline-flex h-10 items-center justify-center gap-2 rounded-[14px] border border-slate-200 bg-white px-4 text-xs font-black transition ${selectedUrl ? 'text-slate-600 hover:border-[#D9B968] hover:text-[#8A6A1F]' : 'pointer-events-none text-slate-300 opacity-50'}`}><IconDownload/>Resim İndir</a>
-            <label htmlFor={uploadId} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:brightness-105"><IconUpload />{uploading ? 'Yükleniyor...' : 'Yükle'}</label>
+            <a href={selectedUrl ?? undefined} download={selectedImage?.file_name} aria-disabled={!selectedUrl} onClick={(event) => { if (!selectedUrl) event.preventDefault() }} className={`inline-flex h-10 items-center justify-center gap-2 rounded-[14px] border border-slate-200 bg-white px-4 text-xs font-black transition ${selectedUrl ? 'text-slate-600 hover:border-[#5FD3C1] hover:text-[#0F766E]' : 'pointer-events-none text-slate-300 opacity-50'}`}><IconDownload/>Resim İndir</a>
+            <label htmlFor={uploadId} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 text-xs font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:brightness-105"><IconUpload />{uploading ? 'Yükleniyor...' : 'Yükle'}</label>
           </div>
           <input
             id={uploadId}
@@ -378,7 +378,7 @@ function NotGoruntuTab({
         </div>
 
         <div className="mb-4 flex items-start gap-2 rounded-[14px] border border-[#E7ECF2] bg-[#F8FAFC] px-3.5 py-3 text-xs font-semibold leading-5 text-slate-500">
-          <span className="mt-0.5 text-[#8A6A1F]">
+          <span className="mt-0.5 text-[#0F766E]">
             <IconShield />
           </span>
           <span>Görüntüler şifreli/özel depolanır. Klinik dışı erişime kapalıdır. Maks. 10 MB.</span>
@@ -390,16 +390,16 @@ function NotGoruntuTab({
           </div>
         ) : images.length === 0 ? (
           <div className="flex min-h-[260px] flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-300 bg-[#FAFBFC] px-6 text-center">
-            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-[#8A6A1F] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white text-[#0F766E] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
               <IconFileImage />
             </span>
-            <h3 className="text-sm font-black text-[#1A1A1D]">Henüz görüntü yüklenmemiş.</h3>
+            <h3 className="text-sm font-black text-[#142536]">Henüz görüntü yüklenmemiş.</h3>
             <p className="mt-2 max-w-md text-xs font-medium leading-5 text-slate-400">
               Röntgen, panoramik görüntü veya klinik fotoğraflarınızı buradan yükleyebilirsiniz.
             </p>
             <label
               htmlFor={uploadId}
-              className="mt-4 inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[14px] border border-[#BFEFE8] bg-[#FAF3DF] px-4 text-xs font-black text-[#8A6A1F] transition hover:bg-[#F6EBCB]"
+              className="mt-4 inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[14px] border border-[#BFEFE8] bg-[#E9FBF8] px-4 text-xs font-black text-[#0F766E] transition hover:bg-[#DDF8F4]"
             >
               <IconUpload />
               Görüntü Yükle
@@ -448,9 +448,9 @@ function NotGoruntuTab({
                       href={urls[im.id]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="absolute inset-0 flex items-center justify-center bg-[#111113]/0 text-xs font-black text-white opacity-0 transition group-hover:bg-[#111113]/30 group-hover:opacity-100"
+                      className="absolute inset-0 flex items-center justify-center bg-[#0F2B3D]/0 text-xs font-black text-white opacity-0 transition group-hover:bg-[#0F2B3D]/30 group-hover:opacity-100"
                     >
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[#111113] shadow-sm">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[#0F2B3D] shadow-sm">
                         <IconEye />
                         Görüntüle
                       </span>
@@ -467,7 +467,7 @@ function NotGoruntuTab({
                   </button>
                 </div>
                 <div className="p-3">
-                  <p className="truncate text-xs font-black text-[#1A1A1D]" title={im.file_name}>
+                  <p className="truncate text-xs font-black text-[#142536]" title={im.file_name}>
                     {im.file_name}
                   </p>
                   <div className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">

@@ -119,12 +119,12 @@ export function DoctorEditor({
   }
 
   const inputCls =
-    'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30'
+    'w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30'
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-7">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-[#111113]">
+        <h2 className="text-sm font-semibold text-[#0F2B3D]">
           {isNew ? 'Yeni Hekim' : `Dt. ${doctor!.name} — Düzenle`}
         </h2>
         <button type="button" onClick={onCancel} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400">
@@ -184,11 +184,11 @@ export function DoctorEditor({
             <button
               type="button"
               onClick={() => setStatus((s) => (s === 'active' ? 'passive' : 'active'))}
-              className={`relative w-11 h-6 rounded-full transition-colors ${status === 'active' ? 'bg-[#C9A24D]' : 'bg-gray-300'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors ${status === 'active' ? 'bg-[#2DD4BF]' : 'bg-gray-300'}`}
             >
               <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${status === 'active' ? 'translate-x-5' : 'translate-x-0.5'}`} />
             </button>
-            <span className="text-sm text-[#111113]">{status === 'active' ? 'Aktif' : 'Pasif'}</span>
+            <span className="text-sm text-[#0F2B3D]">{status === 'active' ? 'Aktif' : 'Pasif'}</span>
           </div>
           {!isNew && isAdmin && (
             <div className="flex items-center gap-3">
@@ -210,7 +210,7 @@ export function DoctorEditor({
               >
                 <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${isMesulMudur ? 'translate-x-5' : 'translate-x-0.5'}`} />
               </button>
-              <span className="text-sm text-[#111113]">{isMesulMudur ? 'Evet' : 'Hayır'}</span>
+              <span className="text-sm text-[#0F2B3D]">{isMesulMudur ? 'Evet' : 'Hayır'}</span>
             </div>
           )}
         </div>
@@ -287,14 +287,14 @@ export function DoctorEditor({
                   value={day.start}
                   disabled={day.off}
                   onChange={(e) => setDay(d.key, { start: e.target.value })}
-                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30 disabled:bg-gray-50 disabled:text-gray-300`}
+                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 disabled:bg-gray-50 disabled:text-gray-300`}
                 />
                 <input
                   type="time"
                   value={day.end}
                   disabled={day.off}
                   onChange={(e) => setDay(d.key, { end: e.target.value })}
-                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30 disabled:bg-gray-50 disabled:text-gray-300`}
+                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 disabled:bg-gray-50 disabled:text-gray-300`}
                 />
                 <input
                   type="text"
@@ -302,7 +302,7 @@ export function DoctorEditor({
                   disabled={day.off}
                   onChange={(e) => setDay(d.key, { clinic: e.target.value })}
                   placeholder="Klinik (ops.)"
-                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9A24D]/30 disabled:bg-gray-50 disabled:text-gray-300`}
+                  className={`px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 disabled:bg-gray-50 disabled:text-gray-300`}
                 />
                 <label className="flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer whitespace-nowrap">
                   <input type="checkbox" checked={day.off} onChange={(e) => setDay(d.key, { off: e.target.checked })} className="w-3.5 h-3.5 rounded accent-gray-400" />
@@ -318,7 +318,7 @@ export function DoctorEditor({
         <button type="button" onClick={onCancel} className="px-5 py-2.5 border border-gray-200 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50 transition-colors">
           İptal
         </button>
-        <button type="button" onClick={submit} disabled={pending} className="px-5 py-2.5 bg-[#C9A24D] text-[#111113] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60">
+        <button type="button" onClick={submit} disabled={pending} className="px-5 py-2.5 bg-[#2DD4BF] text-[#0F2B3D] text-sm font-semibold rounded-xl hover:bg-[#26b8a5] transition-colors disabled:opacity-60">
           {pending ? 'Kaydediliyor…' : isNew ? 'Hekim Ekle' : 'Değişiklikleri Kaydet'}
         </button>
       </div>

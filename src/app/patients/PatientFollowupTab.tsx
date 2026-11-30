@@ -108,7 +108,7 @@ export default function TakipTab({ patient }: { patient: Patient }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#C9A24D] border-t-transparent" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#2DD4BF] border-t-transparent" />
       </div>
     )
   }
@@ -118,12 +118,12 @@ export default function TakipTab({ patient }: { patient: Patient }) {
       {/* Başlık + Yeni Takip butonu */}
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-bold text-[#111113]">Tedavi Takibi</h2>
+          <h2 className="text-base font-bold text-[#0F2B3D]">Tedavi Takibi</h2>
           <p className="text-xs text-slate-400">Uzun süreli tedavi adımlarını planlayın ve takip edin</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 rounded-xl bg-[#C9A24D] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#26b8a5] transition-colors"
+          className="flex items-center gap-1.5 rounded-xl bg-[#2DD4BF] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#26b8a5] transition-colors"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
@@ -135,7 +135,7 @@ export default function TakipTab({ patient }: { patient: Patient }) {
       {/* Boş durum */}
       {followups.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6EBCB] text-[#A8832F]">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DDF8F4] text-[#1EAEA0]">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="9 11 12 14 22 4" />
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
@@ -203,7 +203,7 @@ function FollowupCard({
       <div className="flex items-start justify-between px-5 pt-4 pb-3 border-b border-slate-100">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-[#111113] truncate">{followup.title}</h3>
+            <h3 className="text-sm font-bold text-[#0F2B3D] truncate">{followup.title}</h3>
             <span
               className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                 isAllDone ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600'
@@ -239,7 +239,7 @@ function FollowupCard({
         <div className="px-5 pt-3 pb-1">
           <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#C9A24D] transition-all duration-300"
+              className="h-full rounded-full bg-[#2DD4BF] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -287,7 +287,7 @@ function FollowupCard({
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="mt-1 flex items-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold text-[#8A6A1F] transition-colors hover:bg-[#FAF3DF]"
+            className="mt-1 flex items-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold text-[#0F766E] transition-colors hover:bg-[#E9FBF8]"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
             İşlem / Seans Ekle
@@ -319,7 +319,7 @@ function StepRow({
       {/* Checkbox */}
       <div
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-          done ? 'border-[#C9A24D] bg-[#C9A24D]' : 'border-slate-300 group-hover:border-[#C9A24D]'
+          done ? 'border-[#2DD4BF] bg-[#2DD4BF]' : 'border-slate-300 group-hover:border-[#2DD4BF]'
         }`}
       >
         {done && (
@@ -331,7 +331,7 @@ function StepRow({
 
       {/* Metin */}
       <div className="min-w-0 flex-1">
-        <span className={`text-sm font-medium ${done ? 'text-slate-400 line-through' : 'text-[#111113]'}`}>
+        <span className={`text-sm font-medium ${done ? 'text-slate-400 line-through' : 'text-[#0F2B3D]'}`}>
           {step.title}
         </span>
         {step.scheduled_date && !done && (
@@ -346,7 +346,7 @@ function StepRow({
         )}
       </div>
     </button>
-    <button type="button" onClick={onEdit} disabled={isPending} aria-label="Adımı düzenle" title="Düzenle" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-[#FAF3DF] hover:text-[#8A6A1F] disabled:opacity-40">
+    <button type="button" onClick={onEdit} disabled={isPending} aria-label="Adımı düzenle" title="Düzenle" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-40">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
     </button>
     <button type="button" onClick={onDelete} disabled={isPending} aria-label="Adımı sil" title="Sil" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40">
@@ -377,15 +377,15 @@ function StepEditor({
         onChange={(e) => setTitle(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && title.trim()) onSave(title, date || null); if (e.key === 'Escape') onCancel() }}
         placeholder="İşlem / seans adı (örn. 2. Seans, Ek Kontrol)"
-        className="h-9 min-w-[180px] flex-1 rounded-lg border border-[#D9E4EA] bg-white px-3 text-sm font-semibold text-[#111113] outline-none focus:border-[#C9A24D]"
+        className="h-9 min-w-[180px] flex-1 rounded-lg border border-[#D9E4EA] bg-white px-3 text-sm font-semibold text-[#0F2B3D] outline-none focus:border-[#2DD4BF]"
       />
       <input
         type="date"
         value={date}
         onChange={(e) => setDate(e.target.value)}
-        className="h-9 rounded-lg border border-[#D9E4EA] bg-white px-2 text-xs font-semibold text-[#111113] outline-none focus:border-[#C9A24D]"
+        className="h-9 rounded-lg border border-[#D9E4EA] bg-white px-2 text-xs font-semibold text-[#0F2B3D] outline-none focus:border-[#2DD4BF]"
       />
-      <button type="button" disabled={isPending || !title.trim()} onClick={() => onSave(title, date || null)} className="h-9 rounded-lg bg-[#8A6A1F] px-3 text-xs font-black text-white hover:bg-[#0B5F59] disabled:opacity-40">{saveLabel}</button>
+      <button type="button" disabled={isPending || !title.trim()} onClick={() => onSave(title, date || null)} className="h-9 rounded-lg bg-[#0F766E] px-3 text-xs font-black text-white hover:bg-[#0B5F59] disabled:opacity-40">{saveLabel}</button>
       <button type="button" onClick={onCancel} className="h-9 rounded-lg border border-[#E7ECF2] bg-white px-3 text-xs font-black text-slate-500 hover:bg-slate-50">İptal</button>
     </div>
   )
@@ -442,7 +442,7 @@ function NewFollowupModal({
       <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl flex flex-col max-h-[90vh]">
         {/* Başlık */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-slate-100 shrink-0">
-          <h2 className="text-base font-bold text-[#111113]">Yeni Takip Planı</h2>
+          <h2 className="text-base font-bold text-[#0F2B3D]">Yeni Takip Planı</h2>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -463,8 +463,8 @@ function NewFollowupModal({
                   onClick={() => applyTemplate(t.name)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
                     selectedTemplate === t.name
-                      ? 'bg-[#C9A24D] text-white border-[#C9A24D]'
-                      : 'border-slate-200 text-slate-500 hover:border-[#C9A24D] hover:text-[#C9A24D]'
+                      ? 'bg-[#2DD4BF] text-white border-[#2DD4BF]'
+                      : 'border-slate-200 text-slate-500 hover:border-[#2DD4BF] hover:text-[#2DD4BF]'
                   }`}
                 >
                   {t.name}
@@ -484,7 +484,7 @@ function NewFollowupModal({
               onChange={(e) => setTitle(e.target.value)}
               required
               placeholder="Örn: İmplant Takibi – Haziran 2026"
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#C9A24D] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#2DD4BF] focus:outline-none"
             />
           </div>
 
@@ -496,7 +496,7 @@ function NewFollowupModal({
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#C9A24D] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#2DD4BF] focus:outline-none"
               />
             </div>
             <div>
@@ -506,7 +506,7 @@ function NewFollowupModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Kısa not..."
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#C9A24D] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#2DD4BF] focus:outline-none"
               />
             </div>
           </div>
@@ -518,7 +518,7 @@ function NewFollowupModal({
               <button
                 type="button"
                 onClick={addStep}
-                className="text-xs font-semibold text-[#C9A24D] hover:text-[#26b8a5] transition-colors"
+                className="text-xs font-semibold text-[#2DD4BF] hover:text-[#26b8a5] transition-colors"
               >
                 + Adım Ekle
               </button>
@@ -532,13 +532,13 @@ function NewFollowupModal({
                     value={step.title}
                     onChange={(e) => updateStep(idx, 'title', e.target.value)}
                     placeholder="Adım başlığı"
-                    className="flex-1 min-w-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:border-[#C9A24D] focus:outline-none"
+                    className="flex-1 min-w-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:border-[#2DD4BF] focus:outline-none"
                   />
                   <input
                     type="date"
                     value={step.scheduled_date}
                     onChange={(e) => updateStep(idx, 'scheduled_date', e.target.value)}
-                    className="w-32 shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:border-[#C9A24D] focus:outline-none"
+                    className="w-32 shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:border-[#2DD4BF] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -574,7 +574,7 @@ function NewFollowupModal({
             type="submit"
             form="new-followup-form"
             disabled={isPending || !title.trim()}
-            className="rounded-xl bg-[#C9A24D] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] disabled:opacity-50 transition-colors"
+            className="rounded-xl bg-[#2DD4BF] px-5 py-2 text-sm font-bold text-white hover:bg-[#26b8a5] disabled:opacity-50 transition-colors"
           >
             {isPending ? 'Kaydediliyor…' : 'Kaydet'}
           </button>

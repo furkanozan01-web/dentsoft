@@ -10,7 +10,7 @@
         cy="100"
         r={r}
         fill="none"
-        stroke="#C9A24D"
+        stroke="#2DD4BF"
         strokeWidth="20"
         strokeDasharray={`${filled} ${circ - filled}`}
         strokeLinecap="round"

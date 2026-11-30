@@ -8,7 +8,7 @@ import { usePersistedPreference } from '@/lib/hooks/usePersistedPreference'
 import { DISEASES, DISEASE_LABELS, type Anamnesis } from '@/lib/anamnesis'
 import type { ClinicInfo, DoctorOption, Patient, Transaction, Treatment } from './types'
 import { triggerPrint } from './printTarget'
-import { CERRAHI_KISA, COCUK_KISA, GENEL_KISA, RESTO_KISA, type DocDef, type DocPart } from './evrakTexts'
+import { CERRAHI, COCUK, GENEL, RESTO, type DocDef, type DocPart } from './evrakTexts'
 import './evrak.css'
 
 type S = Record<string, string | boolean>
@@ -93,19 +93,9 @@ function sigBlock(s: S, child: boolean, kind: 'plain' | 'onam' | 'senet') {
   <div class="date">Tarih: <span class="mono">${s.h_tarih ? fd(str(s, 'h_tarih')) : '___.___.______'}</span> &nbsp;&nbsp; Saat: ____ : ____</div></div>`
 }
 
-/** 2. sayfa: genel onam + ek onamlar tek sayfada (seçilenler yan yana değil, alt alta; başlıklar küçük, metinler özet) */
-function onamPage(s: S, child: boolean, o: { genel: boolean; cerrahi: boolean; resto: boolean }) {
-  const docs: { band: string | null; doc: DocDef }[] = []
-  if (o.genel) docs.push({ band: null, doc: child ? COCUK_KISA : GENEL_KISA })
-  if (o.cerrahi) docs.push({ band: 'EK ONAM — AĞIZ, DİŞ VE ÇENE CERRAHİSİ', doc: CERRAHI_KISA })
-  if (o.resto) docs.push({ band: 'EK ONAM — RESTORATİF, ENDODONTİK VE PROTETİK TEDAVİLER', doc: RESTO_KISA })
-  const eks = docs.filter((d) => d.band).length
-  const title = !o.genel ? (eks > 1 ? 'EK ONAM FORMLARI' : 'EK ONAM FORMU') : eks > 0 ? (child ? 'ÇOCUK HASTA GENEL ONAM VE EK ONAM FORMU' : 'GENEL ONAM VE EK ONAM FORMU') : docs[0].doc.title
-  const body = docs.map((d, i) => {
-    const band = d.band && (o.genel || i > 0) ? `<h3 class="band">${d.band}</h3>` : ''
-    return band + bodyHtml(d.doc.body)
-  }).join('')
-  return `${head(s, title)}<div class="txt">${body}</div><div class="ok">Okudum, anladım, onaylıyorum.</div>${sigBlock(s, child, 'onam')}`
+/** Onam formu: tam metin, kendi sayfasında (eski düzen) */
+function onamPage(s: S, doc: DocDef, child: boolean) {
+  return `${head(s, doc.title)}<div class="txt">${bodyHtml(doc.body)}</div><div class="ok">Okudum, anladım, onaylıyorum.</div>${sigBlock(s, child, 'onam')}`
 }
 
 function anamBlocks(s: S, child: boolean, a: number | null) {
@@ -185,13 +175,13 @@ function firstPage(s: S, child: boolean, a: number | null, acct: Acct, o: { anam
     + sigBlock(s, child, o.senet ? 'senet' : 'plain')
 }
 
-const inputCls = 'mt-1 w-full rounded-lg border border-[#E7ECF2] bg-white px-2.5 py-2 text-sm font-semibold text-[#1A1A1D] outline-none focus:border-[#C9A24D]'
+const inputCls = 'mt-1 w-full rounded-lg border border-[#E7ECF2] bg-white px-2.5 py-2 text-sm font-semibold text-[#142536] outline-none focus:border-[#2DD4BF]'
 const KEPT_KEYS = ['k_hekim', 'k_tel', 'k_lehtar', 'k_ltc', 'k_sehir', 'pg_anam', 'pg_dokum', 'pg_genel', 'pg_cerrahi', 'pg_resto', 'pg_senet']
 
 function Sec({ title, hint, open, children }: { title: string; hint?: string; open?: boolean; children: React.ReactNode }) {
   return (
     <details open={open} className="rounded-2xl border border-[#E7ECF2] bg-white">
-      <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-black text-[#1A1A1D]">{title}{hint && <small className="ml-auto text-xs font-medium text-slate-400">{hint}</small>}</summary>
+      <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-black text-[#142536]">{title}{hint && <small className="ml-auto text-xs font-medium text-slate-400">{hint}</small>}</summary>
       <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 px-4 pb-4">{children}</div>
     </details>
   )
@@ -352,18 +342,15 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
   const child = eff.tur === 'cocuk'
   const pAge = age(txt('h_dogum'))
   const pages = useMemo(() => {
-    const list: [string, string][] = []
-    // 1. sayfa: anamnez + işlem dökümü + senet · 2. sayfa: genel onam + ek onamlar. Seçilenler kendi sayfasına yazılır.
-    const p1 = { anam: !!eff.pg_anam, dokum: !!eff.pg_dokum, senet: !!eff.pg_senet }
-    if (p1.anam || p1.dokum || p1.senet) {
-      const name = [p1.anam && 'Anamnez', (p1.dokum || p1.senet) && 'İşlem dökümü', p1.senet && 'Bono'].filter(Boolean).join(' · ')
-      list.push([name, firstPage(eff, child, pAge, acct, p1)])
-    }
-    const p2 = { genel: !!eff.pg_genel, cerrahi: !!eff.pg_cerrahi, resto: !!eff.pg_resto }
-    if (p2.genel || p2.cerrahi || p2.resto) {
-      const name = [p2.genel && (child ? 'Çocuk genel onam' : 'Genel onam'), p2.cerrahi && 'Cerrahi ek onam', p2.resto && 'Resto-endo-protetik ek onam'].filter(Boolean).join(' · ')
-      list.push([name, onamPage(eff, child, p2)])
-    }
+    const list: [string, string, boolean?][] = []
+    // Her form kendi sayfasında. Bono sayfası işlem dökümünü zaten içerir; bono seçiliyse ayrı döküm sayfası yazılmaz.
+    if (eff.pg_anam) list.push(['Anamnez', firstPage(eff, child, pAge, acct, { anam: true, dokum: false, senet: false })])
+    if (eff.pg_senet) list.push(['Bono', firstPage(eff, child, pAge, acct, { anam: false, dokum: true, senet: true })])
+    else if (eff.pg_dokum) list.push(['İşlem dökümü', firstPage(eff, child, pAge, acct, { anam: false, dokum: true, senet: false })])
+    // Onam formları: tam metin, her biri kendi sayfasında
+    if (eff.pg_genel) list.push([child ? 'Çocuk genel onam' : 'Genel onam', onamPage(eff, child ? COCUK : GENEL, child), true])
+    if (eff.pg_cerrahi) list.push(['Cerrahi ek onam', onamPage(eff, CERRAHI, child), true])
+    if (eff.pg_resto) list.push(['Resto-endo-protetik ek onam', onamPage(eff, RESTO, child), true])
     return list
   }, [eff, child, pAge, acct])
 
@@ -412,8 +399,8 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
     </label>
   )
   const chk = (id: string, label: string) => (
-    <label key={id} className="flex cursor-pointer items-start gap-2 py-1 text-sm text-[#1A1A1D]">
-      <input type="checkbox" checked={on(id)} onChange={(e) => (id.startsWith('an_') ? toggleAnam(id.slice(3)) : set(id, e.target.checked))} className="mt-0.5 h-4 w-4 accent-[#9A7A2A]" />{label}
+    <label key={id} className="flex cursor-pointer items-start gap-2 py-1 text-sm text-[#142536]">
+      <input type="checkbox" checked={on(id)} onChange={(e) => (id.startsWith('an_') ? toggleAnam(id.slice(3)) : set(id, e.target.checked))} className="mt-0.5 h-4 w-4 accent-[#0D9488]" />{label}
     </label>
   )
   // Hasta kartına yazılan metin alanları: yazarken yerel, alandan çıkınca karta kaydedilir
@@ -433,7 +420,7 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]">
       <section className="flex min-w-0 flex-col gap-3" aria-label="Evrak bilgi girişi">
-        <div className="rounded-xl bg-[#FBF4E2] px-3 py-2.5 text-xs font-semibold text-[#8A6A1F]">
+        <div className="rounded-xl bg-[#E6FFFA] px-3 py-2.5 text-xs font-semibold text-[#0F766E]">
           Hasta bilgileri, anamnez ve hesap tutarları <b>hasta kartından otomatik</b> gelir. Alanları isterseniz burada değiştirebilirsiniz.
           {loading && ' (hesap bilgileri yükleniyor…)'}
           {Object.keys(edits).length > 0 && (
@@ -443,17 +430,17 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
 
         <Sec title="Yazdırılacak formlar" open>
           <div className="col-span-2">
-            <p className="pb-1 text-[11px] font-semibold text-slate-400">Seçtikleriniz aynı sayfaya yazılır: 1. sayfa anamnez · işlem dökümü · senet, 2. sayfa onamlar.</p>
-            {chk('pg_anam', 'Anamnez (sayfa 1)')}
-            {chk('pg_dokum', 'İşlem dökümü ve ücretler (sayfa 1)')}
-            {chk('pg_senet', 'Senet (bono) — işlem dökümü dahil (sayfa 1)')}
-            {chk('pg_genel', 'Genel onam (sayfa 2)')}
+            <p className="pb-1 text-[11px] font-semibold text-slate-400">Seçtiğiniz her form kendi sayfasında çıkar.</p>
+            {chk('pg_anam', 'Anamnez')}
+            {chk('pg_dokum', 'İşlem dökümü ve ücretler')}
+            {chk('pg_senet', 'Senet (bono) — işlem dökümü dahil')}
+            {chk('pg_genel', 'Genel onam')}
             <div className={`flex flex-wrap gap-x-4 gap-y-1 pb-1 pl-6 ${on('pg_genel') ? '' : 'pointer-events-none opacity-40'}`}>
-              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={!child} onChange={() => { set('tur', 'yetiskin'); set('p_borclu', 'hasta') }} className="accent-[#9A7A2A]" /> Yetişkin</label>
-              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={child} onChange={() => { set('tur', 'cocuk'); set('p_borclu', 'yakin') }} className="accent-[#9A7A2A]" /> Çocuk (veli onamı){pAge !== null && pAge < 18 ? <em className="not-italic text-slate-400"> · {pAge} yaş</em> : null}</label>
+              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={!child} onChange={() => { set('tur', 'yetiskin'); set('p_borclu', 'hasta') }} className="accent-[#0D9488]" /> Yetişkin</label>
+              <label className="flex items-center gap-1.5 text-sm"><input type="radio" name="ev-tur" checked={child} onChange={() => { set('tur', 'cocuk'); set('p_borclu', 'yakin') }} className="accent-[#0D9488]" /> Çocuk (veli onamı){pAge !== null && pAge < 18 ? <em className="not-italic text-slate-400"> · {pAge} yaş</em> : null}</label>
             </div>
-            {chk('pg_cerrahi', 'Ek onam — Ağız, diş ve çene cerrahisi (sayfa 2)')}
-            {chk('pg_resto', 'Ek onam — Restoratif, endodontik ve protetik (sayfa 2)')}
+            {chk('pg_cerrahi', 'Ek onam — Ağız, diş ve çene cerrahisi')}
+            {chk('pg_resto', 'Ek onam — Restoratif, endodontik ve protetik')}
           </div>
         </Sec>
 
@@ -486,7 +473,7 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
 
         <Sec title="Senet (bono)" open={on('pg_senet')}>
           {fld('p_toplam', 'Bono tutarı = toplam tedavi ücreti (TL)', { money: true })}
-          <div className="col-span-2 rounded-lg bg-[#FBF4E2] px-3 py-2 font-mono text-sm text-[#1A1A1D]">
+          <div className="col-span-2 rounded-lg bg-[#E6FFFA] px-3 py-2 font-mono text-sm text-[#142536]">
             {top ? `${tl(top)} TL · ${tutarYazi(top)}` : 'Toplam ücreti girin'}
           </div>
           {fld('p_duz', 'Düzenleme tarihi', { type: 'date' })}
@@ -538,14 +525,14 @@ export default function PatientEvrakTab({ patient, clinic, doctors, anamnesis, t
             {pages.length ? `${pages.length} sayfa · ${pages.map((p) => p[0]).join(' · ')}` : 'A4 önizleme'}
             {overflow && <span className="ml-2 font-black text-red-600">Sayfaya sığmıyor — taşan kısım yazdırılmaz. Kalem sayısını azaltın veya formu ayırın.</span>}
           </span>
-          <button type="button" onClick={print} className="rounded-xl bg-[#C9A24D] px-4 py-2 text-sm font-bold text-[#111113] hover:bg-[#26b8a5]">Yazdır / PDF</button>
+          <button type="button" onClick={print} className="rounded-xl bg-[#2DD4BF] px-4 py-2 text-sm font-bold text-[#0F2B3D] hover:bg-[#26b8a5]">Yazdır / PDF</button>
         </div>
         <div id="evrak-sheets" ref={sheetsRef} className="ev-sheets">
           {pages.length === 0
             ? <p className="py-10 text-center text-sm text-slate-400">Yazdırılacak formu soldan seçin.</p>
-            : pages.map(([name, html]) => (
+            : pages.map(([name, html, full]) => (
               <div key={name} className="ev-wrap" aria-label={name}>
-                <div className="ev-sheet"><div className="ev-content" dangerouslySetInnerHTML={{ __html: html }} /></div>
+                <div className="ev-sheet"><div className={full ? 'ev-content ev-full' : 'ev-content'} dangerouslySetInnerHTML={{ __html: html }} /></div>
               </div>
             ))}
         </div>

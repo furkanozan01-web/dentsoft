@@ -147,13 +147,13 @@ function PeriAssistantInner() {
   return (
     <div className="fixed bottom-20 right-4 md:bottom-5 md:right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="flex w-[340px] flex-col rounded-2xl border border-[#C9A24D]/30 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:w-[380px]">
+        <div className="flex w-[340px] flex-col rounded-2xl border border-[#2DD4BF]/30 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:w-[380px]">
           {/* Header */}
-          <div className="flex items-center gap-3 rounded-t-2xl border-b border-[#E7ECF2] bg-[#111113] px-4 py-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C9A24D] text-sm font-black text-[#111113]">P</span>
+          <div className="flex items-center gap-3 rounded-t-2xl border-b border-[#E7ECF2] bg-[#0F2B3D] px-4 py-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2DD4BF] text-sm font-black text-[#0F2B3D]">P</span>
             <div className="flex-1">
               <p className="text-sm font-bold text-white">PERİ</p>
-              <p className="text-[10px] text-[#C9A24D]">Klinik Asistanı</p>
+              <p className="text-[10px] text-[#2DD4BF]">Klinik Asistanı</p>
             </div>
             <button
               type="button"
@@ -172,8 +172,8 @@ function PeriAssistantInner() {
           <div className="flex max-h-[420px] min-h-[180px] flex-col gap-3 overflow-y-auto p-4">
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center py-8 text-center">
-                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FBF4E2] text-[#8A6A1F] text-xl">🦷</span>
-                <p className="text-sm font-semibold text-[#111113]">PERİ&apos;ye hoş geldiniz!</p>
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6FFFA] text-[#0F766E] text-xl">🦷</span>
+                <p className="text-sm font-semibold text-[#0F2B3D]">PERİ&apos;ye hoş geldiniz!</p>
                 <p className="mt-1 text-xs text-slate-400">Randevu, hasta ve program sorularınızı yazın.</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-1.5">
                   {['Bugünkü programım', 'Yarın boş slot var mı?', 'Açık bakiyeler'].map((q) => (
@@ -181,7 +181,7 @@ function PeriAssistantInner() {
                       key={q}
                       type="button"
                       onClick={() => send(q)}
-                      className="rounded-full border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:border-[#C9A24D]/50 hover:bg-[#FBF4E2] transition-colors"
+                      className="rounded-full border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:border-[#2DD4BF]/50 hover:bg-[#E6FFFA] transition-colors"
                     >
                       {q}
                     </button>
@@ -210,7 +210,7 @@ function PeriAssistantInner() {
               <div className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 {msg.role === 'assistant' && (
                   <div className="mr-2 mt-0.5 flex shrink-0 flex-col items-center gap-0.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#111113] text-[10px] font-black text-[#C9A24D]">P</span>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F2B3D] text-[10px] font-black text-[#2DD4BF]">P</span>
                     {msg.agent && (
                       <span className="text-[9px] font-medium leading-none text-slate-400">{msg.agent.displayName}</span>
                     )}
@@ -219,14 +219,14 @@ function PeriAssistantInner() {
                 <div
                   className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'rounded-tr-sm bg-[#111113] text-white'
+                      ? 'rounded-tr-sm bg-[#0F2B3D] text-white'
                       : msg.type === 'error'
                       ? 'rounded-tl-sm border border-red-200 bg-red-50 text-red-700'
                       : msg.type === 'success'
                       ? 'rounded-tl-sm border border-green-200 bg-green-50 text-green-700'
                       : msg.type === 'preview'
                       ? 'rounded-tl-sm border border-amber-200 bg-amber-50 text-amber-800'
-                      : 'rounded-tl-sm border border-[#E7ECF2] bg-[#F8FAFC] text-[#111113]'
+                      : 'rounded-tl-sm border border-[#E7ECF2] bg-[#F8FAFC] text-[#0F2B3D]'
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -237,7 +237,7 @@ function PeriAssistantInner() {
                         type="button"
                         onClick={() => confirm(msg.pendingWrite!)}
                         disabled={committing}
-                        className="flex-1 rounded-lg bg-[#111113] px-3 py-1.5 text-xs font-black text-white hover:bg-[#14384f] disabled:opacity-60 transition-colors"
+                        className="flex-1 rounded-lg bg-[#0F2B3D] px-3 py-1.5 text-xs font-black text-white hover:bg-[#14384f] disabled:opacity-60 transition-colors"
                       >
                         {committing ? 'Kaydediliyor…' : 'Onayla'}
                       </button>
@@ -259,11 +259,11 @@ function PeriAssistantInner() {
 
             {pending && (
               <div className="flex justify-start">
-                <span className="mr-2 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111113] text-[10px] font-black text-[#C9A24D]">P</span>
+                <span className="mr-2 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F2B3D] text-[10px] font-black text-[#2DD4BF]">P</span>
                 <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-[#E7ECF2] bg-[#F8FAFC] px-4 py-3">
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#C9A24D]" style={{ animationDelay: '0ms' }} />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#C9A24D]" style={{ animationDelay: '150ms' }} />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#C9A24D]" style={{ animationDelay: '300ms' }} />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2DD4BF]" style={{ animationDelay: '0ms' }} />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2DD4BF]" style={{ animationDelay: '150ms' }} />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2DD4BF]" style={{ animationDelay: '300ms' }} />
                 </div>
               </div>
             )}
@@ -281,13 +281,13 @@ function PeriAssistantInner() {
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
               placeholder="Randevu, hasta, program…"
               disabled={pending}
-              className="flex-1 rounded-xl border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111113] placeholder-slate-400 outline-none transition focus:border-[#C9A24D] focus:ring-2 focus:ring-[#C9A24D]/20 disabled:opacity-60"
+              className="flex-1 rounded-xl border border-[#E7ECF2] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F2B3D] placeholder-slate-400 outline-none transition focus:border-[#2DD4BF] focus:ring-2 focus:ring-[#2DD4BF]/20 disabled:opacity-60"
             />
             <button
               type="button"
               onClick={() => send()}
               disabled={pending || !input.trim()}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C9A24D] text-[#111113] hover:bg-[#26b8a5] disabled:opacity-40 transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2DD4BF] text-[#0F2B3D] hover:bg-[#26b8a5] disabled:opacity-40 transition-colors"
               aria-label="Gönder"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -303,11 +303,11 @@ function PeriAssistantInner() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="group flex h-14 items-center gap-3 rounded-2xl bg-[#111113] px-4 text-white shadow-lg shadow-[#111113]/25 transition-colors hover:bg-[#14384f]"
+        className="group flex h-14 items-center gap-3 rounded-2xl bg-[#0F2B3D] px-4 text-white shadow-lg shadow-[#0F2B3D]/25 transition-colors hover:bg-[#14384f]"
         aria-expanded={open}
         aria-label="PERİ asistanını aç"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C9A24D] text-sm font-black text-[#111113]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2DD4BF] text-sm font-black text-[#0F2B3D]">
           P
         </span>
         <span className="hidden pr-1 text-sm font-semibold sm:inline">PERİ</span>

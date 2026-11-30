@@ -115,14 +115,14 @@ export default function KullaniciTab({
           <div className="flex items-start gap-3">
             <SettingsIconBox><IconUsers /></SettingsIconBox>
             <div>
-              <h2 className="text-base font-black text-[#1A1A1D]">Kullanıcılar</h2>
+              <h2 className="text-base font-black text-[#142536]">Kullanıcılar</h2>
               <p className="mt-1 text-sm font-medium text-slate-400">Sisteme erişebilen kullanıcılar ve yetki rolleri</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setPasswordTarget('self')}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-sm font-black text-[#1A1A1D] transition hover:bg-[#F7FAFC]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] border border-[#E7ECF2] bg-white px-4 text-sm font-black text-[#142536] transition hover:bg-[#F7FAFC]"
             >
               <IconKey />
               Şifremi Belirle
@@ -130,7 +130,7 @@ export default function KullaniciTab({
             {canManageUsers && (
               <button
                 onClick={onAdd}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)] transition hover:-translate-y-0.5 hover:brightness-105"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)] transition hover:-translate-y-0.5 hover:brightness-105"
               >
                 <IconPlus />
                 Kullanıcı Ekle
@@ -141,13 +141,13 @@ export default function KullaniciTab({
         {profiles.length === 0 ? (
           <div className="p-6">
             <div className="flex min-h-60 flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-300 bg-[#FAFBFC] px-6 text-center">
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#8A6A1F] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0F766E] shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
                 <IconUsers />
               </span>
-              <h3 className="text-sm font-black text-[#1A1A1D]">Henüz kullanıcı eklenmemiş.</h3>
+              <h3 className="text-sm font-black text-[#142536]">Henüz kullanıcı eklenmemiş.</h3>
               <p className="mt-1 max-w-md text-xs font-semibold leading-5 text-slate-400">Klinik ekibinizi davet ederek yetki rollerini tanımlayabilirsiniz.</p>
               {isAdmin && (
-                <button onClick={onAdd} className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#D9B968,#A8832F)] px-4 text-sm font-black text-white shadow-[0_10px_20px_rgba(168,131,47,0.18)]">
+                <button onClick={onAdd} className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#5FD3C1,#1EAEA0)] px-4 text-sm font-black text-white shadow-[0_10px_20px_rgba(30,174,160,0.18)]">
                   <IconPlus />
                   Kullanıcı Ekle
                 </button>
@@ -188,17 +188,17 @@ export default function KullaniciTab({
                       if ((e.target as HTMLElement).closest('button,select,a,input')) return
                       setDetailUser(p)
                     }}
-                    className={`h-20 cursor-pointer border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04] ${!p.is_active ? 'opacity-60' : ''}`}
+                    className={`h-20 cursor-pointer border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04] ${!p.is_active ? 'opacity-60' : ''}`}
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#D9B968,#2563EB)] text-sm font-black text-white shadow-sm">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5FD3C1,#2563EB)] text-sm font-black text-white shadow-sm">
                           {initials}
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="truncate font-black text-[#1A1A1D]">{p.full_name ?? 'İsimsiz kullanıcı'}</span>
-                            {isSelf && <span className="rounded-full bg-[#FBF4E2] px-2 py-0.5 text-[11px] font-black text-[#8A6A1F]">Siz</span>}
+                            <span className="truncate font-black text-[#142536]">{p.full_name ?? 'İsimsiz kullanıcı'}</span>
+                            {isSelf && <span className="rounded-full bg-[#E6FFFA] px-2 py-0.5 text-[11px] font-black text-[#0F766E]">Siz</span>}
                           </div>
                           <p className="mt-0.5 text-xs font-semibold text-slate-400">{p.role === 'laboratuvar' ? `Laboratuvar${labPartners.find((l) => l.id === p.partner_id) ? ` · ${labPartners.find((l) => l.id === p.partner_id)!.name}` : ''}` : dName ? `Dt. ${dName}` : 'Personel'}{bName ? ` · ${bName}` : ''}{p.is_pending ? ' · Davet bekliyor' : ''}</p>
                         </div>
@@ -211,7 +211,7 @@ export default function KullaniciTab({
                           value={p.role}
                           onChange={(e) => changeRole(p, e.target.value)}
                           disabled={pending}
-                          className="rounded-full border border-[#E7ECF2] bg-white px-3 py-1.5 text-xs font-bold text-[#1A1A1D] outline-none transition focus:border-[#D9B968] focus:ring-4 focus:ring-[#D9B968]/15 disabled:opacity-50"
+                          className="rounded-full border border-[#E7ECF2] bg-white px-3 py-1.5 text-xs font-bold text-[#142536] outline-none transition focus:border-[#5FD3C1] focus:ring-4 focus:ring-[#5FD3C1]/15 disabled:opacity-50"
                         >
                           {!ASSIGNABLE_ROLES.some((r) => r.key === p.role) && (
                             <option value={p.role}>{ROLE_LABEL[p.role] ?? p.role}</option>
@@ -246,7 +246,7 @@ export default function KullaniciTab({
                           <button
                             onClick={() => setPermissionUser(p)}
                             title={isAdmin ? 'İzinleri Düzenle' : 'İzinleri Görüntüle'}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-[#D9B968]/10 hover:text-[#A8832F]"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-[#5FD3C1]/10 hover:text-[#1EAEA0]"
                           >
                             <IconKey />
                           </button>
@@ -254,7 +254,7 @@ export default function KullaniciTab({
                         {canSetCredentials(p) && (
                           <button
                             onClick={() => setPasswordTarget(p)}
-                            className="inline-flex h-9 items-center justify-center rounded-xl px-3 text-xs font-black text-slate-400 transition hover:bg-[#D9B968]/10 hover:text-[#A8832F]"
+                            className="inline-flex h-9 items-center justify-center rounded-xl px-3 text-xs font-black text-slate-400 transition hover:bg-[#5FD3C1]/10 hover:text-[#1EAEA0]"
                           >
                             Şifre Sıfırla
                           </button>
@@ -319,7 +319,7 @@ export default function KullaniciTab({
             <div className="mb-5 flex items-start gap-3">
               <SettingsIconBox><IconShield /></SettingsIconBox>
               <div>
-                <h3 className="text-base font-black text-[#1A1A1D]">Rol Açıklamaları</h3>
+                <h3 className="text-base font-black text-[#142536]">Rol Açıklamaları</h3>
                 <p className="mt-1 text-xs font-semibold text-slate-400">Erişim seviyeleri için hızlı özet</p>
               </div>
             </div>
@@ -379,7 +379,7 @@ function RoleBadge({ role }: { role: string }) {
     : role === 'responsible_manager'
       ? 'bg-[#FFF7ED] text-[#C2410C]'
       : role === 'hekim'
-        ? 'bg-[#FBF4E2] text-[#8A6A1F]'
+        ? 'bg-[#E6FFFA] text-[#0F766E]'
         : role === 'asistan'
           ? 'bg-[#EAF2FF] text-[#2563EB]'
           : 'bg-[#F1F5F9] text-slate-600'
@@ -388,9 +388,9 @@ function RoleBadge({ role }: { role: string }) {
 function RoleInfoRow({ title, description, tone }: { title: string; description: string; tone: 'violet' | 'teal' | 'blue' | 'slate' }) {
   const toneClass = {
     violet: 'bg-violet-50 text-violet-600',
-    teal: 'bg-[#FBF4E2] text-[#8A6A1F]',
+    teal: 'bg-[#E6FFFA] text-[#0F766E]',
     blue: 'bg-[#EAF2FF] text-[#2563EB]',
     slate: 'bg-[#F1F5F9] text-slate-600',
   }[tone]
-  return <div className="flex items-start gap-3 rounded-2xl border border-[#EEF2F6] bg-[#FAFBFC] px-4 py-3"><span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ' + toneClass}><IconShield /></span><span><strong className="block text-sm font-black text-[#1A1A1D]">{title}</strong><span className="mt-0.5 block text-xs font-semibold leading-5 text-slate-400">{description}</span></span></div>
+  return <div className="flex items-start gap-3 rounded-2xl border border-[#EEF2F6] bg-[#FAFBFC] px-4 py-3"><span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ' + toneClass}><IconShield /></span><span><strong className="block text-sm font-black text-[#142536]">{title}</strong><span className="mt-0.5 block text-xs font-semibold leading-5 text-slate-400">{description}</span></span></div>
 }

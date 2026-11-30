@@ -139,7 +139,7 @@ export function TreatmentHistoryCard({
     <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="flex flex-col gap-3 border-b border-[#EEF2F6] px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-base font-black text-[#111113]">Tedavi Geçmişi</h2>
+          <h2 className="text-base font-black text-[#0F2B3D]">Tedavi Geçmişi</h2>
           <p className="mt-0.5 text-xs font-medium text-slate-400">Hastaya uygulanmış işlemler</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -166,7 +166,7 @@ export function TreatmentHistoryCard({
             <button
               type="button"
               onClick={toggleClosedTreatments}
-              className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[11px] font-black transition ${showClosed ? 'border-[#BFEFE8] bg-[#FAF3DF] text-[#8A6A1F]' : 'border-[#E7ECF2] bg-white text-slate-500 hover:bg-slate-50'}`}
+              className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[11px] font-black transition ${showClosed ? 'border-[#BFEFE8] bg-[#E9FBF8] text-[#0F766E]' : 'border-[#E7ECF2] bg-white text-slate-500 hover:bg-slate-50'}`}
               title={showClosed ? 'Kapalı hesapları gizle' : 'Kapalı hesapları göster'}
             >
               <IconEye />
@@ -181,7 +181,7 @@ export function TreatmentHistoryCard({
           >
             Hesabı Kapat
           </button>
-          <span className="rounded-full bg-[#FBF4E2] px-3 py-1.5 text-sm font-black text-[#8A6A1F]">
+          <span className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-sm font-black text-[#0F766E]">
             Açık Toplam: ₺{formatAmount(openTotal)}
           </span>
         </div>
@@ -190,7 +190,7 @@ export function TreatmentHistoryCard({
         <div className="flex flex-wrap items-center gap-3 border-b border-red-100 bg-red-50/60 px-5 py-3">
           <span className="text-xs font-black text-red-700">{pick.items[0].treatment_name} — silinecek dişleri seçin:</span>
           {[...pick.items].sort((a, b) => (a.tooth ?? 0) - (b.tooth ?? 0)).map((x) => (
-            <label key={x.id} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-black text-[#1A1A1D]">
+            <label key={x.id} className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-black text-[#142536]">
               <input
                 type="checkbox"
                 checked={pick.sel.has(x.id)}
@@ -222,7 +222,7 @@ export function TreatmentHistoryCard({
       ) : visibleTreatments.length === 0 ? (
         <div className="px-5 py-8 text-center">
           <p className="text-sm font-semibold text-slate-400">Tüm tedavi kayıtları kapalı hesapta.</p>
-          <button type="button" onClick={toggleClosedTreatments} className="mt-2 text-xs font-black text-[#8A6A1F] hover:underline">
+          <button type="button" onClick={toggleClosedTreatments} className="mt-2 text-xs font-black text-[#0F766E] hover:underline">
             {closedTreatments.length} kapalı kaydı göster
           </button>
         </div>
@@ -237,7 +237,7 @@ export function TreatmentHistoryCard({
                     checked={allSelected}
                     ref={(el) => { if (el) el.indeterminate = someSelected }}
                     onChange={() => onSelectAllTreatments(visibleIds)}
-                    className="h-4 w-4 rounded border-slate-300 accent-[#C9A24D]"
+                    className="h-4 w-4 rounded border-slate-300 accent-[#2DD4BF]"
                   />
                 </th>
                 {['Tarih', 'Diş', 'Tedavi', 'Hekim', 'Ücret', ''].map((h) => (
@@ -256,29 +256,29 @@ export function TreatmentHistoryCard({
                 const adjusted = totalOriginal !== totalFee
                 const rowSelected = ids.every((id) => selectedTreatmentIds.has(id))
                 return (
-                <tr key={t.id} className={`h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#D9B968]/[0.04] ${rowSelected ? 'bg-[#FCF7EA]' : ''} ${t.is_closed ? 'opacity-50' : ''}`}>
+                <tr key={t.id} className={`h-16 border-b border-[#EEF2F6] transition last:border-0 hover:bg-[#5FD3C1]/[0.04] ${rowSelected ? 'bg-[#F0FEFA]' : ''} ${t.is_closed ? 'opacity-50' : ''}`}>
                   <td className="px-4 py-3">
                     <input
                       type="checkbox"
                       checked={rowSelected}
                       onChange={() => ids.forEach((id) => { if (rowSelected || !selectedTreatmentIds.has(id)) onToggleTreatment(id) })}
-                      className="h-4 w-4 rounded border-slate-300 accent-[#C9A24D]"
+                      className="h-4 w-4 rounded border-slate-300 accent-[#2DD4BF]"
                     />
                   </td>
                   <td className="px-4 py-3 font-semibold text-slate-500">
                     {t.treatment_date ? new Date(t.treatment_date).toLocaleDateString('tr-TR') : '—'}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-xs font-black text-[#1A1A1D]">{count > 1 ? `${count} diş` : t.tooth ?? '—'}</span>
+                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-xs font-black text-[#142536]">{count > 1 ? `${count} diş` : t.tooth ?? '—'}</span>
                   </td>
-                  <td className="px-4 py-3 font-bold text-[#111113]">
+                  <td className="px-4 py-3 font-bold text-[#0F2B3D]">
                     <div className="flex items-center gap-2">
                       <span>{count > 1 ? `${t.treatment_name} ${teethLabel}` : t.treatment_name}</span>
                       {t.is_closed && <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[9px] font-black text-slate-600">KPL</span>}
                     </div>
                   </td>
                   <td className="px-4 py-3 font-semibold text-slate-500">{t.doctor?.name ?? '—'}</td>
-                  <td className="px-4 py-3 font-black text-[#111113]">
+                  <td className="px-4 py-3 font-black text-[#0F2B3D]">
                     {editingFee?.id === t.id ? (
                       <div className="flex items-center gap-1">
                         <span className="text-gray-400">₺</span>
@@ -288,7 +288,7 @@ export function TreatmentHistoryCard({
                           onChange={(e) => onEditFee({ id: t.id, val: e.target.value })}
                           onKeyDown={(e) => { if (e.key === 'Enter') onSaveFee(t, ids); if (e.key === 'Escape') onEditFee(null) }}
                           onBlur={() => onSaveFee(t, ids)}
-                          className="w-24 rounded-lg border border-[#C9A24D] px-2 py-1 text-xs outline-none"
+                          className="w-24 rounded-lg border border-[#2DD4BF] px-2 py-1 text-xs outline-none"
                         />
                         {count > 1 && <span className="text-[10px] font-bold text-slate-400">diş başı</span>}
                       </div>
@@ -311,7 +311,7 @@ export function TreatmentHistoryCard({
                       <button
                         onClick={() => onEditFee({ id: t.id, val: kurusToInput(t.fee) })}
                         disabled={disabled}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-[#FAF3DF] hover:text-[#8A6A1F] disabled:opacity-40"
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-[#E9FBF8] hover:text-[#0F766E] disabled:opacity-40"
                         title={count > 1 ? 'Diş başı ücreti düzenle' : 'Ücreti düzenle'}
                       >
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -337,7 +337,7 @@ export function TreatmentHistoryCard({
           </table>
           {selectedTreatmentIds.size > 0 && (
             <div className="flex items-center gap-3 border-t border-[#EEF2F6] bg-[#F8FAFC] px-5 py-3">
-              <span className="text-xs font-black text-[#111113]">{selectedTreatmentIds.size} tedavi seçildi</span>
+              <span className="text-xs font-black text-[#0F2B3D]">{selectedTreatmentIds.size} tedavi seçildi</span>
               <button
                 onClick={onBulkDelete}
                 disabled={disabled}
@@ -354,7 +354,7 @@ export function TreatmentHistoryCard({
         <button
           type="button"
           onClick={toggleClosedTreatments}
-          className="flex w-full items-center justify-center border-t border-[#EEF2F6] bg-[#FAFBFC] px-5 py-2.5 text-[11px] font-bold text-slate-400 transition hover:bg-slate-50 hover:text-[#8A6A1F]"
+          className="flex w-full items-center justify-center border-t border-[#EEF2F6] bg-[#FAFBFC] px-5 py-2.5 text-[11px] font-bold text-slate-400 transition hover:bg-slate-50 hover:text-[#0F766E]"
         >
           {closedTreatments.length} kapalı kayıt gizleniyor, göstermek için tıklayın
         </button>
@@ -363,13 +363,13 @@ export function TreatmentHistoryCard({
       <div className="flex flex-col gap-3 border-t border-[#EEF2F6] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Açık Tedavi Toplamı</p>
-          <p className="mt-0.5 text-lg font-black text-[#111113]">₺{formatAmount(openTotal)}</p>
+          <p className="mt-0.5 text-lg font-black text-[#0F2B3D]">₺{formatAmount(openTotal)}</p>
         </div>
         <button
           type="button"
           onClick={() => setShowAdjustment((current) => !current)}
           disabled={disabled || openTreatments.length === 0 || openTotal <= 0}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#D9B968] bg-white px-4 text-xs font-black text-[#8A6A1F] transition hover:bg-[#FAF3DF] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#5FD3C1] bg-white px-4 text-xs font-black text-[#0F766E] transition hover:bg-[#E9FBF8] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <IconRotate />
           Yuvarla / İndirim
@@ -382,7 +382,7 @@ export function TreatmentHistoryCard({
             <div className="space-y-4">
               <div>
                 <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">Mevcut Toplam</p>
-                <p className="mt-1 text-xl font-black text-[#111113]">₺{formatAmount(openTotal)}</p>
+                <p className="mt-1 text-xl font-black text-[#0F2B3D]">₺{formatAmount(openTotal)}</p>
               </div>
 
               <div>
@@ -391,14 +391,14 @@ export function TreatmentHistoryCard({
                   <button
                     type="button"
                     onClick={() => { setAdjustmentType('percent'); setAdjustmentValue('10') }}
-                    className={`rounded-lg px-3 py-2 text-xs font-black transition ${adjustmentType === 'percent' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
+                    className={`rounded-lg px-3 py-2 text-xs font-black transition ${adjustmentType === 'percent' ? 'bg-[#142536] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
                   >
                     Yüzde
                   </button>
                   <button
                     type="button"
                     onClick={() => { setAdjustmentType('fixed'); setAdjustmentValue(kurusToInput(openTotal)) }}
-                    className={`rounded-lg px-3 py-2 text-xs font-black transition ${adjustmentType === 'fixed' ? 'bg-[#1A1A1D] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
+                    className={`rounded-lg px-3 py-2 text-xs font-black transition ${adjustmentType === 'fixed' ? 'bg-[#142536] text-white' : 'text-slate-500 hover:bg-slate-50'}`}
                   >
                     Sabit Tutar
                   </button>
@@ -415,13 +415,13 @@ export function TreatmentHistoryCard({
                       step="0.01"
                       value={adjustmentValue}
                       onChange={(event) => setAdjustmentValue(event.target.value)}
-                      className="h-11 w-full rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#1A1A1D] outline-none focus:border-[#C9A24D]"
+                      className="h-11 w-full rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#142536] outline-none focus:border-[#2DD4BF]"
                     />
                   </label>
                   <div>
                     <span className="mb-1.5 block text-[11px] font-black text-slate-500">Yön</span>
                     <div className="inline-flex h-11 rounded-xl border border-[#D9E4EA] bg-white p-1">
-                      <button type="button" onClick={() => setAdjustmentDirection('discount')} className={`rounded-lg px-3 text-xs font-black ${adjustmentDirection === 'discount' ? 'bg-[#FAF3DF] text-[#8A6A1F]' : 'text-slate-500'}`}>İndirim</button>
+                      <button type="button" onClick={() => setAdjustmentDirection('discount')} className={`rounded-lg px-3 text-xs font-black ${adjustmentDirection === 'discount' ? 'bg-[#E9FBF8] text-[#0F766E]' : 'text-slate-500'}`}>İndirim</button>
                       <button type="button" onClick={() => setAdjustmentDirection('increase')} className={`rounded-lg px-3 text-xs font-black ${adjustmentDirection === 'increase' ? 'bg-[#FFF7E6] text-[#B45309]' : 'text-slate-500'}`}>Artırım</button>
                     </div>
                   </div>
@@ -434,7 +434,7 @@ export function TreatmentHistoryCard({
                     inputMode="decimal" data-money
                     value={adjustmentValue}
                     onChange={(event) => setAdjustmentValue(event.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#1A1A1D] outline-none focus:border-[#C9A24D]"
+                    className="h-11 w-full rounded-xl border border-[#D9E4EA] bg-white px-3 text-sm font-black text-[#142536] outline-none focus:border-[#2DD4BF]"
                   />
                 </label>
               )}
@@ -445,7 +445,7 @@ export function TreatmentHistoryCard({
               <div className="mt-3 flex flex-wrap items-baseline gap-2">
                 <span className="text-sm font-bold text-slate-400">₺{formatAmount(openTotal)}</span>
                 <span className="text-slate-300">→</span>
-                <span className={`text-xl font-black ${adjustmentValid ? 'text-[#8A6A1F]' : 'text-red-500'}`}>
+                <span className={`text-xl font-black ${adjustmentValid ? 'text-[#0F766E]' : 'text-red-500'}`}>
                   ₺{formatAmount(Math.max(previewTotal, 0))}
                 </span>
               </div>
@@ -459,7 +459,7 @@ export function TreatmentHistoryCard({
               </p>
               <div className="mt-4 flex gap-2">
                 <button type="button" onClick={() => setShowAdjustment(false)} className="flex-1 rounded-xl border border-[#E7ECF2] bg-white px-3 py-2.5 text-xs font-black text-slate-500 hover:bg-slate-50">İptal</button>
-                <button type="button" onClick={handleApplyAdjustment} disabled={disabled || !adjustmentValid} className="flex-1 rounded-xl bg-[#8A6A1F] px-3 py-2.5 text-xs font-black text-white hover:bg-[#0B5F59] disabled:opacity-40">Uygula</button>
+                <button type="button" onClick={handleApplyAdjustment} disabled={disabled || !adjustmentValid} className="flex-1 rounded-xl bg-[#0F766E] px-3 py-2.5 text-xs font-black text-white hover:bg-[#0B5F59] disabled:opacity-40">Uygula</button>
               </div>
             </div>
           </div>

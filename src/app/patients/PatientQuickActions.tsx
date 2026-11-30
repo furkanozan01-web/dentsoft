@@ -21,7 +21,7 @@ export default function PatientQuickActions({ phone, onPay, onAppointment, onPre
   }
 
   return <section className="rounded-[24px] border border-slate-200/90 bg-white p-4 md:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
-    <div className="mb-4"><h3 className="text-sm font-black text-[#111113]">Hızlı İşlemler</h3><p className="mt-1 text-xs font-semibold text-slate-400">Hasta işlemlerine güvenli ve hızlı erişim</p></div>
+    <div className="mb-4"><h3 className="text-sm font-black text-[#0F2B3D]">Hızlı İşlemler</h3><p className="mt-1 text-xs font-semibold text-slate-400">Hasta işlemlerine güvenli ve hızlı erişim</p></div>
     <ActionGroup title="Hasta İşlemleri">
       <Action label="Ödeme Al" onClick={onPay} icon={<IconCard/>}/>
       <Action label="Randevu Ekle" onClick={onAppointment} icon={<IconCalendar/>}/>
@@ -46,7 +46,7 @@ function ActionGroup({ title, children, last = false }: { title: string; childre
 }
 
 function Action({ label, icon, onClick, href, disabled, disabledHint }: { label:string; icon:ReactNode; onClick?:()=>void; href?:string; disabled?:boolean; disabledHint?:string }) {
-  const cls=`flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${disabled?'cursor-not-allowed text-slate-300 opacity-60':'text-slate-600 hover:bg-[#FAF3DF] hover:text-[#8A6A1F]'}`
+  const cls=`flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${disabled?'cursor-not-allowed text-slate-300 opacity-60':'text-slate-600 hover:bg-[#E9FBF8] hover:text-[#0F766E]'}`
   const content=<><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">{icon}</span><span className="min-w-0 flex-1"><span className="block">{label}</span>{disabled&&disabledHint&&<span className="block truncate text-[9px] font-semibold text-slate-300">{disabledHint}</span>}</span>{!disabled&&<span aria-hidden="true">{href?'↗':'›'}</span>}</>
   if(href&&!disabled)return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{content}</a>
   return <button type="button" onClick={onClick} disabled={disabled} className={cls}>{content}</button>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bono Robotu</title>
+<style>
+  :root { --navy:#0F2B3D; --teal:#2DD4BF; --line:#E7ECF2; --bg:#F0F4F9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--navy); font-family:"Segoe UI",Arial,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+  header h1 { margin:0; font-size:18px; }
+  header span { color:rgba(255,255,255,.6); font-size:13px; }
+  main { max-width:900px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+  .card h2 { margin:0 0 4px; font-size:16px; }
+  .card p.sub { margin:0 0 14px; font-size:13px; color:#64748b; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  label { display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#475569; }
+  input { height:40px; border:1px solid #CBD5E1; border-radius:12px; padding:0 12px; font-size:14px; font-weight:600; color:var(--navy); outline:none; background:#fff; width:100%; }
+  input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(45,212,191,.2); }
+  .wide { grid-column:1/-1; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:9px 12px; text-align:left; border-top:1px solid var(--line); }
+  thead th { background:#F8FAFC; border-top:0; font-size:12px; text-transform:uppercase; color:#64748b; }
+  tfoot td { font-weight:800; background:#F8FAFC; border-top:2px solid #CBD5E1; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  button { height:42px; padding:0 20px; border:0; border-radius:12px; font-size:14px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff; }
+  button.alt { background:#fff; color:var(--navy); border:1px solid #CBD5E1; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .summ { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:12px; }
+  .summ div { background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-weight:800; font-size:15px; }
+  .summ b { display:block; font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.03em; margin-bottom:2px; }
+  .note { font-size:12px; color:#64748b; margin-top:10px; }
+  .empty { color:#94a3b8; font-size:14px; padding:6px 0; }
+
+  /* Yazdırma çıktısı: ekranda gizli, yazdırırken yalnız bu görünür */
+  .senet-print { display:none; }
+  @media print {
+    @page { size: A4 portrait; margin: 8mm 10mm; }
+    body { background:#fff; }
+    header, main { display:none !important; }
+    .senet-print { display:block !important; width:190mm; color:#111c22; background:#fff; font-family:"Segoe UI",Arial,sans-serif; font-size:7.6pt; line-height:1.3; }
+    .senet-block { box-sizing:border-box; height:66mm; overflow:hidden; break-inside:avoid; page-break-inside:avoid; border:1pt solid #111c22; padding:2.2mm 4mm; margin-bottom:3mm; }
+    .senet-block:nth-child(4n) { break-after:page; page-break-after:always; margin-bottom:0; }
+    .sn-top { display:grid; grid-template-columns:1.3fr 1.5fr .7fr .8fr; border:.7pt solid #111c22; margin-bottom:1.6mm; }
+    .sn-top > div { padding:.3mm 1.2mm; border-right:.7pt solid #111c22; text-align:center; }
+    .sn-top > div:last-child { border-right:0; }
+    .sn-top b { display:block; font-size:5.8pt; text-transform:uppercase; letter-spacing:.05em; color:#4a5a62; font-weight:600; }
+    .sn-top span { font-size:8.6pt; font-weight:500; }
+    .sn-h { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.8mm; }
+    .sn-h h3 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:10.5pt; letter-spacing:.06em; }
+    .sn-plan { font-size:6.6pt; color:#4a5a62; }
+    .nama { font-size:6pt; font-weight:700; letter-spacing:.1em; border:.7pt solid #111c22; padding:.2mm 1.6mm; }
+    .sn-text { margin:0 0 1.2mm; text-align:justify; line-height:1.38; }
+    .sn-ln { display:flex; justify-content:space-between; gap:3mm; margin-bottom:1.4mm; }
+    .sn-parties { display:grid; grid-template-columns:1fr 1fr; gap:2.6mm; }
+    .sn-parties > div { border:.5pt solid #9fb0b6; padding:.8mm 2mm; font-size:7pt; line-height:1.5; height:19mm; overflow:hidden; }
+    .sn-parties .hd { font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:6.2pt; }
+    .sn-parties .kn { font-weight:400; text-transform:none; letter-spacing:0; color:#4a5a62; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bono Robotu</h1>
+  <span>Taksitli bono hazırlama</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Bono planı</h2>
+    <p class="sub">Tutar ve taksit sayısını girin; imzaya hazır bonolar oluşur. Hiçbir bilgi bir yere gönderilmez, her şey bu sayfada kalır.</p>
+    <div class="grid">
+      <label>Başlık <input id="title" value="Bono Planı"></label>
+      <label>Tutar (₺) <input id="principal" inputmode="decimal" placeholder="0"></label>
+      <label>Taksit sayısı <input id="months" type="number" min="1" max="60" value="3"></label>
+      <label>Aylık vade farkı (%) <input id="rate" type="number" min="0" step="0.1" value="0"></label>
+      <label>Başlangıç tarihi <input id="start" type="date"></label>
+      <label>Düzenleme tarihi <input id="issue" type="date"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Taraflar</h2>
+    <p class="sub">Lehtar ve yer bilgisi bu bilgisayarda hatırlanır.</p>
+    <div class="grid">
+      <label>Lehtar (alacaklı) <input id="creditor" placeholder="Bonoyu alacak kişi / kurum"></label>
+      <label>Ödeme / düzenleme yeri <input id="place" value="Tufanbeyli / ADANA"></label>
+      <label>Borçlu ad soyad <input id="dname"></label>
+      <label>Borçlu T.C. no <input id="dtc" inputmode="numeric" maxlength="11"></label>
+      <label>Borçlu telefon <input id="dphone" inputmode="tel"></label>
+      <label class="wide">Borçlu adres <input id="daddr"></label>
+      <label class="wide" style="flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:14px;letter-spacing:0"><input id="kvar" type="checkbox" style="width:18px;height:18px"> Kefil (aval veren) eklenecek</label>
+      <div id="kefil" class="grid wide" style="display:none;padding:0">
+        <label>Kefil ad soyad <input id="kname"></label>
+        <label>Kefil T.C. no <input id="ktc" inputmode="numeric" maxlength="11"></label>
+        <label>Kefil telefon <input id="kphone" inputmode="tel"></label>
+        <label class="wide">Kefil adres <input id="kaddr"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Önizleme</h2>
+    <p class="sub">Vade farkı her ay için bileşik hesaplanır ve bono tutarlarına yedirilir: toplam = anapara × (1 + aylık oran)<sup>taksit sayısı</sup>. Her taksit tam bin TL'dir; küsürat son taksite eklenir.</p>
+    <div id="preview"><p class="empty">Tutar ve taksit sayısını girince taksitler burada görünür.</p></div>
+    <div class="actions">
+      <button id="print" disabled>Bonoları yazdır</button>
+      <button id="reset" class="alt">Formu temizle</button>
+    </div>
+    <p class="note">Yazdır penceresinde "A4", kenar boşluğu "Varsayılan", ölçek "%100" seçin. Bir sayfaya 4 bono sığar.</p>
+  </section>
+</main>
+
+<div class="senet-print" id="sheet" aria-hidden="true"></div>
+
+<script>
+'use strict';
+// ---- Türkçe tutar yazıyla ----
+var ONES=['','Bir','İki','Üç','Dört','Beş','Altı','Yedi','Sekiz','Dokuz'];
+var TENS=['','On','Yirmi','Otuz','Kırk','Elli','Altmış','Yetmiş','Seksen','Doksan'];
+var GROUPS=['','Bin','Milyon','Milyar','Trilyon'];
+function three(n){var h=Math.floor(n/100),t=Math.floor((n%100)/10),o=n%10,s='';
+  if(h>0)s+=(h===1?'':ONES[h]+' ')+'Yüz ';
+  if(t>0)s+=TENS[t]+' ';
+  if(o>0)s+=ONES[o]+' ';
+  return s.trim();}
+function words(v){var n=Math.round(Math.abs(v));if(n===0)return 'Sıfır';
+  var g=[],r=n;while(r>0){g.push(r%1000);r=Math.floor(r/1000);}
+  var p=[];for(var i=g.length-1;i>=0;i--){if(g[i]===0)continue;
+    p.push(i===1&&g[i]===1?'Bin':(three(g[i])+' '+GROUPS[i]).trim());}
+  return p.join(' ').trim();}
+function amountWords(kurus){var t=Math.round(kurus),l=Math.floor(t/100),k=t%100;
+  var s=words(l)+' Türk Lirası';return k>0?s+' '+words(k)+' Kuruş':s;}
+
+// ---- Yardımcılar ----
+function fmt(kurus){return (kurus/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function cleanMoney(v){v=v||'';if(/-/.test(v))return '';return v.replace(/\./g,'').replace(',','.').replace(/[^0-9.]/g,'');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dative(n){var w=String(n).trim().toLocaleLowerCase('tr-TR');var vs=w.match(/[aeıioöuü]/g);if(!vs)return "'e";var v=vs[vs.length-1];var sf='eiöü'.indexOf(v)>=0?'e':'a';return "'"+(/[aeıioöuü]$/.test(w)?'y':'')+sf;}
+function pad(n){return String(n).padStart(2,'0');}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function trDate(s){var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+// ay ekle; 31'inde başlayıp kısa aya denk gelirse ayın son gününe çek
+function addMonths(d,m){var day=d.getDate();var r=new Date(d.getFullYear(),d.getMonth()+m,1);
+  var last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(day,last));return r;}
+
+// ---- Taksit hesabı (uygulamadaki kuralın aynısı) ----
+// Taksitler tam bin TL'ye aşağı yuvarlanır, küsürat son taksite eklenir; vade farkı bileşiktir.
+function build(principalKurus,months,rate,startDate){
+  var total=Math.round(principalKurus*Math.pow(1+rate/100,months));
+  var T=100000;
+  var base=Math.floor(total/months/T)*T;
+  var shortfall=total-base*months;
+  var rows=[];
+  for(var i=0;i<months;i++){
+    rows.push({dueDate:iso(addMonths(startDate,i+1)),amount:base+(i===months-1?shortfall:0)});
+  }
+  return rows;
+}
+
+var $=function(id){return document.getElementById(id);};
+var FIELDS=['title','principal','months','rate','start','issue','creditor','place','dname','dtc','dphone','daddr','kvar','kname','ktc','kphone','kaddr'];
+var KEEP=['creditor','place']; // bu bilgisayarda hatırlanacaklar
+
+function today(){return iso(new Date());}
+function load(){
+  try{KEEP.forEach(function(k){var v=localStorage.getItem('senet-'+k);if(v)$(k).value=v;});}catch(e){}
+  $('start').value=today();$('issue').value=today();
+}
+function save(){try{KEEP.forEach(function(k){localStorage.setItem('senet-'+k,$(k).value);});}catch(e){}}
+
+var rows=[];
+function compute(){
+  var principal=parseFloat(cleanMoney($('principal').value))*100;
+  var months=parseInt($('months').value,10);
+  var rate=parseFloat($('rate').value);
+  var sv=$('start').value;
+  if(isNaN(principal)||isNaN(months)||isNaN(rate)||principal<=0||months<1||months>60||rate<0||!sv)return [];
+  var p=sv.split('-');
+  return build(principal,months,rate,new Date(+p[0],+p[1]-1,+p[2]));
+}
+function render(){
+  $('kefil').style.display=$('kvar').checked?'grid':'none';
+  rows=compute();
+  $('print').disabled=!rows.length;
+  if(!rows.length){$('preview').innerHTML='<p class="empty">Tutar ve taksit sayısını girince taksitler burada görünür.</p>';return;}
+  var sum=rows.reduce(function(s,r){return s+r.amount;},0);
+  var pr=Math.round(parseFloat(cleanMoney($('principal').value))*100);
+  var h='<div class="summ"><div><b>Anapara</b>₺'+fmt(pr)+'</div><div><b>Vade farkı (%'+(parseFloat($('rate').value)||0)+' aylık, bileşik)</b>₺'+fmt(sum-pr)+'</div><div><b>Bono toplamı</b>₺'+fmt(sum)+'</div></div><table><thead><tr><th>#</th><th>Vade tarihi</th><th>Tutar</th></tr></thead><tbody>';
+  rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+trDate(r.dueDate)+'</td><td>₺'+fmt(r.amount)+'</td></tr>';});
+  h+='</tbody><tfoot><tr><td colspan="2">Toplam</td><td>₺'+fmt(sum)+'</td></tr></tfoot></table>';
+  $('preview').innerHTML=h;
+}
+function buildSheet(){
+  var title=$('title').value,creditor=($('creditor').value||'').trim(),place=$('place').value||'—';
+  var kefil=$('kvar').checked;
+  var issue=$('issue').value||today();
+  var name=$('dname').value||'',tc=$('dtc').value||'—',phone=$('dphone').value||'—',addr=$('daddr').value||'—';
+  var lehtar=creditor?'<b>'+esc(creditor)+'</b>'+dative(creditor):'<span style="display:inline-block;min-width:45mm;border-bottom:.6pt solid #111c22">&nbsp;</span>';
+  var h='';
+  rows.forEach(function(r,i){
+    var lira=Math.floor(r.amount/100),kurus=r.amount%100;
+    h+='<article class="senet-block">'
+     +'<div class="sn-top"><div><b>Ödeme tarihi</b><span>'+trDate(r.dueDate)+'</span></div>'
+     +'<div><b>Türk Lirası</b><span>'+lira.toLocaleString('tr-TR')+'</span></div>'
+     +'<div><b>Kuruş</b><span>'+pad(kurus)+'</span></div>'
+     +'<div><b>No</b><span>'+(i+1)+'/'+rows.length+'</span></div></div>'
+     +'<div class="sn-h"><h3>BONO</h3><span class="sn-plan">'+esc(title)+'</span><span class="nama">NAMA YAZILIDIR</span></div>'
+     +'<p class="sn-text">İşbu nama muharrer bonomun mukabilinde <b>'+trDate(r.dueDate)+'</b> tarihinde Sayın '+lehtar+' yalnız <b>#'+esc(amountWords(r.amount))+'#</b> (₺'+fmt(r.amount)+') kayıtsız ve şartsız ödeyeceğim. İşbu bono emre değildir; ciro yoluyla başkasına devredilemez.</p>'
+     +'<div class="sn-ln"><span>Ödeme yeri: <b>'+esc(place)+'</b></span><span>Düzenleme yeri: <b>'+esc(place)+'</b></span><span>Düzenleme tarihi: <b>'+trDate(issue)+'</b></span></div>'
+     +'<div class="sn-parties"><div><div class="hd">Borçlu</div>Ad soyad: <b>'+esc(name)+'</b><br>T.C. no: '+esc(tc)+' · Tel: '+esc(phone)+'<br>Adres: '+esc(addr)+'<br>İmza:</div>'
+     +'<div><div class="hd">Aval veren (kefil) <span class="kn">(düzenleyen lehine aval içindir)</span></div>'+(kefil?'Ad soyad: <b>'+esc($('kname').value)+'</b><br>T.C. no: '+esc($('ktc').value||'—')+' · Tel: '+esc($('kphone').value||'—')+'<br>Adres: '+esc($('kaddr').value||'—')+'<br>İmza:':'Ad soyad:<br>T.C. no: &nbsp; Tel:<br>Adres:<br>İmza:')+'</div></div>'
+     +'</article>';
+  });
+  $('sheet').innerHTML=h;
+}
+
+FIELDS.forEach(function(id){$(id).addEventListener('input',function(){save();render();});});
+$('print').addEventListener('click',function(){
+  if(!rows.length)return;
+  if(!$('dname').value.trim()&&!confirm('Borçlu adı boş. Yine de yazdırılsın mı?'))return;
+  buildSheet();window.print();
+});
+$('reset').addEventListener('click',function(){
+  ['title','principal','months','rate','dname','dtc','dphone','daddr','kname','ktc','kphone','kaddr'].forEach(function(k){
+    $(k).value=(k==='title'?'Bono Planı':k==='months'?'3':k==='rate'?'0':'');});
+  $('kvar').checked=false;$('start').value=today();$('issue').value=today();render();
+});
+load();render();
+</script>
+</body>
+</html>

@@ -92,23 +92,23 @@ export default function PaymentHistoryPrint({ patient, clinic, transactions }: P
             position: absolute;
             inset: 0;
             width: 190mm;
-            color: #1A1A1D;
+            color: #142536;
             background: white;
             font-family: Arial, sans-serif;
             font-size: 9pt;
           }
-          .ph-header { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 2px solid #8A6A1F; padding-bottom: 4mm; }
-          .ph-header h1 { margin: 0 0 1mm; font-size: 14pt; color: #111113; }
+          .ph-header { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 2px solid #0f766e; padding-bottom: 4mm; }
+          .ph-header h1 { margin: 0 0 1mm; font-size: 14pt; color: #0f2b3d; }
           .ph-header p { margin: 0; color: #526579; font-size: 8pt; }
           .ph-title { text-align: right; white-space: nowrap; }
-          .ph-title span { display: block; color: #8A6A1F; font-size: 12pt; font-weight: 900; }
+          .ph-title span { display: block; color: #0f766e; font-size: 12pt; font-weight: 900; }
           .ph-title strong { display: block; margin-top: 2mm; font-size: 8pt; color: #64748b; }
           .ph-patient { margin: 4mm 0; font-size: 9pt; color: #315164; }
           .ph-table { width: 100%; border-collapse: collapse; }
           .ph-table th { padding: 2mm; border: 1px solid #d9e4ea; background: #eef7f6; color: #315164; text-align: left; font-size: 7pt; text-transform: uppercase; print-color-adjust: exact; }
           .ph-table td { padding: 2.2mm 2mm; border: 1px solid #e7ecf2; font-size: 8pt; }
           .ph-table tr { break-inside: avoid; }
-          .ph-table tfoot td { border-top: 2px solid #8A6A1F; background: #eef7f6; print-color-adjust: exact; }
+          .ph-table tfoot td { border-top: 2px solid #0f766e; background: #eef7f6; print-color-adjust: exact; }
           .ph-empty { padding: 8mm !important; text-align: center; color: #7b8b9b; }
         }
       `}</style>
